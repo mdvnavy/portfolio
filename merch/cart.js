@@ -4,8 +4,9 @@
   tote: {name:'Canvas tote', cents:3500, images:['tote'], sized:false, description:'A natural canvas tote with two shoulder handles and a centered Tia heart. Made for everyday carry.'},
   set: {name:'Tee + tote set', cents:8000, images:['tee','tote'], sized:true, description:'One Tia tee in your selected size and one natural canvas tote. Both feature the green Tia mark with its red heart accent.'},
  };
+ Object.assign(catalog,window.merchPreorders || {});
  const collection=window.merchCollection;
- if(collection){for(const [sku,product] of Object.entries(collection.products))catalog[sku]=product;}
+ if(collection){for(const [sku,product] of Object.entries(collection.products))catalog[sku]={...product,...catalog[sku]};}
  const sizes=['S','M','L','XL','2XL'];
  const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const key='tia-merch-preview-cart-v2';
@@ -46,13 +47,14 @@
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
   details.querySelector('#product-title').textContent=product.name;
-  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD + tax':'Price to be announced';
+  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD + tax':'Coming Soon';
   details.querySelector('#product-description').textContent=product.description;
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
   for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+'.webp';img.alt='';gallery.append(img);}
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').hidden=!Number.isInteger(product.cents);
   pointerOutside=false;details.showModal();
  }
+ window.addEventListener('pageshow',event=>{if(!event.persisted)return;cart.clear();try{for(const [id,n] of Object.entries(JSON.parse(localStorage.getItem(key)||'{}'))){if(lookup(id)&&Number.isInteger(n)&&n>0&&n<=99)cart.set(id,n);}}catch{}render();});
  sizeSelect.add(new Option('Size',''));
  for(const size of sizes)sizeSelect.add(new Option(size,size));
  for(const b of document.querySelectorAll('[data-details]')){

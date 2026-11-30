@@ -26,6 +26,34 @@ window.merchCollection = {
         "high-altitude"
       ],
       "pathImages": true
+    },
+    "cultivated-vinyl": {
+      "name": "CULTIVATED Triple Cs stickers",
+      "description": "Die-cut sticker concepts featuring the original black Triple Cs and the darker clay treatment. Both keep the original flame details.",
+      "sized": false,
+      "images": [
+        "cultivated-vinyl",
+        "cultivated-clay-vinyl"
+      ],
+      "pathImages": true
+    },
+    "cultivated-cream-mat": {
+      "name": "CULTIVATED cream desk mat",
+      "description": "A cream extended desk mat with a stitched edge and an oxblood CULTIVATED CO. wordmark in the lower right.",
+      "sized": false,
+      "images": [
+        "cultivated-cream-mat"
+      ],
+      "pathImages": true
+    },
+    "cultivated-cream-mug": {
+      "name": "CULTIVATED cream mug",
+      "description": "A cream ceramic mug with the oxblood CULTIVATED CO. wordmark on the front.",
+      "sized": false,
+      "images": [
+        "cultivated-cream-mug"
+      ],
+      "pathImages": true
     }
   }
 };
