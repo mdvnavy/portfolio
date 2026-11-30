@@ -54,6 +54,15 @@ window.merchCollection = {
         "cultivated-cream-mug"
       ],
       "pathImages": true
+    },
+    "cultivated-candy-cane-crew": {
+      "name": "CULTIVATED candy cane crew socks",
+      "description": "A black ribbed crew sock with a compact crossed candy cane crest and a cream CULT wordmark underneath. Part of the Holiday Collection. Product mockup shown.",
+      "sized": false,
+      "images": [
+        "cultivated-candy-cane-crew"
+      ],
+      "pathImages": true
     }
   }
 };
