@@ -4,6 +4,8 @@
   tote: {name:'Canvas tote', cents:3500, images:['tote'], sized:false, description:'A natural canvas tote with two shoulder handles and a centered Tia heart. Made for everyday carry.'},
   set: {name:'Tee + tote set', cents:8000, images:['tee','tote'], sized:true, description:'One Tia tee in your selected size and one natural canvas tote. Both feature the green Tia mark with its red heart accent.'},
  };
+ const collection=window.merchCollection;
+ if(collection){for(const [sku,product] of Object.entries(collection.products))catalog[sku]=product;}
  const sizes=['S','M','L','XL','2XL'];
  const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const key='tia-merch-preview-cart-v2';
@@ -13,7 +15,7 @@
  let activeSku=null, pointerOutside=false, detailOpener=null;
  const lookup=(id)=>{
   const [sku,size,...rest]=id.split(':');
-  if(rest.length || !Object.hasOwn(catalog,sku))return null;
+  if(rest.length || !Object.hasOwn(catalog,sku) || !Number.isInteger(catalog[sku].cents))return null;
   const p=catalog[sku];
   return p.sized?sizes.includes(size)?p:null:size===undefined?p:null;
  };
@@ -44,11 +46,11 @@
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
   details.querySelector('#product-title').textContent=product.name;
-  details.querySelector('.detail-price').textContent=format.format(product.cents/100)+' CAD + tax';
+  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD + tax':'Price to be announced';
   details.querySelector('#product-description').textContent=product.description;
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
-  for(const id of product.images){const img=document.createElement('img');img.src='tia-'+id+'.webp';img.alt='';gallery.append(img);}
-  sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').textContent='Add to preview cart';
+  for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+'.webp';img.alt='';gallery.append(img);}
+  sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').hidden=!Number.isInteger(product.cents);
   pointerOutside=false;details.showModal();
  }
  sizeSelect.add(new Option('Size',''));
