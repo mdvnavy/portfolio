@@ -1,37 +1,84 @@
 (() => {
-  const catalog={tee:{name:'Heavyweight tee', cents:5000},tote:{name:'Canvas tote', cents:3500},set:{name:'Tee + tote set', cents:8000}};
-  const key='tia-merch-preview-cart-v1';
-  const toggle=document.querySelector('.cart-toggle'), dialog=document.querySelector('.cart');
-  const items=dialog.querySelector('.cart-items'), empty=dialog.querySelector('.cart-empty');
-  const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
-  let cart={};
-  try {const saved=JSON.parse(localStorage.getItem(key)||'{}');for(const sku of Object.keys(catalog)){const n=saved?.[sku];if(Number.isInteger(n)&&n>0&&n<=99)cart[sku]=n;}} catch {}
-  function render(){
-    const count=Object.values(cart).reduce((a,b)=>a+b,0);
-    toggle.querySelector('.count').textContent=count;
-    toggle.setAttribute('aria-label','Open cart, '+count+' '+(count===1?'item':'items'));
-    let total=0;
-    items.replaceChildren();
-    for(const [sku, qty] of Object.entries(cart)){
-      const product=catalog[sku], row=document.createElement('li'), text=document.createElement('span'), remove=document.createElement('button');
-      total+=product.cents*qty;
-      text.textContent=product.name+' × '+qty;
-      remove.type='button';remove.className='cart-remove';remove.dataset.sku=sku;remove.textContent='Remove one';remove.setAttribute('aria-label','Remove one '+product.name);
-      row.append(text,remove);items.append(row);
-    }
-    empty.hidden=count>0;
-    dialog.querySelector('.cart-total strong').textContent=format.format(total/100);
-    try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
+ const catalog = {
+  tee: {name:'Heavyweight tee', cents:5000, images:['tee'], sized:true, description:'A natural cream crew-neck tee with a small Tia heart on the left chest. The mark is Tia green with a red heart over the i.'},
+  tote: {name:'Canvas tote', cents:3500, images:['tote'], sized:false, description:'A natural canvas tote with two shoulder handles and a centered Tia heart. Made for everyday carry.'},
+  set: {name:'Tee + tote set', cents:8000, images:['tee','tote'], sized:true, description:'One Tia tee in your selected size and one natural canvas tote. Both feature the green Tia mark with its red heart accent.'},
+ };
+ const sizes=['S','M','L','XL','2XL'];
+ const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
+ const key='tia-merch-preview-cart-v2';
+ const toggle=document.querySelector('.cart-toggle'), dialog=document.querySelector('dialog[aria-labelledby="cart-title"]'), details=document.querySelector('.product-details');
+ const items=dialog.querySelector('.cart-items'), empty=dialog.querySelector('.cart-empty'), sizeField=details.querySelector('.size-field'), sizeSelect=details.querySelector('select');
+ const cart=new Map();
+ let activeSku=null, pointerOutside=false, detailOpener=null;
+ const lookup=(id)=>{
+  const [sku,size,...rest]=id.split(':');
+  if(rest.length || !Object.hasOwn(catalog,sku))return null;
+  const p=catalog[sku];
+  return p.sized?sizes.includes(size)?p:null:size===undefined?p:null;
+ };
+ try{
+  for(const [id,n] of Object.entries(JSON.parse(localStorage.getItem(key)||'{}'))){if(lookup(id)&&Number.isInteger(n)&&n>0&&n<=99)cart.set(id,n);}
+ }catch{}
+ function name(id){const size=id.split(':')[1];return lookup(id).name+(size?' · '+size:'');}
+ function announce(text){document.querySelector('#cart-update').textContent=text;}
+ function render(){
+  let count=0,total=0;items.replaceChildren();
+  for(const [id,qty] of cart){
+   count+=qty;total+=lookup(id).cents*qty;
+   const row=document.createElement('li'), text=document.createElement('span'), remove=document.createElement('button');
+   text.textContent=name(id)+' × '+qty;
+   remove.type='button';remove.className='cart-remove';remove.dataset.line=id;remove.textContent='Remove one';remove.setAttribute('aria-label','Remove one '+name(id));
+   row.append(text,remove);items.append(row);
   }
-  function announce(text){document.querySelector('#cart-update').textContent=text;}
-  for(const b of document.querySelectorAll('.cart-add')){
-    b.hidden=false;
-    b.setAttribute('aria-label','Add '+catalog[b.dataset.sku].name+' to cart');
-    b.addEventListener('click',()=>{const sku=b.dataset.sku,n=cart[sku]||0;if(n>=99)return;cart[sku]=n+1;render();announce(catalog[sku].name+' added to cart.');});
-  }
-  toggle.hidden=false;
-  toggle.addEventListener('click',()=>dialog.showModal());
-  dialog.querySelector('.cart-close').addEventListener('click',()=>dialog.close());
-  items.addEventListener('click',e=>{const b=e.target.closest('.cart-remove');if(!b)return;const sku=b.dataset.sku;if(--cart[sku]<=0)delete cart[sku];render();(items.querySelector('button[data-sku="'+sku+'"]')||items.querySelector('button')||dialog.querySelector('.cart-close')).focus();announce(catalog[sku].name+' removed from cart.');});
-  render();
+  toggle.querySelector('.count').textContent=count;
+  toggle.setAttribute('aria-label','Open cart, '+count+' '+(count===1?'item':'items'));
+  empty.hidden=count>0;
+  dialog.querySelector('.cart-total strong').textContent=format.format(total/100);
+  try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(cart)))}catch{}
+ }
+ function add(id){
+  if(!lookup(id)||(cart.get(id)||0)>=99)return false;
+  cart.set(id,(cart.get(id)||0)+1);render();announce(name(id)+' added to cart.');return true;
+ }
+ function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
+  const product=catalog[sku];activeSku=sku;
+  details.querySelector('#product-title').textContent=product.name;
+  details.querySelector('.detail-price').textContent=format.format(product.cents/100)+' CAD before tax';
+  details.querySelector('#product-description').textContent=product.description;
+  const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
+  for(const id of product.images){const img=document.createElement('img');img.src='tia-'+id+'.webp';img.alt='';gallery.append(img);}
+  sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').textContent='Add to preview cart';
+  pointerOutside=false;details.showModal();
+ }
+ sizeSelect.add(new Option('Choose a size',''));
+ for(const size of sizes)sizeSelect.add(new Option(size,size));
+ for(const b of document.querySelectorAll('[data-details]')){
+  b.hidden=false;b.addEventListener('click',()=>openDetails(b.dataset.details,b));
+ }
+ for(const f of document.querySelectorAll('.detail-fallback'))f.hidden=true;
+ for(const b of document.querySelectorAll('.cart-add[data-sku]')){
+  const sku=b.dataset.sku, product=catalog[sku];
+  b.hidden=false;b.setAttribute('aria-label',product.sized?'Choose a size for '+product.name:'Add '+product.name+' to cart');
+  if(product.sized){b.textContent='Choose size';b.setAttribute('aria-haspopup','dialog');}
+  b.addEventListener('click',()=>product.sized?openDetails(sku,b):add(sku));
+ }
+ details.querySelector('.detail-add').addEventListener('click',()=>{
+  const product=catalog[activeSku];
+  if(product.sized&&!sizeSelect.reportValidity()){sizeSelect.focus();return;}
+  if(add(activeSku+(product.sized?':'+sizeSelect.value:'')))details.close();
+ });
+ details.addEventListener('close',()=>{if(details.open)return;if(detailOpener?.isConnected)detailOpener.focus();detailOpener=null;});
+ details.querySelector('.cart-close').addEventListener('click',()=>details.close());
+ function outside(event){const r=details.getBoundingClientRect();return event.target===details&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom);}
+ details.addEventListener('pointerdown',e=>{pointerOutside=outside(e);});
+ details.addEventListener('click',e=>{if(pointerOutside&&outside(e))details.close();pointerOutside=false;});
+ toggle.hidden=false;toggle.addEventListener('click',()=>dialog.showModal());
+ dialog.querySelector('.cart-close').addEventListener('click',()=>dialog.close());
+ items.addEventListener('click',e=>{
+  const b=e.target.closest('.cart-remove');if(!b)return;const id=b.dataset.line,n=cart.get(id);
+  if(n<=1)cart.delete(id);else cart.set(id,n-1);
+  render();(Array.from(items.querySelectorAll('button')).find(b=>b.dataset.line===id)||items.querySelector('button')||dialog.querySelector('.cart-close')).focus();announce(name(id)+' removed from cart.');
+ });
+ render();
 })();
