@@ -15,6 +15,54 @@
  const items=dialog.querySelector('.cart-items'), empty=dialog.querySelector('.cart-empty'), sizeField=details.querySelector('.size-field'), sizeSelect=details.querySelector('select');
  const cart=new Map();
  let activeSku=null, pointerOutside=false, detailOpener=null;
+ // Checkout is off unless an authorized preview endpoint reports sandbox mode.
+ const checkout=document.createElement('button');
+ checkout.type='button';checkout.className='cart-add merch-test-checkout';checkout.textContent='Test checkout';
+ checkout.hidden=true;
+ const checkoutNote=document.createElement('p');checkoutNote.className='cart-message';
+ checkoutNote.setAttribute('role','status');
+ dialog.append(checkout,checkoutNote);
+ const previewBackend='https://merch-tia-drop-01-coming-soo.bashsystems.pages.dev';
+ const host=location.hostname;
+ const onHostedPreview=host.endsWith('.bashsystems.pages.dev');
+ const endpoint=onHostedPreview?'/api/merch-checkout':
+  (host==='localhost'||host==='127.0.0.1')?'/api/merch-checkout':
+  host==='mdvnavy.github.io'?previewBackend+'/api/merch-checkout':null;
+ let testCheckout=false,busy=false;
+ function updateCheckout(){
+  checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;
+ }
+ async function initCheckout(){
+  if(!endpoint)return;
+  try{
+   const r=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4000)});
+   if(r.ok&&(await r.json()).mode==='test'){
+    testCheckout=true;dialog.querySelector('.cart-message').textContent='Stripe sandbox only. Do not use real card details.';updateCheckout();
+    const state=new URLSearchParams(location.search).get('checkout');
+    if(state==='test-complete'||state==='cancelled'){
+     checkoutNote.textContent=state==='test-complete'?'Returned from test checkout. No real order was placed.':'Checkout cancelled. Your cart is unchanged.';
+     dialog.showModal();
+    }
+   }
+  }catch{}
+ }
+ checkout.addEventListener('click',async()=>{
+  if(!testCheckout||busy||!cart.size)return;
+  busy=true;updateCheckout();checkoutNote.textContent='Opening Stripe in test mode…';
+  try{
+   const res=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    path:collection?(location.pathname.includes('/cultivated')?'/merch/cultivated/':'/merch/bash/'):'/merch/',
+    items:Array.from(cart,([id,quantity])=>({id,quantity}))
+   }),signal:AbortSignal.timeout(16000)});
+   const body=await res.json();
+   if(!res.ok){checkoutNote.textContent=body.message||'Test checkout unavailable. Your cart is unchanged.';return;}
+   const url=new URL(body.url);
+   if(url.origin!=='https://checkout.stripe.com'||!url.pathname.startsWith('/c/pay/cs_test_'))throw Error('Invalid test URL');
+   location.assign(url.href);
+  }catch{checkoutNote.textContent='Test checkout unavailable. Your cart is unchanged.';}
+  finally{busy=false;updateCheckout();}
+ });
+
  const lookup=(id)=>{
   const [sku,size,...rest]=id.split(':');
   if(rest.length || !Object.hasOwn(catalog,sku) || !Number.isInteger(catalog[sku].cents))return null;
@@ -38,6 +86,7 @@
   toggle.querySelector('.count').textContent=count;
   toggle.setAttribute('aria-label','Open cart, '+count+' '+(count===1?'item':'items'));
   empty.hidden=count>0;
+  updateCheckout();
   dialog.querySelector('.cart-total strong').textContent=format.format(total/100);
   try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(cart)))}catch{}
  }
@@ -86,4 +135,5 @@
   render();(Array.from(items.querySelectorAll('button')).find(b=>b.dataset.line===id)||items.querySelector('button')||dialog.querySelector('.cart-close')).focus();announce(name(id)+' removed from cart.');
  });
  render();
+ initCheckout();
 })();
