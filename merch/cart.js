@@ -31,7 +31,18 @@
  const terms=document.createElement('p');
  terms.className='cart-message';terms.hidden=true;
  terms.textContent='These items are preorders, not in stock. If you need them by a specific date, wait until they are available.';
- dialog.append(terms,checkout,checkoutNote,receipt);
+ const fulfillmentLabel=document.createElement('label');
+ fulfillmentLabel.className='cart-message';fulfillmentLabel.hidden=true;
+ const fulfillmentSelect=document.createElement('select');
+ fulfillmentLabel.append('Fulfillment ',fulfillmentSelect);
+ for(const [method,label] of [['ship','Shipping'],['pickup','Free local pickup']]){
+  const option=document.createElement('option');option.value=method;option.textContent=label;fulfillmentSelect.append(option);
+ }
+ const pickupNote=document.createElement('p');pickupNote.className='cart-message';
+ pickupNote.textContent='4260 Weston Rd, North York, ON M9L 1W9. Wait for a ready-for-pickup email.';
+ pickupNote.hidden=true;
+ fulfillmentSelect.addEventListener('change',()=>updateCheckout());
+ dialog.append(terms,fulfillmentLabel,pickupNote,checkout,checkoutNote,receipt);
  const previewBackend='https://merch-tia-drop-01-coming-soo.bashsystems.pages.dev';
  const host=location.hostname;
  const onHostedPreview=host.endsWith('.bashsystems.pages.dev');
@@ -41,6 +52,8 @@
  let testCheckout=false,busy=false,qaToken='';
  function updateCheckout(){
   checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;terms.hidden=checkout.hidden;
+  fulfillmentLabel.hidden=checkout.hidden;fulfillmentSelect.disabled=busy;
+  pickupNote.hidden=checkout.hidden||fulfillmentSelect.value!=='pickup';
  }
  async function activateTestCheckout(){
   if(!endpoint)return;
@@ -95,6 +108,7 @@
   try{
    const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Merch-QA':qaToken},body:JSON.stringify({
     path:collection?(location.pathname.includes('/cultivated')?'/merch/cultivated/':'/merch/bash/'):'/merch/',
+    fulfillment:fulfillmentSelect.value,
     items:Array.from(cart,([id,quantity])=>({id,quantity}))
    }),signal:AbortSignal.timeout(16000)});
    const body=await res.json();
