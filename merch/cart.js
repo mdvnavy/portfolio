@@ -108,7 +108,7 @@
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
   details.querySelector('#product-title').textContent=product.name;
-  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD + tax':'Coming Soon';
+  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD':'Coming Soon';
   details.querySelector('#product-description').textContent=product.description;
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
   for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+'.webp';img.alt='';gallery.append(img);}
