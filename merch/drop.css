@@ -21,3 +21,10 @@
 .edu-preview{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,54px);margin:clamp(28px,5vw,65px) 0}.edu-preview .product-media img{display:block;width:100%;height:auto;aspect-ratio:1.62;object-fit:contain;padding:clamp(14px,2vw,26px);background:#fff}.edu-caption h2{font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.03;letter-spacing:-.045em;margin:.6rem 0}.edu-caption p{line-height:1.45}@media(max-width:620px){.edu-preview{grid-template-columns:1fr}}
 
 .merch-test-checkout:not([hidden]){margin-top:14px;border:0;background:#17372a;color:#fff}.merch-test-checkout:not([hidden]):hover{background:#295342}
+
+.live-preorder:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:#17372a;color:#fff;border:0;border-radius:5px;font:700 .82rem/1.2 Arial,sans-serif;text-decoration:none;text-align:center}
+.live-preorder:hover{background:#295342}
+.live-pickup-note{margin:.45rem 0 0;text-align:right;font-size:.78rem;line-height:1.35;color:#436454}
+[data-preorder-release="pickup"] .mast .soon:before{background:#057140}
+[data-preorder-release="pickup"] .cart-toggle{visibility:hidden}
+[data-preorder-release="pickup"] .buy-line .cart-add,[data-preorder-release="pickup"] .product-details .detail-add{display:none}
