@@ -28,21 +28,32 @@
  const endpoint=onHostedPreview?'/api/merch-checkout':
   (host==='localhost'||host==='127.0.0.1')?'/api/merch-checkout':
   host==='mdvnavy.github.io'?previewBackend+'/api/merch-checkout':null;
- let testCheckout=false,busy=false;
+ let testCheckout=false,busy=false,qaToken='';
  function updateCheckout(){
   checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;
  }
- async function initCheckout(){
+ async function activateTestCheckout(){
   if(!endpoint)return;
+  const params=new URLSearchParams(location.search);
+  let token='';
+  try{token=sessionStorage.getItem('bash-merch-qa')||'';}catch{}
+  if(!token&&params.get('qa')!=='1')return;
+  if(!token)token=window.prompt('Enter the BASH sandbox checkout passcode')||'';
+  if(!/^[a-zA-Z0-9_-]{43,96}$/.test(token))return;
   try{
-   const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(4000)});
+   const r=await fetch(endpoint,{credentials:'same-origin',headers:{'X-Merch-QA':token},cache:'no-store',signal:AbortSignal.timeout(4000)});
    if(r.ok&&(await r.json()).mode==='test'){
+    qaToken=token;
+    try{sessionStorage.setItem('bash-merch-qa',token);}catch{}
     testCheckout=true;dialog.querySelector('.cart-message').textContent='Stripe sandbox only. Do not use real card details.';updateCheckout();
-    const state=new URLSearchParams(location.search).get('checkout');
+    const state=params.get('checkout');
     if(state==='test-complete'||state==='cancelled'){
      checkoutNote.textContent=state==='test-complete'?'Returned from test checkout. No real order was placed.':'Checkout cancelled. Your cart is unchanged.';
-     dialog.showModal();
+     if(!dialog.open)dialog.showModal();
     }
+   }else{
+    try{sessionStorage.removeItem('bash-merch-qa');}catch{}
+    if(params.get('qa')==='1'){checkoutNote.textContent='Sandbox checkout is not available with that passcode.';if(!dialog.open)dialog.showModal();}
    }
   }catch{}
  }
@@ -50,7 +61,7 @@
   if(!testCheckout||busy||!cart.size)return;
   busy=true;updateCheckout();checkoutNote.textContent='Opening Stripe in test mode…';
   try{
-   const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Merch-QA':qaToken},body:JSON.stringify({
     path:collection?(location.pathname.includes('/cultivated')?'/merch/cultivated/':'/merch/bash/'):'/merch/',
     items:Array.from(cart,([id,quantity])=>({id,quantity}))
    }),signal:AbortSignal.timeout(16000)});
@@ -135,5 +146,5 @@
   render();(Array.from(items.querySelectorAll('button')).find(b=>b.dataset.line===id)||items.querySelector('button')||dialog.querySelector('.cart-close')).focus();announce(name(id)+' removed from cart.');
  });
  render();
- initCheckout();
+ activateTestCheckout();
 })();
