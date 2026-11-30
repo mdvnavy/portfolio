@@ -1,14 +1,5 @@
 window.merchCollection = {
   "products": {
-    "high-altitude": {
-      "name": "High Altitude tee",
-      "description": "A washed charcoal graphic tee with the High Altitude artwork on the front.",
-      "sized": true,
-      "images": [
-        "high-altitude"
-      ],
-      "pathImages": true
-    },
     "bash-tote": {
       "name": "BASH canvas tote",
       "description": "A black canvas tote with the BASH wordmark and Born Again Systems for Humans beneath it.",
