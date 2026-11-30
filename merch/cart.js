@@ -1,5 +1,6 @@
 (() => {
  const catalog = {
+  'bash-edu': {name:'BASH for EDU figure', images:['tia-bash-edu'], sized:false, pathImages:true, description:'The approved Born Again Systems for Humans EDU artwork, with four clay characters and the EDU superscript. Shown as a design concept; price and production details are not confirmed.'},
   tee: {name:'Heavyweight tee', cents:5000, images:['tee'], sized:true, description:'A natural cream crew-neck tee with a small Tia heart on the left chest. The mark is Tia green with a red heart over the i.'},
   tote: {name:'Canvas tote', cents:3500, images:['tote'], sized:false, description:'A natural canvas tote with two shoulder handles and a centered Tia heart. Made for everyday carry.'},
   set: {name:'Tee + tote set', cents:8000, images:['tee','tote'], sized:true, description:'One Tia tee in your selected size and one natural canvas tote. Both feature the green Tia mark with its red heart accent.'},

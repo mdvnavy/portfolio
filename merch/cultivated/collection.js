@@ -28,12 +28,12 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-vinyl": {
-      "name": "CULTIVATED Triple Cs stickers",
-      "description": "Die-cut sticker concepts featuring the original black Triple Cs and the darker clay treatment. Both keep the original flame details.",
+      "name": "CULTIVATED Triple Cs clay sticker",
+      "description": "A die-cut vinyl sticker concept featuring the approved darker clay Triple Cs, with the original flame detail and two-tone finish. The black original is included as an artwork reference.",
       "sized": false,
       "images": [
-        "cultivated-vinyl",
-        "cultivated-clay-vinyl"
+        "cultivated-clay-product",
+        "cultivated-vinyl"
       ],
       "pathImages": true
     },
