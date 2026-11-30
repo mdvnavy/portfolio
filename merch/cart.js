@@ -44,14 +44,14 @@
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
   details.querySelector('#product-title').textContent=product.name;
-  details.querySelector('.detail-price').textContent=format.format(product.cents/100)+' CAD before tax';
+  details.querySelector('.detail-price').textContent=format.format(product.cents/100)+' CAD + tax';
   details.querySelector('#product-description').textContent=product.description;
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
   for(const id of product.images){const img=document.createElement('img');img.src='tia-'+id+'.webp';img.alt='';gallery.append(img);}
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').textContent='Add to preview cart';
   pointerOutside=false;details.showModal();
  }
- sizeSelect.add(new Option('Choose a size',''));
+ sizeSelect.add(new Option('Size',''));
  for(const size of sizes)sizeSelect.add(new Option(size,size));
  for(const b of document.querySelectorAll('[data-details]')){
   b.hidden=false;b.addEventListener('click',()=>openDetails(b.dataset.details,b));
