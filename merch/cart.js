@@ -21,7 +21,17 @@
  checkout.hidden=true;
  const checkoutNote=document.createElement('p');checkoutNote.className='cart-message';
  checkoutNote.setAttribute('role','status');
- dialog.append(checkout,checkoutNote);
+ const receipt=document.createElement('details');
+ receipt.hidden=true;
+ const receiptLabel=document.createElement('summary');
+ receiptLabel.textContent='Preview confirmation email';
+ const receiptText=document.createElement('p');
+ receiptText.style.whiteSpace='pre-line';
+ receipt.append(receiptLabel,receiptText);
+ const terms=document.createElement('p');
+ terms.className='cart-message';terms.hidden=true;
+ terms.textContent='These items are preorders, not in stock. If you need them by a specific date, wait until they are available.';
+ dialog.append(terms,checkout,checkoutNote,receipt);
  const previewBackend='https://merch-tia-drop-01-coming-soo.bashsystems.pages.dev';
  const host=location.hostname;
  const onHostedPreview=host.endsWith('.bashsystems.pages.dev');
@@ -30,7 +40,7 @@
   host==='mdvnavy.github.io'?previewBackend+'/api/merch-checkout':null;
  let testCheckout=false,busy=false,qaToken='';
  function updateCheckout(){
-  checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;
+  checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;terms.hidden=checkout.hidden;
  }
  async function activateTestCheckout(){
   if(!endpoint)return;
@@ -62,6 +72,9 @@
        const result=await check.json();
        if(result.status==='verified'&&/^BASH-QA-[0-9A-F]{20}$/.test(result.reference)){
         checkoutNote.textContent='Test payment confirmed. Reference: '+result.reference+'. No real order was placed.';
+        if(typeof result.confirmation?.subject==='string'&&typeof result.confirmation?.text==='string'){
+         receiptText.textContent=result.confirmation.subject+'\n\n'+result.confirmation.text;receipt.hidden=false;
+        }
         return;
        }
        if(result.status!=='pending')break;
