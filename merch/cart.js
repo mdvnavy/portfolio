@@ -48,8 +48,27 @@
     testCheckout=true;dialog.querySelector('.cart-message').textContent='Stripe sandbox only. Do not use real card details.';updateCheckout();
     const state=params.get('checkout');
     if(state==='test-complete'||state==='cancelled'){
-     checkoutNote.textContent=state==='test-complete'?'Returned from test checkout. No real order was placed.':'Checkout cancelled. Your cart is unchanged.';
      if(!dialog.open)dialog.showModal();
+     if(state==='cancelled'){checkoutNote.textContent='Checkout cancelled. Your cart is unchanged.';return;}
+     const session=params.get('session_id')||'';
+     if(!/^cs_test_[A-Za-z0-9_]{1,180}$/.test(session)){
+      checkoutNote.textContent='Returned from Stripe test mode. No order confirmation is available.';return;
+     }
+     checkoutNote.textContent='Checking your test payment...';
+     try{
+      for(let attempt=0;attempt<4;attempt++){
+       const check=await fetch(endpoint,{credentials:'same-origin',headers:{'X-Merch-QA':token,'X-Merch-Session':session},signal:AbortSignal.timeout(4000)});
+       if(!check.ok)break;
+       const result=await check.json();
+       if(result.status==='verified'&&/^BASH-QA-[0-9A-F]{20}$/.test(result.reference)){
+        checkoutNote.textContent='Test payment confirmed. Reference: '+result.reference+'. No real order was placed.';
+        return;
+       }
+       if(result.status!=='pending')break;
+       if(attempt<3)await new Promise(resolve=>setTimeout(resolve,1200));
+      }
+     }catch{}
+     checkoutNote.textContent='Test payment not yet confirmed. Refresh this page to check again. Your cart is unchanged.';
     }
    }else{
     try{sessionStorage.removeItem('bash-merch-qa');}catch{}
