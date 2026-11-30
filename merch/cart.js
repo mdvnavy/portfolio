@@ -35,7 +35,7 @@
  async function initCheckout(){
   if(!endpoint)return;
   try{
-   const r=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4000)});
+   const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(4000)});
    if(r.ok&&(await r.json()).mode==='test'){
     testCheckout=true;dialog.querySelector('.cart-message').textContent='Stripe sandbox only. Do not use real card details.';updateCheckout();
     const state=new URLSearchParams(location.search).get('checkout');
@@ -50,14 +50,14 @@
   if(!testCheckout||busy||!cart.size)return;
   busy=true;updateCheckout();checkoutNote.textContent='Opening Stripe in test mode…';
   try{
-   const res=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     path:collection?(location.pathname.includes('/cultivated')?'/merch/cultivated/':'/merch/bash/'):'/merch/',
     items:Array.from(cart,([id,quantity])=>({id,quantity}))
    }),signal:AbortSignal.timeout(16000)});
    const body=await res.json();
    if(!res.ok){checkoutNote.textContent=body.message||'Test checkout unavailable. Your cart is unchanged.';return;}
    const url=new URL(body.url);
-   if(url.origin!=='https://checkout.stripe.com'||!url.pathname.startsWith('/c/pay/cs_test_'))throw Error('Invalid test URL');
+   if(url.origin!=='https://checkout.stripe.com'||!/^\/[cg]\/pay\/cs_test_[A-Za-z0-9_]+$/.test(url.pathname))throw Error('Invalid test URL');
    location.assign(url.href);
   }catch{checkoutNote.textContent='Test checkout unavailable. Your cart is unchanged.';}
   finally{busy=false;updateCheckout();}
