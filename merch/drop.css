@@ -35,3 +35,6 @@
 [data-preorder-release="pickup"] .mast .soon:before{background:#057140}
 [data-preorder-release="pickup"] .cart-toggle{visibility:hidden}
 [data-preorder-release="pickup"] .cart-add,[data-preorder-release="pickup"] .product-details .detail-add{display:none}
+
+.holiday-tee-note{font-size:.84rem;line-height:1.45;margin:0 0 .75rem;color:var(--ink)}
+.holiday-tee-note span{font-weight:750;color:var(--green)}
