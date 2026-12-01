@@ -67,8 +67,15 @@ window.merchCollection = {
           "cents": 4500
         },
         {
+          "label": "Jingle Bell Rock",
+          "image": "cultivated-tote-jingle-bell-rock",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500
+        },
+        {
           "label": "Wreath",
-          "image": "cultivated-tote-wreath-antique",
+          "image": "cultivated-tote-wreath-pinecones",
           "extension": "jpg",
           "preorder": false,
           "cents": 4500
