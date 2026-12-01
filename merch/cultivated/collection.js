@@ -66,8 +66,9 @@ window.merchCollection = {
       "description": "A washed charcoal graphic tee with the High Altitude artwork on the front.",
       "sized": true,
       "images": [
-        "high-altitude"
+        "high-altitude-orbit"
       ],
+      "imageFormat": "png",
       "pathImages": true
     },
     "cultivated-vinyl": {
