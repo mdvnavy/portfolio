@@ -106,8 +106,8 @@ window.merchCollection = {
       "pathImages": true
     },
     "high-altitude": {
-      "name": "High Altitude tee",
-      "description": "A washed charcoal graphic tee with the High Altitude artwork on the front.",
+      "name": "High Guide tee",
+      "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
       "sized": true,
       "images": [
         "high-altitude-orbit"

@@ -10,7 +10,7 @@ window.merchPreorders = {
     "sized": false
   },
   "high-altitude": {
-    "name": "High Altitude tee",
+    "name": "High Guide tee",
     "cents": 5000,
     "sized": true
   }
