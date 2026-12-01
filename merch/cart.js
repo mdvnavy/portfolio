@@ -12,49 +12,66 @@
  const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const key='tia-merch-preview-cart-v2';
  const toggle=document.querySelector('.cart-toggle'), dialog=document.querySelector('dialog[aria-labelledby="cart-title"]'), details=document.querySelector('.product-details');
- const items=dialog.querySelector('.cart-items'), empty=dialog.querySelector('.cart-empty'), sizeField=details.querySelector('.size-field'), sizeSelect=details.querySelector('select');
+ const items=dialog.querySelector('.cart-items'), empty=dialog.querySelector('.cart-empty'), summary=dialog.querySelector('.cart-total'), currency=dialog.querySelector('.cart-currency'), sizeField=details.querySelector('.size-field'), sizeSelect=details.querySelector('select');
  const cart=new Map();
- let activeSku=null, pointerOutside=false, detailOpener=null;
+ let activeSku=null, detailOpener=null;
  // Checkout is off unless an authorized preview endpoint reports sandbox mode.
  const checkout=document.createElement('button');
  checkout.type='button';checkout.className='cart-add merch-test-checkout';checkout.textContent='Test checkout';
  checkout.hidden=true;
- const checkoutNote=document.createElement('p');checkoutNote.className='cart-message';
+ const resume=document.createElement('button');
+ resume.type='button';resume.className='cart-add merch-test-resume';
+ resume.textContent='Start another test';resume.hidden=true;
+ const checkoutNote=document.createElement('p');checkoutNote.className='cart-message merch-checkout-status';
  checkoutNote.setAttribute('role','status');
  const receipt=document.createElement('details');
- receipt.hidden=true;
+ receipt.hidden=true;receipt.className='merch-receipt';
  const receiptLabel=document.createElement('summary');
  receiptLabel.textContent='Preview confirmation email';
  const receiptText=document.createElement('p');
  receiptText.style.whiteSpace='pre-line';
  receipt.append(receiptLabel,receiptText);
  const terms=document.createElement('p');
- terms.className='cart-message';terms.hidden=true;
- terms.textContent='These items are preorders, not in stock. If you need them by a specific date, wait until they are available.';
+ terms.className='cart-message merch-terms';terms.hidden=true;
+ terms.textContent='Preorder. These items aren’t ready yet.';
  const fulfillmentLabel=document.createElement('label');
- fulfillmentLabel.className='cart-message';fulfillmentLabel.hidden=true;
+ fulfillmentLabel.className='merch-fulfillment';fulfillmentLabel.hidden=true;
  const fulfillmentSelect=document.createElement('select');
- fulfillmentLabel.append('Fulfillment ',fulfillmentSelect);
+ const fulfillmentTitle=document.createElement('span');
+ fulfillmentTitle.textContent='Delivery method';
+ fulfillmentLabel.append(fulfillmentTitle,fulfillmentSelect);
  for(const [method,label] of [['ship','Shipping'],['pickup','Free local pickup']]){
   const option=document.createElement('option');option.value=method;option.textContent=label;fulfillmentSelect.append(option);
  }
  const pickupNote=document.createElement('p');pickupNote.className='cart-message';
- pickupNote.textContent='4260 Weston Rd, North York, ON M9L 1W9. Wait for a ready-for-pickup email.';
+ pickupNote.textContent='4260 Weston Rd, North York, ON M9L 1W9. Wait for your pickup email before heading over.';
  pickupNote.hidden=true;
- fulfillmentSelect.addEventListener('change',()=>updateCheckout());
- dialog.append(terms,fulfillmentLabel,pickupNote,checkout,checkoutNote,receipt);
+ fulfillmentSelect.addEventListener('change',()=>{if(!busy&&!returnState)checkoutNote.textContent='';updateCheckout();});
+ dialog.append(terms,fulfillmentLabel,currency,pickupNote,checkout,checkoutNote,receipt,resume);
  const previewBackend='https://merch-tia-drop-01-coming-soo.bashsystems.pages.dev';
  const host=location.hostname;
  const onHostedPreview=host.endsWith('.bashsystems.pages.dev');
  const endpoint=onHostedPreview?'/api/merch-checkout':
   (host==='localhost'||host==='127.0.0.1')?'/api/merch-checkout':
   host==='mdvnavy.github.io'?previewBackend+'/api/merch-checkout':null;
- let testCheckout=false,busy=false,qaToken='';
+ let testCheckout=false,busy=false,qaToken='',returnState='';
  function updateCheckout(){
-  checkout.hidden=!testCheckout||!cart.size;checkout.disabled=busy;terms.hidden=checkout.hidden;
-  fulfillmentLabel.hidden=checkout.hidden;fulfillmentSelect.disabled=busy;
-  pickupNote.hidden=checkout.hidden||fulfillmentSelect.value!=='pickup';
+  const canCheckout=testCheckout&&cart.size>0&&!returnState;
+  checkout.hidden=!canCheckout;checkout.disabled=busy;terms.hidden=!canCheckout;
+  checkout.textContent=busy?'Opening Stripe…':'Test checkout';
+  fulfillmentLabel.hidden=!canCheckout;fulfillmentSelect.disabled=busy;
+  pickupNote.hidden=!canCheckout||fulfillmentSelect.value!=='pickup';
+  currency.textContent=testCheckout&&fulfillmentSelect.value==='ship'?'Canadian shipping address required.':'';
+  currency.hidden=!canCheckout||!currency.textContent;
+  resume.hidden=returnState!=='verified';
  }
+ resume.addEventListener('click',()=>{
+  returnState='';receipt.open=false;receipt.hidden=true;receiptText.textContent='';checkoutNote.textContent='';
+  const url=new URL(location.href);
+  url.searchParams.delete('checkout');url.searchParams.delete('session_id');
+  try{history.replaceState(history.state,'',url);}catch{}
+  updateCheckout();(checkout.hidden?dialog.querySelector('.cart-close'):checkout).focus();
+ });
  async function activateTestCheckout(){
   if(!endpoint)return;
   const params=new URLSearchParams(location.search);
@@ -68,7 +85,7 @@
    if(r.ok&&(await r.json()).mode==='test'){
     qaToken=token;
     try{sessionStorage.setItem('bash-merch-qa',token);}catch{}
-    testCheckout=true;dialog.querySelector('.cart-message').textContent='Stripe sandbox only. Do not use real card details.';updateCheckout();
+    testCheckout=true;dialog.querySelector('.cart-mode').textContent='Test mode. Use a Stripe test card.';updateCheckout();
     const state=params.get('checkout');
     if(state==='test-complete'||state==='cancelled'){
      if(!dialog.open)dialog.showModal();
@@ -77,14 +94,16 @@
      if(!/^cs_test_[A-Za-z0-9_]{1,180}$/.test(session)){
       checkoutNote.textContent='Returned from Stripe test mode. No order confirmation is available.';return;
      }
-     checkoutNote.textContent='Checking your test payment...';
+     returnState='checking';updateCheckout();
+     checkoutNote.textContent='Checking your test payment…';
      try{
       for(let attempt=0;attempt<4;attempt++){
        const check=await fetch(endpoint,{credentials:'same-origin',headers:{'X-Merch-QA':token,'X-Merch-Session':session},signal:AbortSignal.timeout(4000)});
        if(!check.ok)break;
        const result=await check.json();
        if(result.status==='verified'&&/^BASH-QA-[0-9A-F]{20}$/.test(result.reference)){
-        checkoutNote.textContent='Test payment confirmed. Reference: '+result.reference+'. No real order was placed.';
+        returnState='verified';updateCheckout();
+        checkoutNote.textContent='Test payment confirmed. No real order was placed. Reference: '+result.reference+'.';
         if(typeof result.confirmation?.subject==='string'&&typeof result.confirmation?.text==='string'){
          receiptText.textContent=result.confirmation.subject+'\n\n'+result.confirmation.text;receipt.hidden=false;
         }
@@ -94,7 +113,7 @@
        if(attempt<3)await new Promise(resolve=>setTimeout(resolve,1200));
       }
      }catch{}
-     checkoutNote.textContent='Test payment not yet confirmed. Refresh this page to check again. Your cart is unchanged.';
+     checkoutNote.textContent='Payment isn’t confirmed yet. Refresh to check again.';
     }
    }else{
     try{sessionStorage.removeItem('bash-merch-qa');}catch{}
@@ -103,7 +122,7 @@
   }catch{}
  }
  checkout.addEventListener('click',async()=>{
-  if(!testCheckout||busy||!cart.size)return;
+  if(!testCheckout||busy||!cart.size||returnState)return;
   busy=true;updateCheckout();checkoutNote.textContent='Opening Stripe in test mode…';
   try{
    const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Merch-QA':qaToken},body:JSON.stringify({
@@ -149,12 +168,14 @@
    count+=qty;total+=lookup(id).cents*qty;
    const row=document.createElement('li'), text=document.createElement('span'), remove=document.createElement('button');
    text.textContent=name(id)+' × '+qty;
-   remove.type='button';remove.className='cart-remove';remove.dataset.line=id;remove.textContent='Remove one';remove.setAttribute('aria-label','Remove one '+name(id));
+   remove.type='button';remove.className='cart-remove';remove.dataset.line=id;remove.setAttribute('aria-label','Remove one '+name(id));
+   remove.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="icon-hint" aria-hidden="true">Remove one</span>';
    row.append(text,remove);items.append(row);
   }
   toggle.querySelector('.count').textContent=count;
   toggle.setAttribute('aria-label','Open cart, '+count+' '+(count===1?'item':'items'));
   empty.hidden=count>0;
+  summary.hidden=count===0;
   updateCheckout();
   dialog.querySelector('.cart-total strong').textContent=format.format(total/100);
   try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(cart)))}catch{}
@@ -174,6 +195,7 @@
    control.insertAdjacentElement('afterend',limitNote);limitNote.textContent=warning;
    return false;
   }
+  if(!busy&&!returnState)checkoutNote.textContent='';
   cart.set(id,quantity+1);render();announce(name(id)+' added to cart.');return true;
  }
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
@@ -184,7 +206,7 @@
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
   for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+'.webp';img.alt='';gallery.append(img);}
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').hidden=!Number.isInteger(product.cents);
-  pointerOutside=false;details.showModal();
+  details.showModal();
  }
  window.addEventListener('pageshow',event=>{if(event.persisted){clearLimit();restoreCart();render();}});
  sizeSelect.add(new Option('Size',''));
@@ -195,7 +217,8 @@
  for(const f of document.querySelectorAll('.detail-fallback'))f.hidden=true;
  for(const b of document.querySelectorAll('.cart-add[data-sku]')){
   const sku=b.dataset.sku, product=catalog[sku];
-  b.hidden=false;b.setAttribute('aria-label',product.sized?'Choose a size for '+product.name:'Add '+product.name+' to cart');
+  b.hidden=false;b.setAttribute('aria-label',product.sized?'Choose a size for '+product.name:'Add '+product.name+' to preview cart');
+  if(!product.sized)b.textContent='Add to preview cart';
   if(product.sized){b.textContent='Choose size';b.setAttribute('aria-haspopup','dialog');}
   b.addEventListener('click',()=>product.sized?openDetails(sku,b):add(sku,b));
  }
@@ -205,15 +228,24 @@
   if(add(activeSku+(product.sized?':'+sizeSelect.value:''),event.currentTarget))details.close();
  });
  details.addEventListener('close',()=>{if(details.open)return;clearLimit();if(detailOpener?.isConnected)detailOpener.focus();detailOpener=null;});
- details.querySelector('.cart-close').addEventListener('click',()=>details.close());
- function outside(event){const r=details.getBoundingClientRect();return event.target===details&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom);}
- details.addEventListener('pointerdown',e=>{pointerOutside=outside(e);});
- details.addEventListener('click',e=>{if(pointerOutside&&outside(e))details.close();pointerOutside=false;});
+ function bindDialogDismissal(panel){
+  const close=panel.querySelector('.cart-close');
+  let fromBackdrop=false;
+  const outside=(e)=>{
+   const {left,right,top,bottom}=panel.getBoundingClientRect();
+   return e.target===panel&&(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom);
+  };
+  close.addEventListener('click',()=>panel.close());
+  panel.addEventListener('pointerdown',e=>{fromBackdrop=outside(e);});
+  panel.addEventListener('pointercancel',()=>{fromBackdrop=false;});
+  panel.addEventListener('click',e=>{if(fromBackdrop&&outside(e))panel.close();fromBackdrop=false;});
+ }
+ bindDialogDismissal(details);bindDialogDismissal(dialog);
  toggle.hidden=false;toggle.addEventListener('click',()=>dialog.showModal());
- dialog.querySelector('.cart-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{if(!dialog.open&&toggle.getClientRects().length&&getComputedStyle(toggle).visibility!=='hidden')toggle.focus();});
  items.addEventListener('click',e=>{
   const b=e.target.closest('.cart-remove');if(!b)return;const id=b.dataset.line,n=cart.get(id);
-  clearLimit();if(n<=1)cart.delete(id);else cart.set(id,n-1);
+  clearLimit();if(!busy&&!returnState)checkoutNote.textContent='';if(n<=1)cart.delete(id);else cart.set(id,n-1);
   render();(Array.from(items.querySelectorAll('button')).find(b=>b.dataset.line===id)||items.querySelector('button')||dialog.querySelector('.cart-close')).focus();announce(name(id)+' removed from cart.');
  });
  render();
