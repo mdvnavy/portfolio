@@ -50,7 +50,39 @@ window.merchCollection = {
       "images": [
         "cultivated-tote"
       ],
-      "pathImages": true
+      "pathImages": true,
+      "designVariants": [
+        {
+          "label": "Plain",
+          "image": "cultivated-tote",
+          "extension": "webp",
+          "preorder": true
+        },
+        {
+          "label": "Jingle Bells",
+          "image": "cultivated-tote-bells",
+          "extension": "jpg",
+          "preorder": false
+        },
+        {
+          "label": "Wreath",
+          "image": "cultivated-tote-wreath",
+          "extension": "jpg",
+          "preorder": false
+        },
+        {
+          "label": "Nutcracker",
+          "image": "cultivated-tote-nutcracker",
+          "extension": "jpg",
+          "preorder": false
+        },
+        {
+          "label": "Little Drummer Boy",
+          "image": "cultivated-tote-drummer",
+          "extension": "jpg",
+          "preorder": false
+        }
+      ]
     },
     "cultivated-sock": {
       "name": "CULTIVATED ribbed crew socks",

@@ -73,3 +73,7 @@
 .detail-color-dot{display:inline-block;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;flex:none}
 .detail-copy .detail-color-note{font-size:.78rem;margin-top:4px}
 @media(max-width:565px){.detail-color-media img{max-height:clamp(140px,30vh,240px)}}
+
+.cultivated-featured-grid{margin-bottom:clamp(22px,4vw,46px)}
+@media(min-width:1000px){.cultivated-featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.cultivated-featured-grid{grid-template-columns:minmax(0,1fr)}}
