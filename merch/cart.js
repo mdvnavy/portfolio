@@ -200,11 +200,18 @@
  }
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
-  details.querySelector('#product-title').textContent=product.name;
-  details.querySelector('.detail-price').textContent=Number.isInteger(product.cents)?format.format(product.cents/100)+' CAD':'Coming Soon';
+  const title=details.querySelector('#product-title');
+  title.textContent=product.name;
+  if(product.name.startsWith('’')){
+   const apostrophe=document.createElement('span');
+   apostrophe.className='leading-apostrophe';apostrophe.textContent='’';
+   title.replaceChildren(apostrophe,product.name.slice(1));
+  }
+  const displayCents=product.cents??product.displayCents;
+  details.querySelector('.detail-price').textContent=Number.isInteger(displayCents)?format.format(displayCents/100)+' CAD':'Coming Soon';
   details.querySelector('#product-description').textContent=product.description;
   const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
-  for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+'.webp';img.alt='';gallery.append(img);}
+  for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+(product.imageFormat==='jpg'?'.jpg':'.webp');img.alt='';gallery.append(img);}
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').hidden=!Number.isInteger(product.cents);
   details.showModal();
  }

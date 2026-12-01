@@ -63,3 +63,4 @@
 .cart-items li>span{min-width:0;overflow-wrap:anywhere}
 .cart .icon-hint{pointer-events:none}
 @media(max-width:400px){.cart{padding:17px}}
+.leading-apostrophe{display:inline-block;margin-inline-end:.085em}

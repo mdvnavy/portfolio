@@ -16,3 +16,8 @@ assert.match(css,/\.cart-close:hover\{color:var\(--red\);background:transparent\
 assert.doesNotMatch(css,/\.cart-close:hover,/,'close icon is not part of the shared hover highlight');
 assert.match(css,/\.cart button:focus-visible[^}]+outline:/,'keyboard focus stays visible');
 console.log('Shared merch controls regressions pass on three collections.');
+const cultivated=await readFile('merch/cultivated/index.html','utf8');
+const holiday=cultivated.match(/<article id="tis-the-season">[\s\S]*?<\/article>/)?.[0];
+assert.equal((holiday?.match(/data-details="cultivated-tis-the-season-tee"/g)||[]).length,2);
+assert.match(holiday,/class="leading-apostrophe"/);
+assert.match(holiday,/data-holiday-tee-action hidden/);

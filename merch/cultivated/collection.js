@@ -1,5 +1,16 @@
 window.merchCollection = {
   "products": {
+    "cultivated-tis-the-season-tee": {
+      "name": "’Tis the Season tee",
+      "description": "A washed-black graphic tee with the illustrated ’Tis the Season print. Free local pickup. We’ll email you when it’s ready.",
+      "sized": false,
+      "images": [
+        "cultivated-tis-the-season"
+      ],
+      "imageFormat": "jpg",
+      "pathImages": true,
+      "displayCents": 6969
+    },
     "cultivated-tote": {
       "name": "CULTIVATED canvas tote",
       "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
