@@ -12,4 +12,7 @@ for(const route of ['','bash/','cultivated/']){
  assert.match(page,/<p class="cart-message cart-mode">/);
  assert.match(page,/<p class="cart-message cart-currency">/);
 }
+assert.match(css,/\.cart-close:hover\{color:var\(--red\);background:transparent\}/,'close icon turns red without a hover background');
+assert.doesNotMatch(css,/\.cart-close:hover,/,'close icon is not part of the shared hover highlight');
+assert.match(css,/\.cart button:focus-visible[^}]+outline:/,'keyboard focus stays visible');
 console.log('Shared merch controls regressions pass on three collections.');
