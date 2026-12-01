@@ -20,7 +20,7 @@ window.merchCollection = {
     },
     "bash-desk": {
       "name": "BASH desk mat",
-      "description": "A long stitched desk mat in black or slate grey, with the BASH wordmark and tagline centered just above the bottom edge.",
+      "description": "A long stitched desk mat in black or slate grey, with the BASH wordmark and tagline centred just above the bottom edge.",
       "sized": false,
       "images": [
         "bash-desk",
