@@ -216,7 +216,7 @@
    img.src='../'+color.image+'.jpg';
    img.alt=product.name+' in '+color.label;
    for(const [i,button] of buttons.entries())button.setAttribute('aria-pressed',String(i===selected));
-   colorNote.textContent=color.label+' · '+(color.preorder?'Planned for preorder':'Mockup only');
+   colorNote.textContent=color.label+' · '+(color.preorder?'pre-order':'TBD');
   }
   for(const [i,color] of product.colorMockups.entries()){
    const button=document.createElement('button');button.type='button';button.className='detail-color-option';
