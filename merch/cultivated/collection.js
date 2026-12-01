@@ -64,35 +64,40 @@ window.merchCollection = {
           "image": "cultivated-tote-bells-antique",
           "extension": "jpg",
           "preorder": false,
-          "cents": 4500
+          "cents": 4500,
+          "checkoutDesign": "jingle-bells"
         },
         {
           "label": "Jingle Bell Rock",
           "image": "cultivated-tote-jingle-bell-rock",
           "extension": "jpg",
           "preorder": false,
-          "cents": 4500
+          "cents": 4500,
+          "checkoutDesign": "jingle-bell-rock"
         },
         {
           "label": "Wreath",
           "image": "cultivated-tote-wreath-pinecones",
           "extension": "jpg",
           "preorder": false,
-          "cents": 4500
+          "cents": 4500,
+          "checkoutDesign": "wreath"
         },
         {
           "label": "Nutcracker",
           "image": "cultivated-tote-nutcracker",
           "extension": "jpg",
           "preorder": false,
-          "cents": 4500
+          "cents": 4500,
+          "checkoutDesign": "nutcracker"
         },
         {
           "label": "Little Drummer Boy",
           "image": "cultivated-tote-drummer",
           "extension": "jpg",
           "preorder": false,
-          "cents": 4500
+          "cents": 4500,
+          "checkoutDesign": "little-drummer-boy"
         }
       ]
     },

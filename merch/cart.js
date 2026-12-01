@@ -198,6 +198,28 @@
   if(!busy&&!returnState)checkoutNote.textContent='';
   cart.set(id,quantity+1);render();announce(name(id)+' added to cart.');return true;
  }
+ function graphicToteCheckout(sku,controls,variant,note){
+  graphicToteCheckout.ticket=null;
+  const graphic=details.querySelector('.detail-graphic-preorder');
+  const action=graphic?.querySelector('a');
+  if(!action)return;
+  graphic.hidden=true;action.removeAttribute('href');
+  delete action.dataset.design;
+  const design=variant?.checkoutDesign;
+  if(sku!=='cultivated-tote'||!design||location.protocol!=='https:'||!['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname))return;
+  const ticket=Symbol(); graphicToteCheckout.ticket=ticket;
+  fetch('https://bashsystems.net/api/merch-graphic-totes',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(5000)})
+   .then(r=>r.ok?r.json():null).then(release=>{
+    if(graphicToteCheckout.ticket!==ticket||activeSku!==sku||!details.open||!controls.contains(note)||release?.open!==true)return;
+    const item=release.items?.[design];
+    if(item?.cents!==4500||item.currency!=='cad'||item.fulfillment!=='pickup')return;
+    const url=new URL(item.checkout);
+    if(url.origin!=='https://buy.stripe.com'||url.username||url.password||url.search||url.hash||!/^\/[A-Za-z0-9]+$/.test(url.pathname)||url.pathname.toLowerCase().startsWith('/test'))return;
+    action.href=url.href;action.dataset.design=design;graphic.hidden=false;
+    action.setAttribute('aria-label','Preorder the '+variant.label+' tote');
+    note.textContent=variant.label+' · pre-order';
+   }).catch(()=>{});
+ }
  function renderColorMockups(product,gallery){
   const controls=details.querySelector('.detail-colors');
   if(!controls)return;
@@ -223,6 +245,7 @@
     const add=details.querySelector('.detail-add');
     add.hidden=add.disabled=!color.preorder||!Number.isInteger(product.cents);
     details.querySelector('.detail-price').textContent=format.format(color.cents/100)+' CAD';
+    graphicToteCheckout(activeSku,controls,color,colorNote);
    }
   }
   for(const [i,color] of variants.entries()){
@@ -235,6 +258,7 @@
  }
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
+  graphicToteCheckout(sku,null,null,null);
   const title=details.querySelector('#product-title');
   title.textContent=product.name;
   if(product.name.startsWith('’')){
