@@ -205,8 +205,8 @@
   if(controls.hidden)return;
   gallery.classList.add('detail-color-media');
   gallery.removeAttribute('aria-hidden');
-  const heading=document.createElement('p');heading.className='detail-colors-heading';heading.textContent='Color';
-  const choices=document.createElement('div');choices.className='detail-color-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','Color');
+  const heading=document.createElement('p');heading.className='detail-colors-heading';heading.textContent='Colour Variants';
+  const choices=document.createElement('div');choices.className='detail-color-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','Colour Variants');
   const colorNote=document.createElement('p');colorNote.className='detail-color-note';colorNote.setAttribute('aria-live','polite');
   controls.append(heading,choices,colorNote);
   const img=gallery.querySelector('img');
