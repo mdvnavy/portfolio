@@ -2,7 +2,7 @@ window.merchCollection = {
   "products": {
     "cultivated-tis-the-season-tee": {
       "name": "’Tis the Season tee",
-      "description": "An illustrated Holiday ’26 graphic tee. Free local pickup. We’ll email you when it’s ready.",
+      "description": "An illustrated Holiday ’26 graphic tee. Free local pickup.",
       "sized": false,
       "images": [
         "cultivated-tis-the-season"
