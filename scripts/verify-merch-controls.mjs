@@ -21,3 +21,9 @@ const holiday=cultivated.match(/<article id="tis-the-season">[\s\S]*?<\/article>
 assert.equal((holiday?.match(/data-details="cultivated-tis-the-season-tee"/g)||[]).length,2);
 assert.match(holiday,/class="leading-apostrophe"/);
 assert.match(holiday,/data-holiday-tee-action hidden/);
+const collection=await readFile('merch/cultivated/collection.js','utf8');
+const colorProduct=JSON.parse(collection.replace(/^window\.merchCollection =\s*/,'').trim().replace(/;$/,'')).products['cultivated-tis-the-season-tee'];
+assert.deepEqual(colorProduct.colorMockups.filter(x=>x.preorder).map(x=>x.label),['Black','Gray','White']);
+assert.deepEqual(colorProduct.colorMockups.filter(x=>!x.preorder).map(x=>x.label),['Forest green','Navy']);
+for(const color of colorProduct.colorMockups) assert.ok((await readFile('merch/'+color.image+'.jpg')).length>1000);
+assert.match(cultivated,/class="detail-colors" hidden/);

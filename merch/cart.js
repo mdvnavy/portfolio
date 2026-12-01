@@ -198,6 +198,33 @@
   if(!busy&&!returnState)checkoutNote.textContent='';
   cart.set(id,quantity+1);render();announce(name(id)+' added to cart.');return true;
  }
+ function renderColorMockups(product,gallery){
+  const controls=details.querySelector('.detail-colors');
+  if(!controls)return;
+  controls.replaceChildren();controls.hidden=!product.colorMockups?.length;
+  if(controls.hidden)return;
+  gallery.classList.add('detail-color-media');
+  gallery.removeAttribute('aria-hidden');
+  const heading=document.createElement('p');heading.className='detail-colors-heading';heading.textContent='Color mockups';
+  const choices=document.createElement('div');choices.className='detail-color-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','Color mockups');
+  const colorNote=document.createElement('p');colorNote.className='detail-color-note';colorNote.setAttribute('aria-live','polite');
+  controls.append(heading,choices,colorNote);
+  const img=gallery.querySelector('img');
+  const buttons=[];
+  function show(selected){
+   const color=product.colorMockups[selected];
+   img.src='../'+color.image+'.jpg';
+   img.alt=product.name+' in '+color.label;
+   for(const [i,button] of buttons.entries())button.setAttribute('aria-pressed',String(i===selected));
+   colorNote.textContent=color.label+' · '+(color.preorder?'Planned for preorder':'Mockup only');
+  }
+  for(const [i,color] of product.colorMockups.entries()){
+   const button=document.createElement('button');button.type='button';button.className='detail-color-option';
+   const swatch=document.createElement('span');swatch.className='detail-color-dot';swatch.setAttribute('aria-hidden','true');swatch.style.backgroundColor=color.swatch;
+   button.append(swatch,color.label);button.addEventListener('click',()=>show(i));buttons.push(button);choices.append(button);
+  }
+  show(0);
+ }
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
   const title=details.querySelector('#product-title');
@@ -210,8 +237,9 @@
   const displayCents=product.cents??product.displayCents;
   details.querySelector('.detail-price').textContent=Number.isInteger(displayCents)?format.format(displayCents/100)+' CAD':'Coming Soon';
   details.querySelector('#product-description').textContent=product.description;
-  const gallery=details.querySelector('.detail-media');gallery.replaceChildren();
+  const gallery=details.querySelector('.detail-media');gallery.replaceChildren();gallery.classList.remove('detail-color-media');gallery.setAttribute('aria-hidden','true');
   for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+(product.imageFormat==='jpg'?'.jpg':'.webp');img.alt='';gallery.append(img);}
+  renderColorMockups(product,gallery);
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';details.querySelector('.detail-add').hidden=!Number.isInteger(product.cents);
   details.showModal();
  }

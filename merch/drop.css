@@ -64,3 +64,12 @@
 .cart .icon-hint{pointer-events:none}
 @media(max-width:400px){.cart{padding:17px}}
 .leading-apostrophe{display:inline-block;margin-inline-end:.085em}
+.detail-colors{margin-top:14px}.detail-colors[hidden]{display:none}
+.detail-copy .detail-colors-heading{font-weight:800;font-size:.8rem;margin-bottom:4px}
+.detail-color-choices{display:flex;flex-wrap:wrap;gap:3px 6px}
+.detail-color-option{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;border-radius:3px;padding:0 8px;background:transparent;color:var(--ink);line-height:1.2;font-family:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
+.detail-color-option[aria-pressed="true"]{background:#e7ebe2}
+.detail-color-option:hover{text-decoration:underline;text-underline-offset:.15em}
+.detail-color-dot{display:inline-block;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;flex:none}
+.detail-copy .detail-color-note{font-size:.78rem;margin-top:4px}
+@media(max-width:565px){.detail-color-media img{max-height:clamp(140px,30vh,240px)}}
