@@ -222,7 +222,7 @@
    if(designs){
     const add=details.querySelector('.detail-add');
     add.hidden=add.disabled=!color.preorder||!Number.isInteger(product.cents);
-    details.querySelector('.detail-price').textContent=color.preorder?format.format(product.cents/100)+' CAD':'TBD';
+    details.querySelector('.detail-price').textContent=format.format(color.cents/100)+' CAD';
    }
   }
   for(const [i,color] of variants.entries()){
