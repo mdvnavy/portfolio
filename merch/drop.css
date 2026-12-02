@@ -77,3 +77,19 @@
 .cultivated-featured-grid{margin-bottom:clamp(22px,4vw,46px)}
 @media(min-width:1000px){.cultivated-featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.cultivated-featured-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Cultivated tote card. Checkout is still opened in the existing product dialog. */
+#cultivated-tote.has-tote-card-designs .product-media{background:#f8f7f2}
+#cultivated-tote.has-tote-card-designs .product-media img{width:100%;height:100%;object-fit:contain}
+#cultivated-tote.has-tote-card-designs [data-preorder-sku]{display:none}
+.tote-card-designs{margin:12px 0 0}
+.tote-card-note,.tote-card-status{font-size:.82rem;color:#31473c}
+.tote-card-note{margin:0 0 7px}.tote-card-status{margin:8px 0}
+.tote-card-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tote-card-choices button{appearance:none;border:0;padding:4px;min-height:44px;background:#eeeee6;color:inherit;cursor:pointer}
+.tote-card-choices img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tote-card-choices button[aria-pressed=true]{background:#d2e1d6}
+.tote-card-choices button:focus-visible{outline:2px solid #057140;outline-offset:2px}
+.tote-card-choose:not([hidden]){width:100%;text-align:left;cursor:pointer}
+.tote-card-choose[hidden]{display:none}
+@media(max-width:360px),(min-width:621px) and (max-width:720px){.tote-card-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.tote-card-choices img{height:48px;object-fit:contain}}
