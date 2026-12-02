@@ -1,0 +1,161 @@
+window.merchCollection = {
+  "products": {
+    "cultivated-tis-the-season-tee": {
+      "name": "’Tis the Season tee",
+      "description": "An illustrated Holiday ’26 graphic tee. Free local pickup.",
+      "sized": false,
+      "images": [
+        "cultivated-tis-the-season"
+      ],
+      "imageFormat": "jpg",
+      "pathImages": true,
+      "displayCents": 6969,
+      "colorMockups": [
+        {
+          "label": "Black",
+          "swatch": "#292925",
+          "image": "cultivated-tis-the-season",
+          "preorder": true
+        },
+        {
+          "label": "Gray",
+          "swatch": "#777777",
+          "image": "cultivated-tis-the-season-gray",
+          "preorder": true
+        },
+        {
+          "label": "White",
+          "swatch": "#f7f6f2",
+          "image": "cultivated-tis-the-season-white",
+          "preorder": true
+        },
+        {
+          "label": "Forest green",
+          "swatch": "#254138",
+          "image": "cultivated-tis-the-season-forest-green",
+          "preorder": false
+        },
+        {
+          "label": "Navy",
+          "swatch": "#28384c",
+          "image": "cultivated-tis-the-season-navy",
+          "preorder": false
+        }
+      ]
+    },
+    "cultivated-tote": {
+      "name": "CULTIVATED canvas tote",
+      "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
+      "sized": false,
+      "images": [
+        "cultivated-tote"
+      ],
+      "pathImages": true,
+      "designVariants": [
+        {
+          "label": "Plain",
+          "image": "cultivated-tote",
+          "extension": "webp",
+          "preorder": true,
+          "cents": 3500
+        },
+        {
+          "label": "Jingle Bells",
+          "image": "cultivated-tote-bells-antique",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500,
+          "checkoutDesign": "jingle-bells"
+        },
+        {
+          "label": "Jingle Bell Rock",
+          "image": "cultivated-tote-jingle-bell-rock",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500,
+          "checkoutDesign": "jingle-bell-rock"
+        },
+        {
+          "label": "Wreath",
+          "image": "cultivated-tote-wreath-pinecones",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500,
+          "checkoutDesign": "wreath"
+        },
+        {
+          "label": "Nutcracker",
+          "image": "cultivated-tote-nutcracker",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500,
+          "checkoutDesign": "nutcracker"
+        },
+        {
+          "label": "Little Drummer Boy",
+          "image": "cultivated-tote-drummer",
+          "extension": "jpg",
+          "preorder": false,
+          "cents": 4500,
+          "checkoutDesign": "little-drummer-boy"
+        }
+      ]
+    },
+    "cultivated-sock": {
+      "name": "CULTIVATED ribbed crew socks",
+      "description": "Natural ribbed crew socks with the CULTIVATED wordmark across the cuff.",
+      "sized": false,
+      "images": [
+        "cultivated-sock"
+      ],
+      "pathImages": true
+    },
+    "high-altitude": {
+      "name": "High Guide tee",
+      "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
+      "sized": true,
+      "images": [
+        "high-altitude-orbit"
+      ],
+      "imageFormat": "png",
+      "pathImages": true
+    },
+    "cultivated-vinyl": {
+      "name": "CULTIVATED Triple Cs clay sticker",
+      "description": "A die-cut vinyl sticker concept featuring the approved darker clay Triple Cs, with the original flame detail and two-tone finish. The black original is included as an artwork reference.",
+      "sized": false,
+      "images": [
+        "cultivated-clay-product",
+        "cultivated-vinyl"
+      ],
+      "pathImages": true
+    },
+    "cultivated-cream-mat": {
+      "name": "CULTIVATED cream desk mat",
+      "description": "A cream extended desk mat with a stitched edge and an oxblood CULTIVATED CO. wordmark in the lower right.",
+      "sized": false,
+      "images": [
+        "cultivated-cream-mat"
+      ],
+      "pathImages": true
+    },
+    "cultivated-cream-mug": {
+      "name": "CULTIVATED cream mug",
+      "description": "A cream ceramic mug with the oxblood CULTIVATED CO. wordmark on the front.",
+      "sized": false,
+      "images": [
+        "cultivated-cream-mug"
+      ],
+      "pathImages": true
+    },
+    "cultivated-candy-cane-crew": {
+      "name": "CULTIVATED candy cane crew socks",
+      "description": "A black ribbed crew sock with a compact crossed candy cane crest and a cream CULT wordmark underneath. Part of the Holiday Collection. Product mockup shown.",
+      "sized": false,
+      "images": [
+        "cultivated-candy-cane-crew"
+      ],
+      "pathImages": true
+    }
+  }
+};
