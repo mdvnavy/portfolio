@@ -220,7 +220,7 @@
     note.textContent=variant.label+' · pre-order';
    }).catch(()=>{});
  }
- function renderColorMockups(product,gallery){
+ function renderColorMockups(product,gallery,initialDesign=0){
   const controls=details.querySelector('.detail-colors');
   if(!controls)return;
   const designs=product.designVariants;
@@ -246,6 +246,7 @@
     add.hidden=add.disabled=!color.preorder||!Number.isInteger(product.cents);
     details.querySelector('.detail-price').textContent=format.format(color.cents/100)+' CAD';
     graphicToteCheckout(activeSku,controls,color,colorNote);
+    if(activeSku==='cultivated-tote'&&!color.checkoutDesign)showLivePlainTote(controls);
    }
   }
   for(const [i,color] of variants.entries()){
@@ -254,7 +255,7 @@
    if(!designs)button.append(swatch);
    button.append(color.label);button.addEventListener('click',()=>show(i));buttons.push(button);choices.append(button);
   }
-  show(0);
+  show(designs&&variants[initialDesign]?initialDesign:0);
  }
  function openDetails(sku, opener){ detailOpener=opener; opener.focus({preventScroll:true});
   const product=catalog[sku];activeSku=sku;
@@ -273,12 +274,50 @@
   for(const id of product.images){const img=document.createElement('img');img.src=(collection?'../':'')+(product.pathImages?id:'tia-'+id)+(product.imageFormat==='jpg'?'.jpg':product.imageFormat==='png'?'.png':'.webp');img.alt='';gallery.append(img);}
   sizeField.hidden=!product.sized;sizeSelect.disabled=!product.sized;sizeSelect.value='';
   const detailAdd=details.querySelector('.detail-add');detailAdd.hidden=!Number.isInteger(product.cents);detailAdd.disabled=false;
-  renderColorMockups(product,gallery);
+  renderColorMockups(product,gallery,sku==='cultivated-tote'?toteCardSelection:0);
   details.showModal();
  }
  window.addEventListener('pageshow',event=>{if(event.persisted){clearLimit();restoreCart();render();}});
  sizeSelect.add(new Option('Size',''));
  for(const size of sizes)sizeSelect.add(new Option(size,size));
+ const toteCard=document.querySelector('.cultivated-collection #cultivated-tote');
+ const toteCardPicker=toteCard?.querySelector('.tote-card-designs');
+ const toteCardImage=toteCard?.querySelector('.product-media img');
+ const toteVariants=catalog['cultivated-tote']?.designVariants;
+ let toteCardSelection=0;
+ function showLivePlainTote(controls){
+  const verified=toteCard?.querySelector('[data-preorder-sku="cultivated-tote"]');
+  const source=verified?.querySelector('a[data-live-preorder]');
+  const graphic=details.querySelector('.detail-graphic-preorder');
+  const action=graphic?.querySelector('a');
+  if(!verified||verified.hidden||!source?.hasAttribute('href')||!action||activeSku!=='cultivated-tote'||
+     controls.querySelector('.detail-color-option[aria-pressed="true"]')!==controls.querySelector('.detail-color-option'))return;
+  action.href=source.href;action.setAttribute('aria-label','Preorder the Plain tote');graphic.hidden=false;
+  details.querySelector('.detail-add').hidden=true;
+ }
+ if(toteCardPicker&&toteCardImage&&toteVariants?.length){
+  const note=document.createElement('p');note.className='tote-card-note';note.textContent=toteVariants.length+' designs · $35 plain / $45 graphic';
+  const choices=document.createElement('div');choices.className='tote-card-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','Tote designs');
+  const status=document.createElement('p');status.className='tote-card-status';status.setAttribute('aria-live','polite');
+  const buttons=toteVariants.map((variant,i)=>{
+   const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',variant.label);button.title=variant.label;
+   const img=document.createElement('img');img.alt='';img.loading='lazy';img.src='../'+variant.image+'.'+(variant.extension||'jpg');
+   button.append(img);button.addEventListener('click',()=>preview(i));choices.append(button);return button;
+  });
+  function preview(index){
+   const variant=toteVariants[index];toteCardSelection=index;
+   toteCardImage.src='../'+variant.image+'.'+(variant.extension||'jpg');
+   toteCardImage.alt=variant.label+' Cultivated canvas tote';
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   status.textContent=variant.label+' · '+new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(variant.cents/100)+' CAD';
+  }
+  toteCardPicker.append(note,choices,status);toteCardPicker.hidden=false;preview(0);
+  toteCard.classList.add('has-tote-card-designs');
+  const plainRelease=toteCard.querySelector('[data-preorder-sku]');
+  if(plainRelease)new MutationObserver(()=>{
+   if(details.open&&activeSku==='cultivated-tote')showLivePlainTote(details.querySelector('.detail-colors'));
+  }).observe(plainRelease,{attributes:true,attributeFilter:['hidden']});
+ }
  for(const b of document.querySelectorAll('[data-details]')){
   b.hidden=false;b.addEventListener('click',()=>openDetails(b.dataset.details,b));
  }
