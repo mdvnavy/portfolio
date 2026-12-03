@@ -6,8 +6,8 @@
  if(!grid||!panel||!index||!nav||!products)return;
  const launch=[
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',cents:6969,action:'[data-holiday-tee-action]',choice:'Choose size and colour at checkout.'},
-  {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Choose size at checkout.'},
-  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''}
+  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
+  {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Choose size at checkout.'}
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
@@ -115,7 +115,7 @@
  function detail(item){
   let selected=0, serial=0;const p=products[item.sku],opts=optionList(item,p);
   const i=launch.indexOf(item);
-  const next=launch[(i+1)%launch.length];
+  const next=[...launch.slice(i+1),...launch.slice(0,i)].find(d=>d.sku!=='cultivated-tote');
   const row=el('div','','retail-product');const media=el('div','','retail-hero'),hero=el('img');hero.dataset.fashionImage='';media.append(hero);
   const details=el('div','','retail-product-info'), h=el('h1',p.name);h.tabIndex=-1;
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
@@ -159,8 +159,7 @@
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
   let idle;strip.addEventListener('scroll',()=>{strip.dataset.scrolling='';clearTimeout(idle);idle=setTimeout(()=>delete strip.dataset.scrolling,550);},{passive:true});
-  const ordered=[...launch.filter(d=>d.sku!=='cultivated-tote'),launch.find(d=>d.sku==='cultivated-tote')];
-  const items=[...ordered,...grid.querySelectorAll('.cultivated-teaser')];
+  const items=[...launch,...grid.querySelectorAll('.cultivated-teaser')];
   for(const item of items){
    const future=item instanceof HTMLElement;
    const original=future?item:grid.querySelector('#'+item.card);
