@@ -93,3 +93,13 @@
 .tote-card-choose:not([hidden]){width:100%;font:inherit;text-align:left;cursor:pointer}
 .tote-card-choose[hidden]{display:none}
 @media(max-width:360px),(min-width:621px) and (max-width:720px){.tote-card-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.tote-card-choices img{height:48px;object-fit:contain}}
+
+.cultivated-teasers{margin:0 0 clamp(28px,5vw,60px)}
+.cultivated-teasers>h2{margin-bottom:clamp(14px,2vw,22px)}
+.cultivated-teaser .product-media{background:#dfdfdf}
+.cultivated-teaser .product-media img{object-fit:cover;padding:0}
+.cultivated-teaser h3{margin:0;font-size:clamp(1.1rem,2.3vw,1.65rem);letter-spacing:-.04em;line-height:1.12}
+.cultivated-teaser .caption{align-items:start}
+.cultivated-teaser .product-meta{white-space:nowrap}
+@media(min-width:1000px){.cultivated-teaser-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.cultivated-teaser-grid{grid-template-columns:minmax(0,1fr)}}
