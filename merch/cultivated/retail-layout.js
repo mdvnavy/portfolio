@@ -122,7 +122,7 @@
   select(0);
   return h;
  }
- const yByArt={tote:66.633,bells:74.155,rock:74.343,wreath:76.751,nut:58.676,drummer:58.998};
+ const yByArt={tote:66.633,"jingle-bells":74.155,"jingle-bell-rock":74.343,wreath:76.751,nutcracker:58.676,"little-drummer-boy":58.998};
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
