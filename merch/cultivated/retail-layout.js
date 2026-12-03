@@ -12,7 +12,7 @@
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const optionList=(d,p)=>p.designVariants
-   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'}))
+   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+(v.checkoutDesign?'?canvas=2':'')}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
