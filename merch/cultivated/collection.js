@@ -1,7 +1,7 @@
 window.merchCollection = {
   "products": {
     "cultivated-tis-the-season-tee": {
-      "name": "’Tis the Season tee",
+      "name": "’Tis The Season Tee",
       "description": "An illustrated Holiday ’26 graphic tee. Free local pickup.",
       "sized": false,
       "images": [
@@ -44,7 +44,7 @@ window.merchCollection = {
       ]
     },
     "cultivated-tote": {
-      "name": "CULTIVATED canvas tote",
+      "name": "CULTIVATED Canvas Tote",
       "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
       "sized": false,
       "images": [
@@ -102,7 +102,7 @@ window.merchCollection = {
       ]
     },
     "cultivated-sock": {
-      "name": "CULTIVATED ribbed crew socks",
+      "name": "CULTIVATED Ribbed Crew Socks",
       "description": "Natural ribbed crew socks with the CULTIVATED wordmark across the cuff.",
       "sized": false,
       "images": [
@@ -111,7 +111,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "high-altitude": {
-      "name": "High Guide tee",
+      "name": "High Guide Tee",
       "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
       "sized": true,
       "images": [
@@ -121,7 +121,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-vinyl": {
-      "name": "CULTIVATED Triple Cs clay sticker",
+      "name": "CULTIVATED Triple Cs Clay Sticker",
       "description": "A die-cut vinyl sticker concept featuring the approved darker clay Triple Cs, with the original flame detail and two-tone finish. The black original is included as an artwork reference.",
       "sized": false,
       "images": [
@@ -131,7 +131,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-cream-mat": {
-      "name": "CULTIVATED cream desk mat",
+      "name": "CULTIVATED Cream Desk Mat",
       "description": "A cream extended desk mat with a stitched edge and an oxblood CULTIVATED CO. wordmark in the lower right.",
       "sized": false,
       "images": [
@@ -140,7 +140,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-cream-mug": {
-      "name": "CULTIVATED cream mug",
+      "name": "CULTIVATED Cream Mug",
       "description": "A cream ceramic mug with the oxblood CULTIVATED CO. wordmark on the front.",
       "sized": false,
       "images": [
@@ -149,7 +149,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-candy-cane-crew": {
-      "name": "CULTIVATED candy cane crew socks",
+      "name": "CULTIVATED Candy Cane Crew Socks",
       "description": "A black ribbed crew sock with a compact crossed candy cane crest and a cream CULT wordmark underneath. Part of the Holiday Collection. Product mockup shown.",
       "sized": false,
       "images": [
