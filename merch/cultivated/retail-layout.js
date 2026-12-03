@@ -6,8 +6,8 @@
  if(!grid||!panel||!index||!nav||!products)return;
  const launch=[
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',cents:6969,action:'[data-holiday-tee-action]',choice:'Choose size and colour at checkout.'},
-  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
-  {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Choose size at checkout.'}
+  {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Choose size at checkout.'},
+  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''}
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
@@ -21,8 +21,8 @@
   if(sku)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return a;}
  function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
- const storage='cultivated-stock-cart-v1';
- const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&bySku.has(x.sku)&&optionList(bySku.get(x.sku),products[x.sku])[x.opt]&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt)===i):[];
+ const storage='cultivated-stock-cart-v1', sizes=['S','M','L','XL','2XL'];
+ const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&bySku.has(x.sku)&&optionList(bySku.get(x.sku),products[x.sku])[x.opt]&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
  let cart=[];try{cart=entries(JSON.parse(localStorage.getItem(storage)));}catch{}
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const releaseCache=new Map();
@@ -96,7 +96,7 @@
    const d=bySku.get(entry.sku),p=products[entry.sku],x=optionList(d,p)[entry.opt];
    const row=el('article','','retail-cart-row');
    const image=el('img');image.src=x.src;image.alt='';
-   const title=link(p.name,{sku:d.sku}),info=el('div');info.append(title,el('p',x.label+' · '+currency.format(x.cents/100),'retail-help'));
+   const title=link(p.name,{sku:d.sku}),info=el('div');info.append(title,el('p',x.label+(entry.size?' · '+entry.size:'')+' · '+currency.format(x.cents/100),'retail-help'));
    const tools=el('div','','retail-line-actions'),pay=el('a','checkout now','retail-order'),status=el('span','Checking availability…','retail-help');
    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove '+p.name+' '+x.label);
    remove.onclick=()=>{cart=cart.filter(y=>y!==entry);show(false);(panel.querySelector('.retail-remove')||panel.querySelector('h1'))?.focus();};
@@ -124,15 +124,22 @@
   const buttons=opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
     const im=el('img');im.src=o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
   const price=el('p','','retail-price');price.dataset.fashionPrice='';
+  const sized=item.sku!=='cultivated-tote';
+  const size=sized?el('select','','retail-size'):null;
+  if(size){
+   size.setAttribute('aria-label','Size');size.required=true;
+   const placeholder=el('option','Select Size');placeholder.value='';size.append(placeholder);
+   for(const n of sizes)size.append(el('option',n));
+  }
   const pay=el('button','add to cart','retail-order');pay.dataset.fashionCheckout='';pay.type='button';pay.disabled=true;
-  pay.onclick=()=>{if(pay.disabled)return;const opt=p.colorMockups?0:selected;const novel=!cart.some(x=>x.sku===item.sku&&x.opt===opt);if(cart.length>=24&&novel)return;if(novel)cart.push({sku:item.sku,opt});syncCart();page.querySelector('[data-retail-announcement]').textContent=p.name+(novel?' added to cart.':' is already in your cart.');};
+  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;const opt=selected,chosenSize=size?.value||undefined;const novel=!cart.some(x=>x.sku===item.sku&&x.opt===opt&&x.size===chosenSize);if(cart.length>=24&&novel)return;if(novel)cart.push({sku:item.sku,opt,size:chosenSize});syncCart();page.querySelector('[data-retail-announcement]').textContent=p.name+(novel?' added to cart.':' is already in your cart.');};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const foot=el('p',[item.choice,'Free local pickup.'].filter(Boolean).join(' '),'retail-help');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
   const nextLink=link(next.sku==='cultivated-tote'?'next tote ›':'next tee ›',{sku:next.sku});
   nextLink.className='retail-next';
   const keep=link('keep shopping');keep.className='retail-keep';
-  actions.append(pay,keep);payment.append(nextLink,actions);
+  actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
   details.append(h,choice,description,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
@@ -182,8 +189,10 @@
   if(media){const a=link('',{sku:item.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+products[item.sku].name);media.replaceWith(a);}
   if(title){const a=link(products[item.sku].name,{sku:item.sku});a.className='retail-product-link';title.replaceWith(a);}
  }
- const footer=page.querySelector('.shop-foot'), collectionLinks=grid.querySelector('.collection-nav');
- if(footer&&collectionLinks)footer.append(collectionLinks);
+ const foot=page.querySelector('.retail-foot-nav');foot.hidden=false;
+ for(const [sel,options] of [['[data-foot-shop]',{}],['[data-foot-all]',{all:true}]]){
+  const a=foot.querySelector(sel);a.href=route(options);a.dataset.retailLink='';
+ }
  const title= document.title;
  function show(focus){
   cleanup();cleanup=()=>{};const q=new URL(location.href).searchParams;
