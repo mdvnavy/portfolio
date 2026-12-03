@@ -115,9 +115,9 @@ window.merchCollection = {
       "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
       "sized": true,
       "images": [
-        "high-altitude-orbit"
+        "cultivated/high-guide-transparent"
       ],
-      "imageFormat": "png",
+      "imageFormat": "webp",
       "pathImages": true
     },
     "cultivated-vinyl": {
