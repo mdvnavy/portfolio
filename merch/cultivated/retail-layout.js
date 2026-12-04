@@ -12,7 +12,7 @@
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const optionList=(d,p)=>p.designVariants
-   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+(v.checkoutDesign?'?canvas=2':'')}))
+   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
@@ -154,7 +154,7 @@
   select(0);
   return h;
  }
- const yByArt={tote:66.633,"jingle-bells":74.155,"jingle-bell-rock":74.343,wreath:76.751,nutcracker:58.676,"little-drummer-boy":58.998};
+ const yByArt={tote:70.2,"jingle-bells":70.3,"jingle-bell-rock":70.3,wreath:71.1,nutcracker:66.3,"little-drummer-boy":66.3};
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');

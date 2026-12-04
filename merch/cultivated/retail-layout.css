@@ -185,3 +185,8 @@
  [data-retail-route="shop"] [data-standard-grid]{padding-top:23px}
  .retail-size{min-height:42px}
 }
+
+.cultivated-collection[data-retail-route] .grid .product-media img[src*="tote-images/"],
+.retail-hero img[src*="tote-images/"],
+.retail-cart-row img[src*="tote-images/"],
+.retail-tote-art img[src*="tote-images/"]{mix-blend-mode:normal}
