@@ -10,8 +10,13 @@
   {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Choose size at checkout.'}
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
+ const snowman=[
+  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'Do You Wanna Build A Snowman? Tee'},
+  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt'}
+ ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.',endpoint:'merch-snowman'}));
+ const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'.webp'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
- const optionList=(d,p)=>p.designVariants
+ const optionList=(d,p)=>d.endpoint==='merch-snowman'?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
@@ -23,7 +28,7 @@
  function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
  const storage='cultivated-stock-cart-v1', sizes=['S','M','L','XL','2XL'];
  const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&bySku.has(x.sku)&&optionList(bySku.get(x.sku),products[x.sku])[x.opt]&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
- let cart=[];try{cart=entries(JSON.parse(localStorage.getItem(storage)));}catch{}
+ let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const releaseCache=new Map();
  const teeEndpoints={'cultivated-tis-the-season-tee':'merch-holiday-tee','high-altitude':'merch-high-altitude'};
@@ -54,12 +59,12 @@
  }
  async function checkout(d,x){
   if(!validHost())return {url:'',temporary:false};
-  const graphic=x.checkoutDesign,tee=teeEndpoints[d.sku];
-  const release=await readRelease(graphic?'merch-graphic-totes':tee||'merch-release');
+  const graphic=x.checkoutDesign,tee=teeEndpoints[d.sku],wave=d.endpoint;
+  const release=await readRelease(graphic?'merch-graphic-totes':wave||tee||'merch-release');
   if(!release)return {url:'',temporary:true};
   if(release.open!==true)return {url:'',temporary:false};
   const item=graphic?release.items?.[graphic]:tee?release:release.items?.[d.sku];
-  const scopeOK=graphic||tee&&item?.sku===d.sku||!tee&&release.scope==='cultivated-tote';
+  const scopeOK=wave?release.scope==='cultivated-snowman'&&item?.sku===d.sku:graphic||tee&&item?.sku===d.sku||!tee&&release.scope==='cultivated-tote';
   const url=scopeOK&&item?.cents===x.cents&&item.currency==='cad'&&item.fulfillment==='pickup'?actionUrl(item.checkout):'';
   return {url,temporary:false};
  }
@@ -74,7 +79,7 @@
   node.hidden=!!result.url;
  }
  function syncCart(){
-  try{localStorage.setItem(storage,JSON.stringify(cart));}catch{}
+  try{const pending=Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)&&!bySku.has(x.sku)):[];localStorage.setItem(storage,JSON.stringify([...cart,...pending]));}catch{}
   const cartTarget=nav.querySelector('[data-retail-cart]');
   cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+cart.length+' items');
   cartTarget.querySelector('[data-count]').textContent=cart.length;
@@ -208,6 +213,36 @@
   e.preventDefault();history.pushState({},'',a.href);show(true);
  });
  window.addEventListener('popstate',()=>show(true));show(false);
+ async function loadSnowman(){
+  if(!validHost())return;
+  const r=await readRelease('merch-snowman');
+  if(r?.open!==true||r.scope!=='cultivated-snowman')return;
+  const links=snowman.map(d=>{
+   const p=r.items?.[d.sku];
+   return p?.sku===d.sku&&p.cents===d.cents&&p.currency==='cad'&&p.fulfillment==='pickup'&&actionUrl(p.checkout);
+  });
+  if(links.some(x=>!x)||new Set(links).size!==2)return;
+  const cards=snowman.map(d=>grid.querySelector('#'+d.card));
+  const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
+  if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
+  const opts=snowman.flatMap(snowmanOptions);
+  const ready=await Promise.all(opts.map(o=>new Promise(resolve=>{
+   const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=o.src;
+  })));
+  if(ready.some(x=>!x))return;
+  snowman.forEach((d,i)=>{
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee."};
+   bySku.set(d.sku,d);launch.push(d);
+   const im=card.querySelector('img');im.src=opts[i*2].src;im.alt=d.name+' in Black';
+   const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
+   const title=card.querySelector('.caption h3');const h=el('h2');const t=link(d.name,{sku:d.sku});t.className='retail-product-link';h.append(t);title.replaceWith(h);
+   const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
+   card.classList.remove('cultivated-teaser');liveGrid.append(card);
+  });
+  cart=entries([...cart,...(Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)):[])]);
+  previous=[];show(false);
+ }
+ loadSnowman();
  if(validHost()&&page.dataset.retailRoute==='shop'){
   for(const endpoint of [...Object.values(teeEndpoints),'merch-release','merch-graphic-totes'])readRelease(endpoint);
  }
