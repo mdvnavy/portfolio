@@ -1,5 +1,5 @@
 .retail-nav[hidden],.retail-order[hidden],[data-standard-grid][hidden],[data-immersive-product][hidden],[data-immersive-index][hidden],.retail-thumbs[hidden]{display:none!important}
-.cultivated-collection[data-retail-route]{--retail-paper:#fdfdfa;--retail-wash:#eff0ea;--retail-ink:#19251d;--retail-muted:#455747;background:var(--retail-paper);color:var(--retail-ink)}
+.cultivated-collection[data-retail-route]{--retail-paper:#fdfdfa;--retail-wash:#eff0ea;--retail-tile:#f8f7f2;--retail-ink:#19251d;--retail-muted:#455747;background:var(--retail-paper);color:var(--retail-ink)}
 .cultivated-collection[data-retail-route] .rail{position:sticky;top:0;background:var(--retail-paper);z-index:5;border-bottom:0;padding-block:12px}
 .cultivated-collection[data-retail-route] .rail .mark{width:45px;height:auto}
 .cultivated-collection[data-retail-route] main{max-width:1120px}
@@ -144,7 +144,7 @@
 .retail-option,.retail-help,.retail-status,.retail-next,.retail-mini-count,.retail-mini-subtotal,.retail-order,.retail-keep,.retail-mini-edit,.retail-mini-pay{font-family:var(--retail-mono)}
 .retail-mini:not([hidden]){top:calc(82px + var(--shop-top))}
 .retail-strip{width:min(500px,100%);margin:60px auto 32px;max-height:min(70vh,540px)}
-.retail-strip-image{background:#eeefe9}
+.retail-strip-image{background:var(--retail-tile)}
 .retail-strip-image img[src*="/tote-images/"],.retail-hero img[src*="tote-images/"],.grid .product-media img[src*="tote-images/"]{background:transparent;mix-blend-mode:normal}
 .retail-strip .retail-tote-art img{width:min(112%,110px)}
 .retail-strip .retail-tote-strip{height:65px}
@@ -174,7 +174,8 @@
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta,
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta>span{white-space:nowrap;font:12px/1.45 var(--retail-mono)!important;color:var(--retail-muted)}
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta small{display:none}
-.cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid .product-media{background:var(--retail-wash)}
+.cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid .product-media{background:var(--retail-tile)}
+.cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid #cultivated-tote.has-tote-card-designs .product-media img{position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:auto;max-height:none;object-fit:contain}
 .cultivated-collection[data-retail-route="shop"] .cultivated-teasers{margin-top:46px}
 .cultivated-collection[data-retail-route="shop"] #holiday-teaser-heading{margin:0 0 14px;font:12px/1.45 var(--retail-mono);text-transform:uppercase;letter-spacing:.055em;color:var(--retail-muted)}
 .retail-size{border:0;border-radius:0;background:var(--retail-wash);color:var(--retail-ink);min-height:23px;width:100%;font:12px var(--retail-mono);text-align:center}
