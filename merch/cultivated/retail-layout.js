@@ -12,7 +12,7 @@
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const optionList=(d,p)=>p.designVariants
-   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+(v.checkoutDesign?'?canvas=2':'')}))
+   ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
@@ -154,7 +154,6 @@
   select(0);
   return h;
  }
- const yByArt={tote:66.633,"jingle-bells":74.155,"jingle-bell-rock":74.343,wreath:76.751,nutcracker:58.676,"little-drummer-boy":58.998};
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
@@ -169,7 +168,7 @@
    if(!future&&item.sku==='cultivated-tote'){
     for(const o of optionList(item,products[item.sku])){
      const col=el('span','','retail-tote-art'), img=el('img');img.src=o.src;img.alt=o.label;img.loading='lazy';
-     img.style.setProperty('--print-y',(yByArt[o.checkoutDesign||'tote']||72)+'%');col.append(img);display.append(col);
+     img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
    }else{const image=original.querySelector('.product-media img').cloneNode(false);image.loading='lazy';image.alt='';display.append(image);}

@@ -48,53 +48,53 @@ window.merchCollection = {
       "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
       "sized": false,
       "images": [
-        "cultivated-tote"
+        "cultivated/tote-images/plain"
       ],
       "pathImages": true,
       "designVariants": [
         {
           "label": "Plain",
-          "image": "cultivated-tote",
+          "image": "cultivated/tote-images/plain",
           "extension": "webp",
           "preorder": true,
           "cents": 3500
         },
         {
           "label": "Jingle Bells",
-          "image": "cultivated-tote-bells-antique",
-          "extension": "jpg",
+          "image": "cultivated/tote-images/jingle-bells",
+          "extension": "webp",
           "preorder": false,
           "cents": 4500,
           "checkoutDesign": "jingle-bells"
         },
         {
           "label": "Jingle Bell Rock",
-          "image": "cultivated-tote-jingle-bell-rock",
-          "extension": "jpg",
+          "image": "cultivated/tote-images/jingle-bell-rock",
+          "extension": "webp",
           "preorder": false,
           "cents": 4500,
           "checkoutDesign": "jingle-bell-rock"
         },
         {
           "label": "Wreath",
-          "image": "cultivated-tote-wreath-pinecones",
-          "extension": "jpg",
+          "image": "cultivated/tote-images/wreath",
+          "extension": "webp",
           "preorder": false,
           "cents": 4500,
           "checkoutDesign": "wreath"
         },
         {
           "label": "Nutcracker",
-          "image": "cultivated-tote-nutcracker",
-          "extension": "jpg",
+          "image": "cultivated/tote-images/nutcracker",
+          "extension": "webp",
           "preorder": false,
           "cents": 4500,
           "checkoutDesign": "nutcracker"
         },
         {
           "label": "Little Drummer Boy",
-          "image": "cultivated-tote-drummer",
-          "extension": "jpg",
+          "image": "cultivated/tote-images/little-drummer-boy",
+          "extension": "webp",
           "preorder": false,
           "cents": 4500,
           "checkoutDesign": "little-drummer-boy"
