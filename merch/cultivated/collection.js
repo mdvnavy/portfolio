@@ -43,7 +43,7 @@ window.merchCollection = {
         }
       ]
     },
-    "cultivated/tote-images/plain": {
+    "cultivated-tote": {
       "name": "CULTIVATED Canvas Tote",
       "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
       "sized": false,
