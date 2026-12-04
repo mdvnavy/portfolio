@@ -11,12 +11,12 @@
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const snowman=[
-  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'Do You Wanna Build A Snowman? Tee'},
-  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt'}
- ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.',endpoint:'merch-snowman'}));
+  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'Do You Wanna Build A Snowman? Tee',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
+  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
+ ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'.webp'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
- const optionList=(d,p)=>d.endpoint==='merch-snowman'?snowmanOptions(d):p.designVariants
+ const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
@@ -59,12 +59,13 @@
  }
  async function checkout(d,x){
   if(!validHost())return {url:'',temporary:false};
-  const graphic=x.checkoutDesign,tee=teeEndpoints[d.sku],wave=d.endpoint;
-  const release=await readRelease(graphic?'merch-graphic-totes':wave||tee||'merch-release');
+  if(d.hostedCheckout)return {url:actionUrl(d.hostedCheckout),temporary:false};
+  const graphic=x.checkoutDesign,tee=teeEndpoints[d.sku];
+  const release=await readRelease(graphic?'merch-graphic-totes':tee||'merch-release');
   if(!release)return {url:'',temporary:true};
   if(release.open!==true)return {url:'',temporary:false};
   const item=graphic?release.items?.[graphic]:tee?release:release.items?.[d.sku];
-  const scopeOK=wave?release.scope==='cultivated-snowman'&&item?.sku===d.sku:graphic||tee&&item?.sku===d.sku||!tee&&release.scope==='cultivated-tote';
+  const scopeOK=graphic||tee&&item?.sku===d.sku||!tee&&release.scope==='cultivated-tote';
   const url=scopeOK&&item?.cents===x.cents&&item.currency==='cad'&&item.fulfillment==='pickup'?actionUrl(item.checkout):'';
   return {url,temporary:false};
  }
@@ -215,12 +216,7 @@
  window.addEventListener('popstate',()=>show(true));show(false);
  async function loadSnowman(){
   if(!validHost())return;
-  const r=await readRelease('merch-snowman');
-  if(r?.open!==true||r.scope!=='cultivated-snowman')return;
-  const links=snowman.map(d=>{
-   const p=r.items?.[d.sku];
-   return p?.sku===d.sku&&p.cents===d.cents&&p.currency==='cad'&&p.fulfillment==='pickup'&&actionUrl(p.checkout);
-  });
+  const links=snowman.map(d=>actionUrl(d.hostedCheckout));
   if(links.some(x=>!x)||new Set(links).size!==2)return;
   const cards=snowman.map(d=>grid.querySelector('#'+d.card));
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
