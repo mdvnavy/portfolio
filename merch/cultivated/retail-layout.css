@@ -192,3 +192,11 @@
 .retail-hero img[src*="tote-images/"],
 .retail-cart-row img[src*="tote-images/"],
 .retail-tote-art img[src*="tote-images/"]{mix-blend-mode:normal}
+
+/* Wave 2 uses the same approved tee photography in every view. */
+.cultivated-collection[data-retail-route] .grid :is(#snowman-alternate,#snowman-original) .product-media img{
+ position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);width:78%;height:auto;max-height:none;mix-blend-mode:darken;
+}
+.retail-hero img[src$="-approved.webp"],
+.retail-strip-image img[src$="-approved.webp"],
+.retail-cart-row>img[src$="-approved.webp"]{mix-blend-mode:darken}
