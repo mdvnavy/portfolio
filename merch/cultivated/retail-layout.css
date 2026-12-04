@@ -74,6 +74,7 @@
 .retail-product{grid-template-columns:minmax(0,1fr) minmax(0,276px);gap:50px;margin:0 0 65px}
 .retail-hero{height:382px;background:transparent;aspect-ratio:auto}
 .retail-hero img{object-fit:contain;mix-blend-mode:multiply}
+.retail-hero img[src$=".jpg"]{mix-blend-mode:darken}
 .retail-product-info{padding:0}
 .retail-product-info h1{font-size:clamp(1.16rem,2vw,1.4rem);letter-spacing:-.025em}
 .retail-option{margin:2px 0 14px}
@@ -96,7 +97,7 @@
 .retail-cart-row>img{width:72px;height:65px;object-fit:contain;mix-blend-mode:multiply}
 .retail-line-actions{display:grid;gap:4px}
 .retail-remove{border:0;background:none;color:inherit;cursor:pointer;min-height:30px}
-.retail-strip{width:min(580px,100%);margin:36px auto;display:grid;grid-template-columns:1fr;gap:5px;max-height:min(65vh,600px);overflow:auto;padding:3px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent;overscroll-behavior:contain}
+.retail-strip{width:min(580px,100%);margin:36px auto;display:grid;grid-template-columns:1fr;gap:5px;padding:3px}
 .retail-strip[data-scrolling]{scrollbar-color:#748478 transparent}
 .retail-strip::-webkit-scrollbar{width:5px}
 .retail-strip::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
@@ -143,7 +144,7 @@
 .retail-product-info .retail-price{font:20px var(--retail-mono);letter-spacing:0}
 .retail-option,.retail-help,.retail-status,.retail-next,.retail-mini-count,.retail-mini-subtotal,.retail-order,.retail-keep,.retail-mini-edit,.retail-mini-pay{font-family:var(--retail-mono)}
 .retail-mini:not([hidden]){top:calc(82px + var(--shop-top))}
-.retail-strip{width:min(500px,100%);margin:60px auto 32px;max-height:min(70vh,540px)}
+.retail-strip{width:min(500px,100%);margin:60px auto 32px}
 .retail-strip-image{background:var(--retail-tile)}
 .retail-strip-image img[src*="/tote-images/"],.retail-hero img[src*="tote-images/"],.grid .product-media img[src*="tote-images/"]{background:transparent;mix-blend-mode:normal}
 .retail-strip .retail-tote-art img{width:min(112%,110px)}
