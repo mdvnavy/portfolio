@@ -154,7 +154,6 @@
   select(0);
   return h;
  }
- const yByArt={tote:70.2,"jingle-bells":70.3,"jingle-bell-rock":70.3,wreath:71.1,nutcracker:66.3,"little-drummer-boy":66.3};
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
@@ -169,7 +168,7 @@
    if(!future&&item.sku==='cultivated-tote'){
     for(const o of optionList(item,products[item.sku])){
      const col=el('span','','retail-tote-art'), img=el('img');img.src=o.src;img.alt=o.label;img.loading='lazy';
-     img.style.setProperty('--print-y',(yByArt[o.checkoutDesign||'tote']||72)+'%');col.append(img);display.append(col);
+     img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
    }else{const image=original.querySelector('.product-media img').cloneNode(false);image.loading='lazy';image.alt='';display.append(image);}
