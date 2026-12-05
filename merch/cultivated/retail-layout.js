@@ -15,7 +15,15 @@
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp'}));
- const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
+ // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
+ // payment links for these two products exist. loadDec06 validates both links
+ // before promoting the cards, so with either link missing it does nothing and
+ // both tees remain Coming Soon.
+ const dec06=[
+  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'Cultivated On Ice Tee',hostedCheckout:'https://buy.stripe.com/3cI8wP08I4BH7jAbWD8og0h'},
+  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'Snow Globe Tee',hostedCheckout:'https://buy.stripe.com/eVq28rg7G0lrdHY1hZ8og0i'}
+ ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
+ const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
@@ -27,8 +35,16 @@
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return a;}
  function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
  const storage='cultivated-stock-cart-v1', sizes=['S','M','L','XL','2XL'];
- const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&bySku.has(x.sku)&&optionList(bySku.get(x.sku),products[x.sku])[x.opt]&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
- let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
+ // Keep known release lines in storage before their images finish loading.
+ // Rendering and checkout still require the SKU to be registered by its release loader.
+ const deferredItems=new Map([...snowman,...dec06].map(d=>[d.sku,d]));
+ function validCartOption(x){
+  const active=bySku.get(x.sku), deferred=deferredItems.get(x.sku);
+  return active?optionList(active,products[x.sku])[x.opt]:deferred?snowmanOptions(deferred)[x.opt]:undefined;
+ }
+ const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&validCartOption(x)&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
+ let cart=[];try{cart=entries(JSON.parse(localStorage.getItem(storage)));}catch{}
+ const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const releaseCache=new Map();
  const teeEndpoints={'cultivated-tis-the-season-tee':'merch-holiday-tee','high-altitude':'merch-high-altitude'};
@@ -80,14 +96,15 @@
   node.hidden=!!result.url;
  }
  function syncCart(){
-  try{const pending=Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)&&!bySku.has(x.sku)):[];localStorage.setItem(storage,JSON.stringify([...cart,...pending]));}catch{}
+  try{localStorage.setItem(storage,JSON.stringify(cart));}catch{}
+  const visible=visibleCart(),count=visible.length;
   const cartTarget=nav.querySelector('[data-retail-cart]');
-  cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+cart.length+' items');
-  cartTarget.querySelector('[data-count]').textContent=cart.length;
-  mini.hidden=!cart.length||page.dataset.retailRoute==='cart';
+  cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
+  cartTarget.querySelector('[data-count]').textContent=count;
+  mini.hidden=!count||page.dataset.retailRoute==='cart';
   if(mini.hidden)return;
-  const subtotal=cart.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents,0);
-  mini.replaceChildren(el('div',cart.length+(cart.length===1?' item':' items')+' in cart','retail-mini-count'),el('div','subtotal '+currency.format(subtotal/100),'retail-mini-subtotal'));
+  const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents,0);
+  mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),el('div','subtotal '+currency.format(subtotal/100),'retail-mini-subtotal'));
   const view=link('view/edit cart',{cartView:true}),pay=link('checkout now',{cartView:true});view.className='retail-mini-edit';pay.className='retail-mini-pay';
   mini.append(view,pay);
  }
@@ -95,10 +112,11 @@
   const h=el('h1','Your Cart');
   const body=el('div','','retail-basket');
   body.append(h);
-  if(!cart.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
+  const visible=visibleCart();
+  if(!visible.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
   body.append(el('p','Each item checks out separately. Choose shirt size and colour at checkout.','retail-help'));
   let active=true;cleanup=()=>{active=false;};
-  for(const entry of cart){
+  for(const entry of visible){
    const d=bySku.get(entry.sku),p=products[entry.sku],x=optionList(d,p)[entry.opt];
    const row=el('article','','retail-cart-row');
    const image=el('img');image.src=x.src;image.alt='';
@@ -235,10 +253,33 @@
    const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
   });
-  cart=entries([...cart,...(Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)):[])]);
-  previous=[];show(false);
+  show(false);
  }
  loadSnowman();
+ async function loadDec06(){
+  if(!validHost())return;
+  const links=dec06.map(d=>actionUrl(d.hostedCheckout));
+  if(links.some(x=>!x)||new Set(links).size!==2)return;
+  const cards=dec06.map(d=>grid.querySelector('#'+d.card));
+  const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
+  if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
+  const opts=dec06.flatMap(snowmanOptions);
+  const ready=await Promise.all(opts.map(o=>new Promise(resolve=>{
+   const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=o.src;
+  })));
+  if(ready.some(x=>!x))return;
+  dec06.forEach((d,i)=>{
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee."};
+   bySku.set(d.sku,d);launch.push(d);
+   const im=card.querySelector('img');im.src=opts[i*2].src;im.alt=d.name+' in Black';
+   const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
+   const title=card.querySelector('.caption h3');const h=el('h2');const t=link(d.name,{sku:d.sku});t.className='retail-product-link';h.append(t);title.replaceWith(h);
+   const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
+   card.classList.remove('cultivated-teaser');liveGrid.append(card);
+  });
+  show(false);
+ }
+ loadDec06();
  if(validHost()&&page.dataset.retailRoute==='shop'){
   for(const endpoint of [...Object.values(teeEndpoints),'merch-release','merch-graphic-totes'])readRelease(endpoint);
  }
