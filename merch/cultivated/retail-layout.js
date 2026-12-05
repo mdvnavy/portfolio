@@ -15,6 +15,14 @@
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp'}));
+ // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
+ // payment links for these two products exist. loadDec06 validates both links
+ // before promoting the cards, so with either link missing it does nothing and
+ // both tees remain Coming Soon.
+ const dec06=[
+  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'Cultivated On Ice Tee',hostedCheckout:''},
+  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'Snow Globe Tee',hostedCheckout:''}
+ ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
@@ -239,6 +247,31 @@
   previous=[];show(false);
  }
  loadSnowman();
+ async function loadDec06(){
+  if(!validHost())return;
+  const links=dec06.map(d=>actionUrl(d.hostedCheckout));
+  if(links.some(x=>!x)||new Set(links).size!==2)return;
+  const cards=dec06.map(d=>grid.querySelector('#'+d.card));
+  const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
+  if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
+  const opts=dec06.flatMap(snowmanOptions);
+  const ready=await Promise.all(opts.map(o=>new Promise(resolve=>{
+   const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=o.src;
+  })));
+  if(ready.some(x=>!x))return;
+  dec06.forEach((d,i)=>{
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee."};
+   bySku.set(d.sku,d);launch.push(d);
+   const im=card.querySelector('img');im.src=opts[i*2].src;im.alt=d.name+' in Black';
+   const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
+   const title=card.querySelector('.caption h3');const h=el('h2');const t=link(d.name,{sku:d.sku});t.className='retail-product-link';h.append(t);title.replaceWith(h);
+   const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
+   card.classList.remove('cultivated-teaser');liveGrid.append(card);
+  });
+  cart=entries([...cart,...(Array.isArray(previous)?previous.filter(x=>dec06.some(d=>d.sku===x?.sku)):[])]);
+  show(false);
+ }
+ loadDec06();
  if(validHost()&&page.dataset.retailRoute==='shop'){
   for(const endpoint of [...Object.values(teeEndpoints),'merch-release','merch-graphic-totes'])readRelease(endpoint);
  }
