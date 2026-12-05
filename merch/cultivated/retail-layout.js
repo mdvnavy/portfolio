@@ -35,8 +35,16 @@
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return a;}
  function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
  const storage='cultivated-stock-cart-v1', sizes=['S','M','L','XL','2XL'];
- const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&bySku.has(x.sku)&&optionList(bySku.get(x.sku),products[x.sku])[x.opt]&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
- let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
+ // Keep known release lines in storage before their images finish loading.
+ // Rendering and checkout still require the SKU to be registered by its release loader.
+ const deferredItems=new Map([...snowman,...dec06].map(d=>[d.sku,d]));
+ function validCartOption(x){
+  const active=bySku.get(x.sku), deferred=deferredItems.get(x.sku);
+  return active?optionList(active,products[x.sku])[x.opt]:deferred?snowmanOptions(deferred)[x.opt]:undefined;
+ }
+ const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&validCartOption(x)&&(x.size==null||sizes.includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
+ let cart=[];try{cart=entries(JSON.parse(localStorage.getItem(storage)));}catch{}
+ const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const releaseCache=new Map();
  const teeEndpoints={'cultivated-tis-the-season-tee':'merch-holiday-tee','high-altitude':'merch-high-altitude'};
@@ -88,14 +96,15 @@
   node.hidden=!!result.url;
  }
  function syncCart(){
-  try{const pending=Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)&&!bySku.has(x.sku)):[];localStorage.setItem(storage,JSON.stringify([...cart,...pending]));}catch{}
+  try{localStorage.setItem(storage,JSON.stringify(cart));}catch{}
+  const visible=visibleCart(),count=visible.length;
   const cartTarget=nav.querySelector('[data-retail-cart]');
-  cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+cart.length+' items');
-  cartTarget.querySelector('[data-count]').textContent=cart.length;
-  mini.hidden=!cart.length||page.dataset.retailRoute==='cart';
+  cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
+  cartTarget.querySelector('[data-count]').textContent=count;
+  mini.hidden=!count||page.dataset.retailRoute==='cart';
   if(mini.hidden)return;
-  const subtotal=cart.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents,0);
-  mini.replaceChildren(el('div',cart.length+(cart.length===1?' item':' items')+' in cart','retail-mini-count'),el('div','subtotal '+currency.format(subtotal/100),'retail-mini-subtotal'));
+  const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents,0);
+  mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),el('div','subtotal '+currency.format(subtotal/100),'retail-mini-subtotal'));
   const view=link('view/edit cart',{cartView:true}),pay=link('checkout now',{cartView:true});view.className='retail-mini-edit';pay.className='retail-mini-pay';
   mini.append(view,pay);
  }
@@ -103,10 +112,11 @@
   const h=el('h1','Your Cart');
   const body=el('div','','retail-basket');
   body.append(h);
-  if(!cart.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
+  const visible=visibleCart();
+  if(!visible.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
   body.append(el('p','Each item checks out separately. Choose shirt size and colour at checkout.','retail-help'));
   let active=true;cleanup=()=>{active=false;};
-  for(const entry of cart){
+  for(const entry of visible){
    const d=bySku.get(entry.sku),p=products[entry.sku],x=optionList(d,p)[entry.opt];
    const row=el('article','','retail-cart-row');
    const image=el('img');image.src=x.src;image.alt='';
@@ -243,8 +253,7 @@
    const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
   });
-  cart=entries([...cart,...(Array.isArray(previous)?previous.filter(x=>snowman.some(d=>d.sku===x?.sku)):[])]);
-  previous=[];show(false);
+  show(false);
  }
  loadSnowman();
  async function loadDec06(){
@@ -268,7 +277,6 @@
    const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
   });
-  cart=entries([...cart,...(Array.isArray(previous)?previous.filter(x=>dec06.some(d=>d.sku===x?.sku)):[])]);
   show(false);
  }
  loadDec06();
