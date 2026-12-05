@@ -131,11 +131,14 @@
     const im=el('img');im.src=o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
   const price=el('p','','retail-price');price.dataset.fashionPrice='';
   const sized=item.sku!=='cultivated-tote';
+  const graphic=el('p','','retail-option');
+  graphic.dataset.graphicSize='';graphic.hidden=true;graphic.setAttribute('aria-live','polite');
   const size=sized?el('select','','retail-size'):null;
   if(size){
    size.setAttribute('aria-label','Size');size.required=true;
    const placeholder=el('option','Select Size');placeholder.value='';size.append(placeholder);
    for(const n of sizes)size.append(el('option',n));
+   size.addEventListener('change',renderGraphicSize);
   }
   const pay=el('button','add to cart','retail-order');pay.dataset.fashionCheckout='';pay.type='button';pay.disabled=true;
   pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;const opt=selected,chosenSize=size?.value||undefined;const novel=!cart.some(x=>x.sku===item.sku&&x.opt===opt&&x.size===chosenSize);if(cart.length>=24&&novel)return;if(novel)cart.push({sku:item.sku,opt,size:chosenSize});syncCart();page.querySelector('[data-retail-announcement]').textContent=p.name+(novel?' added to cart.':' is already in your cart.');};
@@ -147,8 +150,12 @@
   const keep=link('keep shopping');keep.className='retail-keep';
   actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
   details.append(h,choice,description,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
+  function renderGraphicSize(){
+   const m=sized?window.cultivatedGraphicSize?.measure(item.sku,opts[selected]?.label,size?.value):null;
+   graphic.hidden=!m;graphic.textContent=m?'Graphic size: '+m:'';
+  }
   async function select(i){
-   selected=i;const x=opts[i],token=++serial;
+   selected=i;const x=opts[i],token=++serial;renderGraphicSize();
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';pay.disabled=true;
