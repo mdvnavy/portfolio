@@ -15,7 +15,7 @@
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp'}));
- const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
+ const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
