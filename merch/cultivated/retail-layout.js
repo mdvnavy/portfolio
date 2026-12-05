@@ -20,8 +20,8 @@
  // before promoting the cards, so with either link missing it does nothing and
  // both tees remain Coming Soon.
  const dec06=[
-  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'Cultivated On Ice Tee',hostedCheckout:''},
-  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'Snow Globe Tee',hostedCheckout:''}
+  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'Cultivated On Ice Tee',hostedCheckout:'https://buy.stripe.com/3cI8wP08I4BH7jAbWD8og0h'},
+  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'Snow Globe Tee',hostedCheckout:'https://buy.stripe.com/eVq28rg7G0lrdHY1hZ8og0i'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
