@@ -15,6 +15,7 @@
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp'}));
+ const pickup='Free local pickup at 4260 Weston Rd, North York. We’ll email you when your order is ready.';
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
@@ -96,7 +97,8 @@
   const body=el('div','','retail-basket');
   body.append(h);
   if(!cart.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
-  body.append(el('p','Each item checks out separately. Choose shirt size and colour at checkout.','retail-help'));
+  body.append(el('p',pickup,'retail-help retail-pickup'));
+  body.append(el('p','Pay for each item separately. You’ll choose any required size and colour again on Stripe.','retail-help'));
   let active=true;cleanup=()=>{active=false;};
   for(const entry of cart){
    const d=bySku.get(entry.sku),p=products[entry.sku],x=optionList(d,p)[entry.opt];
@@ -140,13 +142,13 @@
   const pay=el('button','add to cart','retail-order');pay.dataset.fashionCheckout='';pay.type='button';pay.disabled=true;
   pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;const opt=selected,chosenSize=size?.value||undefined;const novel=!cart.some(x=>x.sku===item.sku&&x.opt===opt&&x.size===chosenSize);if(cart.length>=24&&novel)return;if(novel)cart.push({sku:item.sku,opt,size:chosenSize});syncCart();page.querySelector('[data-retail-announcement]').textContent=p.name+(novel?' added to cart.':' is already in your cart.');};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
-  const foot=el('p',[item.choice,'Free local pickup.'].filter(Boolean).join(' '),'retail-help');
+  const foot=el('p',pickup,'retail-help retail-pickup');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
   const nextLink=link(next.sku==='cultivated-tote'?'next tote ›':'next tee ›',{sku:next.sku});
   nextLink.className='retail-next';
   const keep=link('keep shopping');keep.className='retail-keep';
   actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
-  details.append(h,choice,description,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
+  details.append(h,choice,description,thumbs,price,foot,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
@@ -161,7 +163,7 @@
   return h;
  }
  function visualIndex(){
-  const h=el('h1','All Products','sr-only');h.tabIndex=-1;
+  const h=el('h1','All Products','retail-strip-title');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
   let idle;strip.addEventListener('scroll',()=>{strip.dataset.scrolling='';clearTimeout(idle);idle=setTimeout(()=>delete strip.dataset.scrolling,550);},{passive:true});
   const items=[...launch,...grid.querySelectorAll('.cultivated-teaser')];
@@ -178,8 +180,11 @@
     }
     display.classList.add('retail-tote-strip');
    }else{const image=original.querySelector('.product-media img').cloneNode(false);image.loading='lazy';image.alt='';display.append(image);}
-   if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
-   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display);article.append(a);}
+   const caption=el('div','','retail-strip-caption');
+   const price=future?'Coming soon':(item.sku==='cultivated-tote'?'From ':'')+currency.format(item.cents/100)+' CAD';
+   caption.append(el('h2',name),el('small',price));
+   if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display,caption);}
+   else{const a=link('',{sku:item.sku});a.append(display,caption);article.append(a);}
    strip.append(article);
   }
   index.replaceChildren(h,strip);return h;
