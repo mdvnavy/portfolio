@@ -117,8 +117,52 @@
    hydrate();
   }
   const totals=el('div','','retail-summary-total');totals.append(el('span','Merchandise subtotal'),el('strong',currency.format(subtotal/100)+' CAD'));
-  body.append(totals,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;return h;
+  const shipping=el('div');
+  const items=cart.map(entry=>{const d=bySku.get(entry.sku), option=optionList(d,products[entry.sku])[entry.opt];return {sku:d.sku,option:option.label,size:entry.size||null,quantity:1};});
+  body.append(totals,shipping,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;
+  mountLiveShipping(shipping,items,subtotal,()=>active);
+  return h;
  }
+ function mountLiveShipping(container,items,subtotal,active){
+  const endpoint='https://bashsystems.net/api/cultivated-shipping';
+  if(!validHost()||items.some(x=>x.sku!=='cultivated-tote'&&!x.size))return;
+  (async()=>{
+   try {
+    const res=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!res.ok||!(await res.json()).shipping||!active())return;
+   } catch { return; }
+   const fee=subtotal>35000?0:3000;
+   const block=el('details','','retail-shipping'), summary=el('summary',fee?'Ship to Ontario · CA$30':'Ship to Ontario · Free');
+   const form=el('form'), fields={};
+   const guidance=el('p','Tracked shipping within Ontario. Free on merchandise subtotals over CA$350.','retail-help');
+   form.append(guidance);
+   for(const [name,label,max,autocomplete] of [['recipient','Recipient name',120,'shipping name'],['line1','Street address',160,'shipping address-line1'],['line2','Apartment or unit (optional)',100,'shipping address-line2'],['city','City',100,'shipping address-level2'],['postalCode','Ontario postal code',7,'shipping postal-code']]){
+    const field=el('input'), wrap=el('label',label);
+    field.required=name!=='line2';field.maxLength=max;field.autocomplete=autocomplete;field.name=name;
+    if(name==='postalCode')field.autocapitalize='characters';
+    fields[name]=field;wrap.append(field);form.append(wrap);
+   }
+   const total=el('p','Total with shipping: '+currency.format((subtotal+fee)/100)+' CAD');
+   const submit=el('button','Continue to secure checkout','retail-order'), msg=el('p','','retail-help');
+   submit.type='submit';msg.setAttribute('role','status');
+   form.append(total,submit,msg);block.append(summary,form);container.append(block);
+   form.onsubmit=async e=>{
+    e.preventDefault();submit.disabled=true;msg.textContent='Opening checkout…';
+    try{
+     const address=Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value]));
+     const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items,fulfillment:'ship',shippingAddress:{...address,province:'ON',country:'CA'}}),signal:AbortSignal.timeout(18000)});
+     const payload=await response.json();
+     if(!active())return;
+     if(!response.ok){msg.textContent=payload.message||'Shipping checkout is unavailable. Your cart is still here.';return;}
+     const next=new URL(payload.url);
+     if(next.origin!=='https://checkout.stripe.com'||!/^\/[cg]\/pay\/cs_live_[A-Za-z0-9_]+$/.test(next.pathname))throw new Error('Unexpected checkout');
+     location.assign(next.href);
+    }catch{msg.textContent='Shipping checkout did not open. Your cart is still here.';}
+    finally{if(active())submit.disabled=false;}
+   };
+  })();
+ }
+
  let cleanup=()=>{};
  function detail(item){
   let selected=0, serial=0;const p=products[item.sku],opts=optionList(item,p);
