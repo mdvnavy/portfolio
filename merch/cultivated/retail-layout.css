@@ -200,3 +200,21 @@
 .retail-hero img[src$="-approved.webp"],
 .retail-strip-image img[src$="-approved.webp"],
 .retail-cart-row>img[src$="-approved.webp"]{mix-blend-mode:darken}
+
+/* Product-first presentation using the approved image in both detail and cart. */
+.retail-selection-meta,.retail-summary-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 0;font:14px/1.4 var(--retail-mono)}
+.retail-selection-meta :is(.retail-option,.retail-price){margin:0}
+.retail-product-info .retail-payment{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.retail-product-info .retail-buy-actions{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+.retail-product-info .retail-buy-actions .retail-order{min-height:44px}
+.retail-remove-selected{border:0;border-radius:0;background:var(--retail-ink);color:#fff;min-height:44px;font:700 .8rem var(--retail-mono);cursor:pointer}
+.retail-remove-selected[hidden]{display:none}
+.retail-product-info .retail-order:disabled:has(+.retail-remove-selected:not([hidden])){opacity:1;color:var(--retail-accent);background:var(--retail-wash)}
+.retail-product-more{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.retail-product-more .retail-keep{padding-inline:12px;min-height:32px}
+.retail-basket .retail-cart-row>img{background:#fff;width:72px;height:72px;object-fit:contain;mix-blend-mode:normal}
+.retail-line-detail{margin:3px 0;color:var(--retail-muted);font:12px/1.35 var(--retail-mono)}
+.retail-line-price{font:700 12px/1.4 var(--retail-mono);text-align:right;white-space:nowrap}
+.retail-summary-total{background:var(--retail-wash);padding:14px 10px}
+.retail-product-info :is(button,select,a):focus-visible,.retail-basket :is(button,a):focus-visible{outline:2px solid var(--retail-accent);outline-offset:3px}
+@media(max-width:740px){.retail-product{max-width:520px}.retail-product-info .retail-thumbs{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:14px}.retail-product-info .retail-thumb{width:100%;height:auto;aspect-ratio:1}.retail-hero{background:#fff;aspect-ratio:1.13}}
