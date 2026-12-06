@@ -92,21 +92,22 @@
   mini.append(view,pay);
  }
  function savedCart(){
-  const h=el('h1','Your Cart');
+  const h=el('h1','Order Summary');
   const body=el('div','','retail-basket');
   body.append(h);
   if(!cart.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
-  body.append(el('p','Each item checks out separately. Choose shirt size and colour at checkout.','retail-help'));
+  body.append(el('p','Each item checks out separately. Confirm your options in checkout.','retail-help'));
+  let subtotal=0;
   let active=true;cleanup=()=>{active=false;};
   for(const entry of cart){
    const d=bySku.get(entry.sku),p=products[entry.sku],x=optionList(d,p)[entry.opt];
    const row=el('article','','retail-cart-row');
-   const image=el('img');image.src=x.src;image.alt='';
-   const title=link(p.name,{sku:d.sku}),info=el('div');info.append(title,el('p',x.label+(entry.size?' · '+entry.size:'')+' · '+currency.format(x.cents/100),'retail-help'));
+   const image=el('img');image.src=x.src;image.alt=p.name+' · '+x.label;subtotal+=x.cents;
+   const title=link(p.name,{sku:d.sku}),info=el('div');info.append(title,...(entry.size?[el('p','Size: '+entry.size,'retail-line-detail')]:[]),el('p',(d.sku==='cultivated-tote'?'Design: ':'Colour: ')+x.label,'retail-line-detail'));
    const tools=el('div','','retail-line-actions'),pay=el('a','checkout now','retail-order'),status=el('span','Checking availability…','retail-help');
    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove '+p.name+' '+x.label);
    remove.onclick=()=>{cart=cart.filter(y=>y!==entry);show(false);(panel.querySelector('.retail-remove')||panel.querySelector('h1'))?.focus();};
-   tools.append(pay,status,remove);pay.hidden=true;row.append(image,info,tools);body.append(row);
+   tools.append(el('strong',currency.format(x.cents/100)+' CAD','retail-line-price'),pay,status,remove);pay.hidden=true;row.append(image,info,tools);body.append(row);
    async function hydrate(){
     status.hidden=false;status.textContent='Checking availability…';pay.hidden=true;pay.removeAttribute('href');
     const result=await checkout(d,x);if(!active)return;
@@ -115,7 +116,8 @@
    }
    hydrate();
   }
-  body.append(link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;return h;
+  const totals=el('div','','retail-summary-total');totals.append(el('span','Merchandise subtotal'),el('strong',currency.format(subtotal/100)+' CAD'));
+  body.append(totals,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;return h;
  }
  let cleanup=()=>{};
  function detail(item){
@@ -138,22 +140,30 @@
    for(const n of sizes)size.append(el('option',n));
   }
   const pay=el('button','add to cart','retail-order');pay.dataset.fashionCheckout='';pay.type='button';pay.disabled=true;
-  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;const opt=selected,chosenSize=size?.value||undefined;const novel=!cart.some(x=>x.sku===item.sku&&x.opt===opt&&x.size===chosenSize);if(cart.length>=24&&novel)return;if(novel)cart.push({sku:item.sku,opt,size:chosenSize});syncCart();page.querySelector('[data-retail-announcement]').textContent=p.name+(novel?' added to cart.':' is already in your cart.');};
+  const remove=el('button','remove','retail-remove-selected');remove.type='button';remove.hidden=true;
+  const chosen=()=>cart.find(x=>x.sku===item.sku&&x.opt===selected&&x.size===(size?.value||undefined));
+  let available=false;
+  function updateAction(){const exists=!!chosen();pay.textContent=exists?'✓ in cart':'add to cart';pay.disabled=!available||exists;remove.hidden=!exists;}
+  size?.addEventListener('change',updateAction);
+  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(cart.length>=24){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
+  remove.onclick=()=>{const entry=chosen();if(!entry)return;cart=cart.filter(x=>x!==entry);syncCart();updateAction();pay.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' removed from cart.';};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const foot=el('p',[item.choice,'Free local pickup.'].filter(Boolean).join(' '),'retail-help');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
   const nextLink=link(next.sku==='cultivated-tote'?'next tote ›':'next tee ›',{sku:next.sku});
   nextLink.className='retail-next';
   const keep=link('keep shopping');keep.className='retail-keep';
-  actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
-  details.append(h,choice,description,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
+  const meta=el('div','','retail-selection-meta');meta.append(choice,price);
+  actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
+  const more=el('div','','retail-product-more');more.append(keep,nextLink);
+  details.append(h,payment,meta,thumbs,description,message,foot,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-   message.hidden=false;message.textContent='Checking pre-order availability…';pay.disabled=true;
+   message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    const result=await checkout(item,x);if(token!==serial)return;
-   pay.disabled=!result.url;
+   available=!!result.url;updateAction();
    availability(message,result,()=>select(i));
   }
   cleanup=()=>{serial++;};
