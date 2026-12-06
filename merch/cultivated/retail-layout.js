@@ -151,7 +151,9 @@
   actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
   details.append(h,choice,description,graphic,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
   function renderGraphicSize(){
-   const m=window.cultivatedGraphicSize?.measure(item.sku,opts[selected]?.label,size?.value);
+   const option=opts[selected];
+   const variantKey=item.sku==='cultivated-tote'?(option?.checkoutDesign||'plain'):option?.label;
+   const m=window.cultivatedGraphicSize?.measure(item.sku,variantKey,size?.value);
    graphic.hidden=!m;graphic.textContent=m?'Graphic size: '+m:'';
   }
   async function select(i){

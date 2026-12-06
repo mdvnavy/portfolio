@@ -13,6 +13,7 @@ const root=new URL('../',import.meta.url);
 try{
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   for(const fixture of [false,true]){
+   for(const tote of [false,true]){
    const page=await browser.newPage({viewport});
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());
@@ -29,11 +30,24 @@ try{
      const source=buffer.toString('utf8');
      const from='const approved=Object.freeze({});';
      assert(source.includes(from));
-     buffer=Buffer.from(source.replace(from,`const approved=Object.freeze({"${sku}":{variants:{"black|M":{verified:true,method:"DTF",widthIn:9,heightIn:10}}}});`));
+     buffer=Buffer.from(source.replace(from,`const approved=Object.freeze({"${sku}":{variants:{"black|M":{verified:true,method:"DTF",widthIn:9,heightIn:10}}},"cultivated-tote":{designs:{plain:{verified:true,method:"DTF",widthIn:8,heightIn:2},nutcracker:{verified:true,method:"DTF",widthIn:7,heightIn:9}}}});`));
     }
     await route.fulfill({status:200,contentType:type,body:buffer});
    });
-   await page.goto(url,{waitUntil:'domcontentloaded'});
+   await page.goto(tote?url.replace(sku,"cultivated-tote"):url,{waitUntil:"domcontentloaded"});
+   if(tote){
+    const row=page.locator("[data-graphic-size]");
+    const verify=async(label,expected)=>{
+     await page.getByRole("button",{name:label,exact:true}).click();
+     assert.equal(await row.isVisible(),fixture&&Boolean(expected));
+     if(fixture&&expected)assert.equal(await row.innerText(),expected);
+    };
+    await verify("Plain","Graphic size: 8 \u00d7 2 in (W \u00d7 H)");
+    await verify("Nutcracker","Graphic size: 7 \u00d7 9 in (W \u00d7 H)");
+    await verify("Jingle Bells",null);
+    await verify("Plain","Graphic size: 8 \u00d7 2 in (W \u00d7 H)");
+    await page.close();continue;
+   }
    const size=page.getByRole('combobox',{name:'Size'});
    const row=page.locator('[data-graphic-size]');
    assert.equal(await row.count(),1);
@@ -52,6 +66,7 @@ try{
    await size.selectOption('S');
    assert.equal(await row.isVisible(),false);
    await page.close();
+   }
   }
  }
  console.log('Cultivated product details passed at 390px and 1440px (verified test variant, unverified variants, and unchanged production records).');
