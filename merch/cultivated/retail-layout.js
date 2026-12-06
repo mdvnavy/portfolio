@@ -149,7 +149,7 @@
   nextLink.className='retail-next';
   const keep=link('keep shopping');keep.className='retail-keep';
   actions.append(pay,keep);if(size)payment.append(size);payment.append(nextLink,actions);
-  details.append(h,choice,description,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
+  details.append(h,choice,description,graphic,thumbs,price,payment,message,foot);row.append(media,details);panel.replaceChildren(row);
   function renderGraphicSize(){
    const m=sized?window.cultivatedGraphicSize?.measure(item.sku,opts[selected]?.label,size?.value):null;
    graphic.hidden=!m;graphic.textContent=m?'Graphic size: '+m:'';
