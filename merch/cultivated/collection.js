@@ -2,7 +2,7 @@ window.merchCollection = {
   "products": {
     "cultivated-tis-the-season-tee": {
       "name": "’Tis The Season Tee",
-      "description": "An illustrated Holiday ’26 graphic tee. Free local pickup.",
+      "description": "A Christmas tree, vintage holiday posters and a checkerboard floor. Front print.",
       "sized": false,
       "images": [
         "cultivated-tis-the-season"
@@ -112,7 +112,7 @@ window.merchCollection = {
     },
     "high-altitude": {
       "name": "High Guide Tee",
-      "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
+      "description": "A red-nosed reindeer with an orbit of mushrooms and buds. Front print on washed charcoal.",
       "sized": true,
       "images": [
         "cultivated/high-guide-transparent"
