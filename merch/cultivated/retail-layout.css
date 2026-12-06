@@ -182,7 +182,7 @@
 .retail-size{border:0;border-radius:0;background:var(--retail-wash);color:var(--retail-ink);min-height:23px;width:100%;font:12px var(--retail-mono);text-align:center}
 .retail-foot-nav:not([hidden]){display:flex;gap:18px}
 .cultivated-collection[data-retail-route] .shop-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font:12px/1.45 var(--retail-mono);color:var(--retail-muted);border:0}
-.cultivated-collection .shop-foot .retail-shipping-note{grid-column:1/-1;margin:0;color:#a33430;font:13px/1.55 var(--retail-mono,monospace);text-align:left;text-transform:none;letter-spacing:normal}
+.cultivated-collection .shop-foot .retail-shipping-note{grid-column:1/-1;margin:0;color:#142747;font:13px/1.55 var(--retail-mono,monospace);text-align:left;text-transform:none;letter-spacing:normal}
 @media(max-width:380px){.cultivated-collection[data-retail-route] .shop-foot{grid-template-columns:minmax(0,1fr);gap:10px}}
 .retail-strip .retail-tote-strip{gap:3px}
 @media(max-width:620px){
