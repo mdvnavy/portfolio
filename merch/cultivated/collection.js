@@ -45,7 +45,7 @@ window.merchCollection = {
     },
     "cultivated-tote": {
       "name": "CULTIVATED Canvas Tote",
-      "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
+      "description": "A natural zip-top canvas tote with the CULTIVATED CO. wordmark across the front. Bag dimensions: 18 × 16 × 6 in (W × H × D), excluding handles.",
       "sized": false,
       "images": [
         "cultivated/tote-images/plain"
