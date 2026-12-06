@@ -96,7 +96,7 @@
   const body=el('div','','retail-basket');
   body.append(h);
   if(!cart.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
-  body.append(el('p','Each item checks out separately. Confirm your options in checkout.','retail-help'));
+  body.append(el('p','For free pickup, each item checks out separately. Confirm your options in checkout.','retail-help'));
   let subtotal=0;
   let active=true;cleanup=()=>{active=false;};
   for(const entry of cart){
@@ -129,12 +129,19 @@
   (async()=>{
    try {
     const res=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});
-    if(!res.ok||!(await res.json()).shipping||!active())return;
+    if(!res.ok||!active())return;
+    const config=await res.json();
+    if(!config.shipping||!active())return;
+    if(!Array.isArray(config.skus)||!Number.isInteger(config.maxItems))return;
+    if(items.some(x=>!config.skus.includes(x.sku))||items.length>config.maxItems){
+     container.append(el('p',items.length>config.maxItems?'This cart is too large for flat-rate shipping. Free pickup is available.':'This cart includes a pickup-only item. For Ontario shipping, remove that item and check it out separately.','retail-help'));
+     return;
+    }
    } catch { return; }
    const fee=subtotal>35000?0:3000;
    const block=el('details','','retail-shipping'), summary=el('summary',fee?'Ship to Ontario · CA$30':'Ship to Ontario · Free');
    const form=el('form'), fields={};
-   const guidance=el('p','Tracked shipping within Ontario. Free on merchandise subtotals over CA$350.','retail-help');
+   const guidance=el('p','Tracked shipping within Ontario. Free on merchandise subtotals over CA$350. Orders are made to order; delivery time does not include production.','retail-help');
    form.append(guidance);
    for(const [name,label,max,autocomplete] of [['recipient','Recipient name',120,'shipping name'],['line1','Street address',160,'shipping address-line1'],['line2','Apartment or unit (optional)',100,'shipping address-line2'],['city','City',100,'shipping address-level2'],['postalCode','Ontario postal code',7,'shipping postal-code']]){
     const field=el('input'), wrap=el('label',label);
