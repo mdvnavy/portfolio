@@ -23,7 +23,7 @@ const cart = [{ sku: snowman, opt: 0, size: 'M' }, { sku: ice, opt: 1, size: 'L'
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 function deferred() { let release; const wait = new Promise(r => { release = r; }); return { wait, release }; }
 
-async function withFixture(body) {
+async function withFixture(body, url = shop) {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
  try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -56,8 +56,8 @@ async function withFixture(body) {
     sessionStorage.setItem('checkout-fixture', '1');
    }
   }, { key, cart });
-  await page.goto(shop, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: 'Order Summary' }).waitFor();
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  if (url === shop) await page.getByRole('heading', { name: 'Order Summary' }).waitFor();
   try { await body({ page, gate, posts }); }
   finally { gate.wave.release(true); }
  } finally { await browser.close(); }
@@ -101,3 +101,44 @@ test('failed Wave 3 images: full three-tee cart checks out by Ontario shipping a
  assert.equal(posts[0].shippingAddress.province, 'ON');
  assert.equal(posts[0].shippingAddress.country, 'CA');
 }));
+
+const allProducts = site + '/merch/cultivated/?view=all';
+const waveCards = { 'ice-skater': ice, 'snow-globe': globe };
+const waveTile = (page, id) => page.locator('[data-row="'+id+'"]');
+const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp';
+
+test('All Products swaps in exact approved art after delayed loads without replacing links', () => withFixture(async ({ page, gate }) => {
+ for (const id of Object.keys(waveCards)) {
+  await waveTile(page, id).locator('a').waitFor();
+  assert.equal(await waveTile(page, id).locator('img').getAttribute('src'), null);
+ }
+ const iceLink = waveTile(page, 'ice-skater').locator('a');
+ await iceLink.focus();
+ gate.wave.release(true);
+ for (const [id, sku] of Object.entries(waveCards)) {
+  const image = waveTile(page, id).locator('img');
+  await page.waitForFunction(({ id, src }) => { const img = document.querySelector('[data-row="'+id+'"] img'); return img?.getAttribute('src') === src && img.complete && img.naturalWidth > 0; }, { id, src: approvedSrc(sku) });
+  assert.equal(await image.getAttribute('src'), approvedSrc(sku));
+ }
+ assert.equal(await iceLink.evaluate(link => document.activeElement === link), true);
+ assert.equal(await waveTile(page, 'santa-shush-card').locator('img').getAttribute('src'), 'teasers/santa-shush-card.webp');
+ await page.getByRole('link', { name: 'Shop', exact: true }).first().click();
+ for (const [id, sku] of Object.entries(waveCards)) {
+  assert.equal(await page.locator('#'+id+' .product-media img').getAttribute('src'), approvedSrc(sku));
+ }
+ await page.getByRole('link', { name: 'All Products', exact: true }).first().click();
+ for (const [id, sku] of Object.entries(waveCards)) {
+  assert.equal(await waveTile(page, id).locator('img').getAttribute('src'), approvedSrc(sku));
+ }
+}, allProducts));
+
+test('All Products never shows the old teasers after approved assets fail', () => withFixture(async ({ page, gate }) => {
+ for (const id of Object.keys(waveCards)) await waveTile(page, id).locator('a').waitFor();
+ const failed = Object.values(waveCards).map(sku => page.waitForResponse(r => r.url().endsWith(approvedSrc(sku)) && r.status() === 404));
+ gate.wave.release(false);
+ await Promise.all(failed);
+ for (const [id, sku] of Object.entries(waveCards)) {
+  assert.equal(await waveTile(page, id).locator('img').getAttribute('src'), null);
+  assert.match(await waveTile(page, id).locator('a').getAttribute('href'), new RegExp(sku+'$'));
+ }
+}, allProducts));

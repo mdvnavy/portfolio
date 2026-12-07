@@ -365,12 +365,24 @@
    const m=card.querySelector('.product-meta');m.replaceChildren(el('span',currency.format(d.cents/100)+' CAD'),el('small','pre-order'));
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
   });
-  show(false);
+  // Do not copy a deliberately blurred teaser into an active product strip.
+  // Until the approved art is ready (or if it fails), keep the image area
+  // empty and preserve the product link, cart, and checkout independently.
   dec06.forEach((d,i)=>{
+   const target=cards[i].querySelector('.product-media img');
+   const src=snowmanOptions(d)[0].src;
+   target.removeAttribute('src');
    const probe=new Image();
-   probe.onload=()=>{const target=cards[i]?.querySelector('.product-media img');if(target)target.src=snowmanOptions(d)[0].src;};
-   probe.src=snowmanOptions(d)[0].src;
+   probe.onload=()=>{
+    target.src=src;
+    // The All Products route may already have cloned the pending image.
+    // Update the existing image in place instead of resetting focus or scroll.
+    const stripImage=index.querySelector('[data-row="'+d.card+'"] .retail-strip-image img');
+    if(stripImage)stripImage.src=src;
+   };
+   probe.src=src;
   });
+  show(false);
  }
  loadDec06();
  if(validHost()&&page.dataset.retailRoute==='shop'){
