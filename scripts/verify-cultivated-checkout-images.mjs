@@ -41,7 +41,7 @@ async function withFixture(body, url = shop) {
    }
    if (u.origin === 'https://checkout.stripe.com') return route.fulfill({ contentType: 'text/html', body: '<title>fixture checkout</title>' });
    if (u.origin !== site) return route.fulfill({ status: 404, body: '' });
-   if (/wave-2\/cultivated-(?:on-ice|snow-globe)-tee-.*-approved\.webp$/.test(u.pathname)) {
+   if (/wave-2\/cultivated-(?:(?:on-ice|snow-globe)-tee|snowman-tee(?:-alt)?)-.*-approved\.webp$/.test(u.pathname)) {
     if (!(await gate.wave.wait)) return route.fulfill({ status: 404 });
    }
    const path = resolve(root, '.' + decodeURIComponent(u.pathname) + (u.pathname.endsWith('/') ? 'index.html' : ''));
@@ -103,7 +103,7 @@ test('failed Wave 3 images: full three-tee cart checks out by Ontario shipping a
 }));
 
 const allProducts = site + '/merch/cultivated/?view=all';
-const waveCards = { 'ice-skater': ice, 'snow-globe': globe };
+const waveCards = { 'ice-skater': ice, 'snow-globe': globe, 'snowman-alternate': snowman, 'snowman-original': 'cultivated-snowman-tee-alt' };
 const waveTile = (page, id) => page.locator('[data-row="'+id+'"]');
 const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp';
 

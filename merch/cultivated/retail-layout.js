@@ -343,9 +343,17 @@
   });
   show(false);
   snowman.forEach((d,i)=>{
+   const target=cards[i]?.querySelector('.product-media img');
+   if(!target)return;
+   const src=snowmanOptions(d)[0].src;
+   target.removeAttribute('src');
    const probe=new Image();
-   probe.onload=()=>{const target=cards[i]?.querySelector('.product-media img');if(target)target.src=snowmanOptions(d)[0].src;};
-   probe.src=snowmanOptions(d)[0].src;
+   probe.onload=()=>{
+    target.src=src;
+    const stripImage=index.querySelector('[data-row="'+d.card+'"] .retail-strip-image img');
+    if(stripImage)stripImage.src=src;
+   };
+   probe.src=src;
   });
  }
  loadSnowman();
