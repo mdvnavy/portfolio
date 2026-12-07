@@ -221,9 +221,11 @@
 .retail-product-info :is(button,select,a):focus-visible,.retail-basket :is(button,a):focus-visible{outline:2px solid var(--retail-accent);outline-offset:3px}
 @media(max-width:740px){.retail-product{max-width:520px}.retail-product-info .retail-thumbs{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:14px}.retail-product-info .retail-thumb{width:100%;height:auto;aspect-ratio:1}.retail-hero{background:#fff;aspect-ratio:1.13}}
 
-.retail-shipping { margin-block: 1.25rem; }
-.retail-shipping > summary { cursor: pointer; font-weight: 650; }
-.retail-shipping form { display: grid; gap: .75rem; margin-top: .75rem; }
-.retail-shipping label { display: grid; gap: .25rem; }
-.retail-shipping input { font: inherit; padding: .55rem; min-width: 0; box-sizing: border-box; }
-.retail-shipping :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.retail-checkout{display:grid;gap:.75rem;margin-block:1.25rem}
+.retail-checkout label{display:grid;gap:.25rem}
+.retail-checkout :is(input,select){font:inherit;padding:.55rem;min-height:44px;min-width:0;box-sizing:border-box}
+.retail-checkout-address{display:grid;gap:.75rem;border:0;padding:0;margin:0}
+.retail-checkout-address legend{font-weight:650;padding:0;margin-bottom:.5rem}
+.retail-checkout [hidden]{display:none}
+.retail-checkout .retail-order{min-height:44px;justify-self:stretch;text-align:center}
+.retail-checkout :focus-visible{outline:2px solid var(--retail-accent);outline-offset:3px}
