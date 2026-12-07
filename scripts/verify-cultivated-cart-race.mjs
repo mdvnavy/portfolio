@@ -86,10 +86,12 @@ test('removing a restored item does not resurrect it when the other wave loads',
  assert.equal(await page.locator('.retail-cart-row').count(),2);
  assertEntries(await stored(),original.filter(x=>x.sku!==ice));
 }));
-test('a failed Wave 3 image leaves the existing variants saved for a later load',()=>withFixture(async({page,gate,stored})=>{
+test('a failed Wave 3 image still shows the full saved cart',()=>withFixture(async({page,gate,stored})=>{
  gate.wave3.release(false);
  gate.snowman.release(true);
- await page.locator('.retail-cart-row').nth(0).waitFor();
- assert.equal(await page.locator('.retail-cart-row').count(),1);
+ await page.locator('.retail-cart-row').nth(2).waitFor();
+ assert.equal(await page.locator('.retail-cart-row').count(),3);
+ assert.match(await page.locator('.retail-basket').innerText(),/Cultivated On Ice Tee/);
+ assert.match(await page.locator('.retail-basket').innerText(),/Snow Globe Tee/);
  assertEntries(await stored(),original);
 }));
