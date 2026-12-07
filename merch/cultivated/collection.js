@@ -2,7 +2,7 @@ window.merchCollection = {
   "products": {
     "cultivated-tis-the-season-tee": {
       "name": "’Tis The Season Tee",
-      "description": "An illustrated Holiday ’26 graphic tee. Free local pickup.",
+      "description": "A Christmas tree, vintage holiday posters and a checkerboard floor. Front print.",
       "sized": false,
       "images": [
         "cultivated-tis-the-season"
@@ -45,7 +45,7 @@ window.merchCollection = {
     },
     "cultivated-tote": {
       "name": "CULTIVATED Canvas Tote",
-      "description": "A natural canvas tote with the CULTIVATED CO. wordmark across the front.",
+      "description": "A natural zip-top canvas tote with the CULTIVATED CO. wordmark across the front. Bag dimensions: 18 × 16 × 6 in (W × H × D), excluding handles.",
       "sized": false,
       "images": [
         "cultivated/tote-images/plain"
@@ -112,7 +112,7 @@ window.merchCollection = {
     },
     "high-altitude": {
       "name": "High Guide Tee",
-      "description": "A washed charcoal graphic tee with the High Guide artwork on the front.",
+      "description": "A red-nosed reindeer with an orbit of mushrooms and buds. Front print on washed charcoal.",
       "sized": true,
       "images": [
         "cultivated/high-guide-transparent"
