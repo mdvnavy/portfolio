@@ -11,7 +11,7 @@ window.merchPreorders = {
   },
   "high-altitude": {
     "name": "High Guide Tee",
-    "cents": 5000,
+    "cents": 8000,
     "sized": true
   }
 };

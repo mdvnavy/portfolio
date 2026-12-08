@@ -7,7 +7,7 @@
  const launch=[
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
-  {sku:'high-altitude',card:'high-altitude',cents:5000,action:'[data-high-altitude-action]',choice:'Made to order.'}
+  {sku:'high-altitude',card:'high-altitude',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const snowman=[
