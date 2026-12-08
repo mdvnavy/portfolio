@@ -6,7 +6,7 @@
  fetch('https://bashsystems.net/api/merch-high-altitude',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(5000)})
   .then(response=>response.ok?response.json():null)
   .then(item=>{
-   if(item?.open!==true||item.sku!=='high-altitude'||item.cents!==5000||item.currency!=='cad'||item.fulfillment!=='pickup')return;
+   if(item?.open!==true||item.sku!=='high-altitude'||item.cents!==8000||item.currency!=='cad'||item.fulfillment!=='pickup')return;
    const url=new URL(item.checkout);
    if(url.origin!=='https://buy.stripe.com'||url.username||url.password||url.search||url.hash||!/^\/[A-Za-z0-9]+$/.test(url.pathname)||url.pathname.startsWith('/test'))return;
    button.href=url.href;
