@@ -121,7 +121,9 @@ test('All Products swaps in exact approved art after delayed loads without repla
   assert.equal(await image.getAttribute('src'), approvedSrc(sku));
  }
  assert.equal(await iceLink.evaluate(link => document.activeElement === link), true);
- assert.equal(await waveTile(page, 'santa-shush-card').locator('img').getAttribute('src'), 'teasers/santa-shush-card.webp');
+ // The Dec 8 wave promoted the Santa Shush card: its tile now carries the
+ // Wave 4 approved art instead of the teaser this assertion originally held.
+ assert.equal(await waveTile(page, 'santa-shush-card').locator('img').getAttribute('src'), 'wave-2/cultivated-santa-shush-tee-black-approved.webp');
  await page.getByRole('link', { name: 'Shop', exact: true }).first().click();
  for (const [id, sku] of Object.entries(waveCards)) {
   assert.equal(await page.locator('#'+id+' .product-media img').getAttribute('src'), approvedSrc(sku));
