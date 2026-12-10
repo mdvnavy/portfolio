@@ -233,8 +233,11 @@
 /* Preserve the approved footer link without reviving the retired preorder block. */
 .cultivated-collection:not([data-retail-route="shop"]) .retail-mailing-link{display:none}
 .cultivated-collection[data-retail-route="shop"] .retail-foot-nav .retail-mailing-link{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-.cultivated-collection[data-retail-route="shop"] .retail-foot-nav{align-items:center}
-@media(max-width:620px){.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-foot-nav{gap:clamp(10px,4vw,18px);white-space:nowrap}}
+/* Wrap the tagline below the navigation when both intrinsic widths no longer fit. */
+.cultivated-collection[data-retail-route="shop"] .shop-foot{display:flex;flex-wrap:wrap;justify-content:space-between}
+.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-shipping-note{flex:0 0 100%}
+.cultivated-collection[data-retail-route="shop"] .retail-foot-nav{flex:0 1 auto;min-width:0;flex-wrap:wrap;align-items:center}
+@media(max-width:620px){.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-foot-nav{column-gap:clamp(10px,4vw,18px);row-gap:0}}
 /* Enlarge existing touch areas without changing the cart icon or adding borders. */
 @media(pointer:coarse){
  .retail-nav-links>a,.retail-foot-nav>a{display:inline-flex;align-items:center;min-height:44px}
