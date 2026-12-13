@@ -18,9 +18,10 @@ window.merchCollection = {
           "preorder": true
         },
         {
-          "label": "Gray",
-          "swatch": "#777777",
-          "image": "cultivated-tis-the-season-gray",
+          "label": "Charcoal",
+          "swatch": "#3e3d40",
+          "image": "cultivated-tis-the-season-charcoal",
+          "extension": "png",
           "preorder": true
         },
         {
