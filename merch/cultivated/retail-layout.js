@@ -8,6 +8,11 @@
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-crewneck',card:'photo-crewneck',graphic:'5 × 6.24',cents:10500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-hoodie',card:'photo-hoodie',graphic:'5 × 6.24',cents:12500,photoDrop:true,choice:'Made to order.'},
+  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true},
+  {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true},
+  {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true},
+  {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true},
+  {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true},
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
   {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
@@ -35,7 +40,7 @@
   {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
- const optionList=(d,p)=>d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
+ const optionList=(d,p)=>d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
@@ -59,7 +64,7 @@
  // Loaders register on link and card validation alone, never on image loads,
  // so a delayed or failed image cannot drop a saved line from the cart or
  // shrink a checkout. Rendering and checkout cover every registered line.
- const sizesFor=sku=>launch.some(item=>item.photoDrop&&item.sku===sku)?['XS',...sizes,'3XL','4XL']:sizes;
+ const sizesFor=sku=>launch.some(item=>(item.photoDrop||item.basics)&&item.sku===sku)?['XS',...sizes,'3XL','4XL']:sizes;
  const deferredItems=new Map([...snowman,...dec06,...dec08].map(d=>[d.sku,d]));
  function validCartOption(x){
   const active=bySku.get(x.sku), deferred=deferredItems.get(x.sku);
@@ -286,7 +291,7 @@
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
-   if(item.photoDrop){
+   if(item.photoDrop||item.basics){
     let cfg=null;
     try { const reply=await fetch(releaseOrigin+'cultivated-shipping',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)}); if(reply.ok) cfg=await reply.json(); } catch {}
     if(token!==serial)return;
