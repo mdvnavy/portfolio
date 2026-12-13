@@ -90,3 +90,21 @@ for (const width of [390,1440]) test('T-shirt cards match the High Guide frame a
  assert.ok(stats.every(x=>Math.abs(x.ratio-stats[0].ratio)<.01&&x.blend==='normal'&&/^CULTIVATED\u00ae .+T-Shirt(?: Alt)?$/.test(x.name)), JSON.stringify(stats));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 },site+'/merch/cultivated/'));
+
+for (const width of [390,1440]) test('Centered listing names and prices, dimensions on Shop cards only at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const cards=page.locator('.cultivated-featured-grid .caption');
+ assert.equal(await cards.count(),12);
+ const stats=await cards.evaluateAll(nodes=>nodes.map(c=>{
+   const title=c.querySelector('h2'),price=c.querySelector('.product-meta'),dim=c.querySelector('.retail-card-graphic'),center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;};
+   return {stack:price.getBoundingClientRect().top>=title.getBoundingClientRect().bottom,centered:Math.abs(center(c)-center(title))<2&&Math.abs(center(c)-center(price))<2,dim:dim?.textContent,rhs:price.textContent};
+ }));
+ assert.ok(stats.every(x=>x.stack&&x.centered&&x.rhs.includes('CAD')),JSON.stringify(stats));
+ assert.equal(stats.filter(x=>x.dim).length,10);
+ assert.ok(stats.filter(x=>x.dim).every(x=>/^Graphic size: [0-9.]+ × [0-9.]+ in \(W × H\)$/.test(x.dim)));
+ await page.locator('#snow-globe h2 a').click();
+ assert.equal(await page.locator('.retail-product-info .retail-description').count(),0);
+ assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt\s+\$80 CAD/);
+ assert.equal(await page.locator('.retail-detail-title').evaluate(n=>getComputedStyle(n).textAlign),'center');
+},site+'/merch/cultivated/'));
