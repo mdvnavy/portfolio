@@ -70,9 +70,23 @@ for (const width of [390,1440]) test('Cultivated names and no overflow at '+widt
  await page.setViewportSize({width,height:900});
  await page.locator('[data-row] a').first().waitFor({timeout:5000});
  const names=await page.locator('[data-row] a:visible').evaluateAll(links=>links.map(x=>x.getAttribute('aria-label')));
- const products=names.map(n=>n.trim()).filter(n=>n.startsWith('CULTIVATED\u00ae ')); assert.ok(products.length>=9, JSON.stringify(names));
+ const products=names.map(n=>n.trim()); assert.equal(products.length,12, JSON.stringify(names));
  assert.ok(products.every(x=>x.startsWith('CULTIVATED\u00ae ')&&!x.startsWith('CULTIVATED\u00ae CULTIVATED')));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.goto(site+'/merch/cultivated/?product=high-altitude');
  await page.getByRole('heading',{name:'CULTIVATED\u00ae High Guide T-Shirt',exact:true}).waitFor({timeout:5000});
 }, site+'/merch/cultivated/?view=all'));
+for (const width of [390,1440]) test('T-shirt cards match the High Guide frame at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const ids=['#photo-tee','#high-altitude','#tis-the-season','#snowman-alternate','#snowman-original','#ice-skater','#snow-globe','#santa-shush-card','#dear-santa-letter'];
+ const stats=[];
+ for(const id of ids){
+  const pic=page.locator(id+' .product-media img');
+  await pic.scrollIntoViewIfNeeded();
+  await page.waitForFunction(id=>{const i=document.querySelector(id+' .product-media img');return i?.naturalWidth===1198 && i.naturalHeight===1313;},id);
+  stats.push(await pic.evaluate(i=>({ratio:i.getBoundingClientRect().width/i.parentElement.clientWidth,blend:getComputedStyle(i).mixBlendMode,name:i.closest('article').querySelector('h2 a').textContent})));
+ }
+ assert.ok(stats.every(x=>Math.abs(x.ratio-stats[0].ratio)<.01&&x.blend==='normal'&&/^CULTIVATED\u00ae .+T-Shirt(?: Alt)?$/.test(x.name)), JSON.stringify(stats));
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+},site+'/merch/cultivated/'));

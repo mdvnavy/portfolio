@@ -244,3 +244,11 @@
  .retail-nav .retail-cart-icon{justify-content:center;min-inline-size:44px;min-height:44px}
  .retail-basket .retail-remove,.retail-product-info .retail-size{min-height:44px}
 }
+
+/* Same image canvas and optical garment bounds for the active T-shirt cards. */
+.cultivated-collection[data-retail-route] .grid :is(#photo-tee,#high-altitude,#tis-the-season) .product-media img,
+.cultivated-collection[data-retail-route] .grid .product-media img[src*="/wave-2/"],
+.cultivated-collection[data-retail-route] .grid .product-media img[src^="wave-2/"]{
+ position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:74.83%;height:auto;max-height:none;mix-blend-mode:normal;
+}
