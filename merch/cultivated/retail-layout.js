@@ -8,7 +8,7 @@
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-crewneck',card:'photo-crewneck',graphic:'5 × 6.24',cents:10500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-hoodie',card:'photo-hoodie',graphic:'5 × 6.24',cents:12500,photoDrop:true,choice:'Made to order.'},
-  {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
+  {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
   {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
  ];
@@ -42,7 +42,7 @@
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  const priceLabel=cents=>currency.format(cents/100)+' CAD';
- const graphicLabel=item=>item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
+ const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
@@ -281,7 +281,7 @@
   actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
   const more=el('div','','retail-product-more');more.append(keep,nextLink);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  details.append(titleBlock,...(item.graphic?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,foot,more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,...(graphicLabel(item)?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,foot,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';

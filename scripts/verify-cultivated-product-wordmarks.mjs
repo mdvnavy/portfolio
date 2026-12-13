@@ -108,4 +108,6 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Graphic size: 9.4 × 10.2 in (W × H)');
  assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt\s+\$80 CAD/);
  assert.equal(await page.locator('.retail-detail-title').evaluate(n=>getComputedStyle(n).textAlign),'center');
+ await page.goto(site+'/merch/cultivated/?product=cultivated-tis-the-season-tee');
+ assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Print area: 12 × 14 in (W × H)');
 },site+'/merch/cultivated/'));
