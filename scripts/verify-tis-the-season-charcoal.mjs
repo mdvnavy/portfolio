@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const site='https://cultivatedco.ca', sku='cultivated-tis-the-season-tee', shop=site+'/merch/cultivated/';
 const type={'.html':'text/html','.js':'application/javascript','.css':'text/css','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
-for(const width of [390,1440])test('Charcoal mockup and cart at '+width,async()=>{
+for(const [width,legacy] of [[390,false],[1440,false],[390,true]])test((legacy?'Saved Gray cart reconfirms Charcoal at ':'Charcoal mockup and cart at ')+width,async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
  try{
   const page=await browser.newPage({viewport:{width,height:900}});
@@ -28,6 +28,20 @@ for(const width of [390,1440])test('Charcoal mockup and cart at '+width,async()=
    if(!path.startsWith(root+sep))return route.abort();
    try{return route.fulfill({body:await readFile(path),contentType:type[extname(path)]||'application/octet-stream'})}catch{return route.fulfill({status:404})}
   });
+  if(legacy){
+   await page.addInitScript(sku=>{
+    if(sessionStorage.getItem('seeded'))return;
+    sessionStorage.setItem('seeded','1');
+    localStorage.setItem('cultivated-stock-cart-v1',JSON.stringify([{sku,opt:1,size:'M'}]));
+   },sku);
+   await page.goto(shop+'?view=cart');
+   const row=page.locator('.retail-cart-row');
+   assert.match(await row.innerText(),/Gray is now Charcoal/);
+   assert.equal(await page.getByRole('button',{name:'Checkout',exact:true}).isEnabled(),false);
+   assert.equal(posts.length,0);
+   await row.getByRole('button',{name:'Confirm Charcoal',exact:true}).click();
+   await page.reload();
+  } else {
   await page.goto(shop+'?product='+sku);
   const colours=page.getByRole('group',{name:'Colours'});
   assert.deepEqual(await colours.getByRole('button').evaluateAll(xs=>xs.map(x=>x.getAttribute('aria-label'))),['Black','Charcoal','White']);
@@ -38,6 +52,7 @@ for(const width of [390,1440])test('Charcoal mockup and cart at '+width,async()=
   await page.getByRole('combobox',{name:'Size'}).selectOption('M');
   await page.getByRole('button',{name:'add to cart',exact:true}).click();
   await page.goto(shop+'?view=cart');
+  }
   assert.match(await page.locator('.retail-cart-row').innerText(),/Colour: Charcoal/);
   assert.match(await page.locator('.retail-line-price').innerText(),/69[.]69/);
   await page.getByRole('button',{name:'Checkout',exact:true}).click();
