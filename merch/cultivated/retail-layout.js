@@ -22,7 +22,7 @@
   {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Made to order.'}));
- const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v=tee-frame-1'}));
+ const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v='+(d.sku==='cultivated-snowman-tee'?'snowman-lettering-1':'tee-frame-1')}));
  // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
  // payment links for these two products exist. loadDec06 validates both links
  // before promoting the cards, so with either link missing it does nothing and

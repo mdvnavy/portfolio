@@ -147,15 +147,16 @@ for (const [method,width] of [['pickup',390],['ship',1440]]) test('Basics '+meth
  for(let i=0;i<basics.length;i++){
   await page.goto(site+'/merch/cultivated/?product='+basics[i]);
   const size=page.getByRole('combobox',{name:'Size'}), info=page.locator('.retail-product-info');
-  const swatches=info.getByRole('group',{name:'Colours'}), button=swatches.getByRole('button',{name:'White',exact:true});
-  if(white.includes(i)){await button.click();assert.match(await info.locator('.retail-option').innerText(),/^White$/);}
-  else assert.equal(await button.count(),0);
+  const swatches=info.getByRole('group',{name:'Colours'}), colour=white.includes(i)?'White':'Ivory';
+  await swatches.getByRole('button',{name:colour,exact:true}).click();
+  assert.equal(await info.locator('.retail-option').innerText(),colour);
+  assert.equal(await swatches.getByRole('button',{name:white.includes(i)?'Ivory':'White',exact:true}).count(),0);
   assert.deepEqual(await size.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean)),['XS','S','M','L','XL','2XL','3XL','4XL']);
   await size.selectOption('4XL'); await info.getByRole('button',{name:'add to cart',exact:true}).click({timeout:5000});
   const hero=page.locator('[data-fashion-image]');await hero.evaluate(im=>im.decode());
   assert.equal(await hero.evaluate(im=>im.naturalWidth),1400);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  expected.push({sku:basics[i],option:white.includes(i)?'White':'Black',size:'4XL',quantity:1});
+  expected.push({sku:basics[i],option:white.includes(i)?'White':'Ivory',size:'4XL',quantity:1});
  }
  await page.goto(shop);
  assert.deepEqual(await page.locator('.retail-line-price').allTextContents(),['$85 CAD','$105 CAD','$125 CAD','$85 CAD','$125 CAD']);
