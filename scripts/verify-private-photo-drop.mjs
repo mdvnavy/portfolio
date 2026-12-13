@@ -27,7 +27,7 @@ function deferred() { let release; const wait = new Promise(r => { release = r; 
 async function withFixture(body, url, enable=true, width=390) {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
  try {
-  const context = await browser.newContext({ serviceWorkers: 'block', viewport:{width,height:900} });
+  const context = await browser.newContext({ serviceWorkers: 'block', viewport:{width,height:900},hasTouch:width===390 });
   const gate = { wave: deferred() };
   const posts = [];
   const config = { shipping: true, pickup: true, skus: enable?[...allSkus,...drop]:allSkus, pickupSkus: enable?[...allSkus,...drop]:allSkus, maxItems: 20, pickupMaxItems: 20 };
@@ -117,3 +117,24 @@ for (const [i,cents] of [8500,10500,12500].entries()) test('one item: '+drop[i]+
  assert.equal(posts[0].fulfillment,'pickup');
  assert.deepEqual(posts[0].items,[{sku:drop[i],option:'Black',size:['XS','3XL','4XL'][i],quantity:1}]);
 },site+'/merch/cultivated/?product='+drop[i],true,[390,1440,390][i]));
+
+for(const [width,mode] of [[390,'tap'],[1440,'keyboard']])test('Shop cards open all three details by '+mode,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ const labels=['T-Shirt','Crewneck','Hoodie'];
+ const ids=['photo-tee','photo-crewneck','photo-hoodie'];
+ for(const [index,id] of ids.entries()){
+  await page.goto(site+'/merch/cultivated/');
+  const card=page.locator('#'+id);
+  const media=card.getByRole('link',{name:'View CULTIVATED® Uzi + JT '+labels[index],exact:true});
+  const title=card.getByRole('link',{name:'CULTIVATED® Uzi + JT '+labels[index],exact:true});
+  assert.equal(await media.count(),1);
+  assert.equal(await title.count(),1);
+  if(mode==='keyboard'){
+   await title.focus();
+   assert.equal(await title.evaluate(x=>x===document.activeElement),true);
+   await title.press('Enter');
+  }else await media.tap();
+  assert.equal(new URL(page.url()).searchParams.get('product'),drop[index]);
+  assert.equal(await page.getByRole('heading',{name:'CULTIVATED® Uzi + JT '+labels[index],level:1,exact:true}).isVisible(),true);
+ }
+},site+'/merch/cultivated/',true,width));
