@@ -11,8 +11,8 @@
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const snowman=[
-  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'Do You Wanna Build A Snowman? Tee',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
-  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'Do You Wanna Build A Snowman? Tee Alt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
+  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
+  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Made to order.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp'}));
  // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
@@ -20,16 +20,16 @@
  // before promoting the cards, so with either link missing it does nothing and
  // both tees remain Coming Soon.
  const dec06=[
-  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'Cultivated On Ice Tee',graphic:'11.2 × 5.7',hostedCheckout:'https://buy.stripe.com/3cI8wP08I4BH7jAbWD8og0h'},
-  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'Snow Globe Tee',graphic:'9.4 × 10.2',hostedCheckout:'https://buy.stripe.com/eVq28rg7G0lrdHY1hZ8og0i'}
+  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'CULTIVATED® On Ice T-Shirt',graphic:'11.2 × 5.7',hostedCheckout:'https://buy.stripe.com/3cI8wP08I4BH7jAbWD8og0h'},
+  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'CULTIVATED® Snow Globe T-Shirt',graphic:'9.4 × 10.2',hostedCheckout:'https://buy.stripe.com/eVq28rg7G0lrdHY1hZ8og0i'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  // Dec 8 wave, Tuesday Dec 8 release: same gate as the Dec 6 wave.
  // loadDec08 validates both Stripe payment links before promoting the
  // cards, so with either link missing it does nothing and both tees
  // remain Coming Soon.
  const dec08=[
-  {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'Santa Shush Tee',graphic:'9.8 × 14.0',hostedCheckout:'https://buy.stripe.com/eVq28rf3C6JP33k4ub8og0j'},
-  {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'Dear Santa Letter Tee',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
+  {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'CULTIVATED® Santa Shush T-Shirt',graphic:'9.8 × 14.0',hostedCheckout:'https://buy.stripe.com/eVq28rf3C6JP33k4ub8og0j'},
+  {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
  const optionList=(d,p)=>d.hostedCheckout?snowmanOptions(d):p.designVariants
