@@ -38,7 +38,7 @@
  const optionList=(d,p)=>d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
-    ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.jpg'}))
+    ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
@@ -56,6 +56,8 @@
   const active=bySku.get(x.sku), deferred=deferredItems.get(x.sku);
   return active?optionList(active,products[x.sku])[x.opt]:deferred?snowmanOptions(deferred)[x.opt]:undefined;
  }
+ const isCharcoal=(sku,choice)=>sku==='cultivated-tis-the-season-tee'&&choice?.label==='Charcoal';
+ const needsColourConfirm=entry=>isCharcoal(entry.sku,validCartOption(entry))&&entry.confirmedColour!=='Charcoal';
  const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&validCartOption(x)&&(x.size==null||sizesFor(x.sku).includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
  let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
@@ -138,12 +140,21 @@
    const tools=el('div','','retail-line-actions');
    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove '+p.name+' '+x.label);
    remove.onclick=()=>{cart=cart.filter(y=>y!==entry);show(false);(panel.querySelector('.retail-remove')||panel.querySelector('h1'))?.focus();};
+   if(needsColourConfirm(entry)){
+    info.append(el('p','Gray is now Charcoal. Confirm the colour before checkout.','retail-line-detail'));
+    const confirm=el('button','Confirm Charcoal','retail-remove');confirm.type='button';
+    confirm.onclick=()=>{entry.confirmedColour='Charcoal';syncCart();show(false);panel.querySelector('h1')?.focus();};
+    info.append(confirm);
+   }
    tools.append(el('strong',currency.format(x.cents/100)+' CAD','retail-line-price'),remove);row.append(image,info,tools);body.append(row);
   }
   const checkoutBlock=el('div');
   const items=visible.map(entry=>{const d=bySku.get(entry.sku), option=optionList(d,products[entry.sku])[entry.opt];return {sku:d.sku,option:option.label,size:entry.size||null,quantity:1};});
   body.append(checkoutBlock,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;
-  mountCartCheckout(checkoutBlock,items,subtotal,()=>active);
+  if(visible.some(needsColourConfirm)){
+   const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;
+   checkoutBlock.append(el('p','Confirm the updated colour above to continue.','retail-help'),blocked);
+  }else mountCartCheckout(checkoutBlock,items,subtotal,()=>active);
   return h;
  }
  function mountCartCheckout(container,items,subtotal,active){
@@ -251,7 +262,7 @@
   let available=false;
   function updateAction(){const exists=!!chosen();pay.textContent=exists?'✓ in cart':'add to cart';pay.disabled=!available||exists;remove.hidden=!exists;}
   size?.addEventListener('change',updateAction);
-  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(cart.length>=pickupLimit){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
+  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(cart.length>=pickupLimit){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined,...(isCharcoal(item.sku,opts[selected])?{confirmedColour:'Charcoal'}:{})});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
   remove.onclick=()=>{const entry=chosen();if(!entry)return;cart=cart.filter(x=>x!==entry);syncCart();updateAction();pay.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' removed from cart.';};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const foot=el('p',[item.choice,'Free local pickup.'].filter(Boolean).join(' '),'retail-help');
