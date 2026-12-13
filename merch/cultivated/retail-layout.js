@@ -50,7 +50,7 @@
  // Loaders register on link and card validation alone, never on image loads,
  // so a delayed or failed image cannot drop a saved line from the cart or
  // shrink a checkout. Rendering and checkout cover every registered line.
- const sizesFor=sku=>sku==='cultivated-uzi-jt-hoodie'?['XS',...sizes,'3XL','4XL']:sizes;
+ const sizesFor=sku=>launch.some(item=>item.photoDrop&&item.sku===sku)?['XS',...sizes,'3XL','4XL']:sizes;
  const deferredItems=new Map([...snowman,...dec06,...dec08].map(d=>[d.sku,d]));
  function validCartOption(x){
   const active=bySku.get(x.sku), deferred=deferredItems.get(x.sku);
