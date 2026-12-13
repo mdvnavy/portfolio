@@ -1,7 +1,7 @@
 window.merchCollection = {
-  "products": {"cultivated-uzi-jt-t-shirt": {"name": "CULTIVATED® Uzi + JT T-Shirt", "description": "Black heavyweight garment with a center-chest photo print and white wordmark.", "sized": true, "images": ["cultivated/private-drop/photo-tee"], "imageFormat": "png", "pathImages": true}, "cultivated-uzi-jt-crewneck":{"name":"CULTIVATED® Uzi + JT Crewneck","description":"Black heavyweight garment with a center-chest photo print and white wordmark.","sized":true,"images":["cultivated/private-drop/photo-crewneck"],"imageFormat":"png","pathImages":true},"cultivated-uzi-jt-hoodie": {"name": "CULTIVATED® Uzi + JT Hoodie", "description": "Black heavyweight garment with a center-chest photo print and white wordmark.", "sized": true, "images": ["cultivated/private-drop/photo-hoodie"], "imageFormat": "png", "pathImages": true},
+  "products": {"cultivated-uzi-jt-t-shirt": {"name": "CULTIVATED® Uzi + JT T-Shirt", "description": "Black heavyweight garment with a center-chest photo print and white wordmark.", "sized": true, "images": ["cultivated/private-drop/photo-tee-high-guide"], "imageFormat": "webp", "pathImages": true}, "cultivated-uzi-jt-crewneck":{"name":"CULTIVATED® Uzi + JT Crewneck","description":"Black heavyweight garment with a center-chest photo print and white wordmark.","sized":true,"images":["cultivated/private-drop/photo-crewneck"],"imageFormat":"png","pathImages":true},"cultivated-uzi-jt-hoodie": {"name": "CULTIVATED® Uzi + JT Hoodie", "description": "Black heavyweight garment with a center-chest photo print and white wordmark.", "sized": true, "images": ["cultivated/private-drop/photo-hoodie"], "imageFormat": "png", "pathImages": true},
     "cultivated-tis-the-season-tee": {
-      "name": "’Tis The Season Tee",
+      "name": "CULTIVATED® ’Tis the Season T-Shirt",
       "description": "A Christmas tree, vintage holiday posters and a checkerboard floor. Front print.",
       "sized": false,
       "images": [
@@ -45,7 +45,7 @@ window.merchCollection = {
       ]
     },
     "cultivated-tote": {
-      "name": "CULTIVATED Canvas Tote",
+      "name": "CULTIVATED® Canvas Tote",
       "description": "A natural zip-top canvas tote with the CULTIVATED CO. wordmark across the front. Bag dimensions: 18 × 16 × 6 in (W × H × D), excluding handles.",
       "sized": false,
       "images": [
@@ -103,7 +103,7 @@ window.merchCollection = {
       ]
     },
     "cultivated-sock": {
-      "name": "CULTIVATED Ribbed Crew Socks",
+      "name": "CULTIVATED® Ribbed Crew Socks",
       "description": "Natural ribbed crew socks with the CULTIVATED wordmark across the cuff.",
       "sized": false,
       "images": [
@@ -112,7 +112,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "high-altitude": {
-      "name": "High Guide Tee",
+      "name": "CULTIVATED® High Guide T-Shirt",
       "description": "A red-nosed reindeer with an orbit of mushrooms and buds. Front print on washed charcoal.",
       "sized": true,
       "images": [
@@ -122,7 +122,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-vinyl": {
-      "name": "CULTIVATED Triple Cs Clay Sticker",
+      "name": "CULTIVATED® Triple Cs Clay Sticker",
       "description": "A die-cut vinyl sticker concept featuring the approved darker clay Triple Cs, with the original flame detail and two-tone finish. The black original is included as an artwork reference.",
       "sized": false,
       "images": [
@@ -132,7 +132,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-cream-mat": {
-      "name": "CULTIVATED Cream Desk Mat",
+      "name": "CULTIVATED® Cream Desk Mat",
       "description": "A cream extended desk mat with a stitched edge and an oxblood CULTIVATED CO. wordmark in the lower right.",
       "sized": false,
       "images": [
@@ -141,7 +141,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-cream-mug": {
-      "name": "CULTIVATED Cream Mug",
+      "name": "CULTIVATED® Cream Mug",
       "description": "A cream ceramic mug with the oxblood CULTIVATED CO. wordmark on the front.",
       "sized": false,
       "images": [
@@ -150,7 +150,7 @@ window.merchCollection = {
       "pathImages": true
     },
     "cultivated-candy-cane-crew": {
-      "name": "CULTIVATED Candy Cane Crew Socks",
+      "name": "CULTIVATED® Candy Cane Crew Socks",
       "description": "A black ribbed crew sock with a compact crossed candy cane crest and a cream CULT wordmark underneath. Part of the Holiday Collection. Product mockup shown.",
       "sized": false,
       "images": [

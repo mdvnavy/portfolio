@@ -5,12 +5,12 @@ window.merchPreorders = {
     "sized": false
   },
   "cultivated-tote": {
-    "name": "CULTIVATED Canvas Tote",
+    "name": "CULTIVATED® Canvas Tote",
     "cents": 3500,
     "sized": false
   },
   "high-altitude": {
-    "name": "High Guide Tee",
+    "name": "CULTIVATED® High Guide T-Shirt",
     "cents": 8000,
     "sized": true
   }

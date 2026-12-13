@@ -195,14 +195,6 @@
 .retail-cart-row img[src*="tote-images/"],
 .retail-tote-art img[src*="tote-images/"]{mix-blend-mode:normal}
 
-/* Wave 2 uses the same approved tee photography in every view. */
-.cultivated-collection[data-retail-route] .grid :is(#snowman-alternate,#snowman-original) .product-media img{
- position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);width:78%;height:auto;max-height:none;mix-blend-mode:darken;
-}
-.retail-hero img[src$="-approved.webp"],
-.retail-strip-image img[src$="-approved.webp"],
-.retail-cart-row>img[src$="-approved.webp"]{mix-blend-mode:darken}
-
 /* Product-first presentation using the approved image in both detail and cart. */
 .retail-selection-meta,.retail-summary-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 0;font:14px/1.4 var(--retail-mono)}
 .retail-selection-meta :is(.retail-option,.retail-price){margin:0}
@@ -244,3 +236,27 @@
  .retail-nav .retail-cart-icon{justify-content:center;min-inline-size:44px;min-height:44px}
  .retail-basket .retail-remove,.retail-product-info .retail-size{min-height:44px}
 }
+
+/* Same image canvas and optical garment bounds for the active T-shirt cards. */
+.cultivated-collection[data-retail-route] .grid :is(#photo-tee,#high-altitude,#tis-the-season) .product-media img,
+.cultivated-collection[data-retail-route] .grid .product-media img[src*="/wave-2/"],
+.cultivated-collection[data-retail-route] .grid .product-media img[src^="wave-2/"]{
+ position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:74.83%;height:auto;max-height:none;mix-blend-mode:normal;
+}
+
+/* Consistent reading order: centered title, then price, with product details kept separate. */
+.cultivated-collection[data-retail-route="shop"] .grid .caption{
+ display:flex;flex-direction:column;align-items:center;justify-content:start;gap:4px;text-align:center;
+}
+.cultivated-collection[data-retail-route="shop"] .grid .caption .label{display:none}
+.cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta{align-self:center;text-align:center}
+.cultivated-collection[data-retail-route="shop"] .grid .caption h2,
+.cultivated-collection[data-retail-route="shop"] .grid .caption h3{max-width:100%;overflow-wrap:anywhere}
+.retail-index-price{font:11px/1.45 var(--retail-mono);color:var(--retail-muted);margin:0;text-align:center}
+.retail-strip article{text-align:center}
+.retail-strip a{display:block}
+.retail-strip h2{margin:5px 0 3px}
+.retail-detail-title{text-align:center}
+.retail-detail-title .retail-price{margin:5px 0 0}
+.retail-product-info>.retail-description{margin:6px auto 14px;text-align:center}

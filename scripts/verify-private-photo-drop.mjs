@@ -72,7 +72,7 @@ for(const [method,width] of [['pickup',390],['ship',1440]]) test('private '+meth
   const size=page.getByRole('combobox',{name:'Size'}); await size.selectOption(i?'L':'M');
   await page.getByRole('button',{name:'add to cart',exact:true}).click({timeout:5000});
   const hero=page.locator('[data-fashion-image]');
-  await hero.evaluate(im=>im.decode()); assert.equal(await hero.evaluate(im=>im.naturalWidth),1050);
+  await hero.evaluate(im=>im.decode()); assert.deepEqual(await hero.evaluate(im=>[im.naturalWidth,im.naturalHeight]),i===0?[1198,1313]:[1050,1050]);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
  await page.goto(shop);
