@@ -249,7 +249,7 @@
  function detail(item){
   let selected=0, serial=0;const p=products[item.sku],opts=optionList(item,p);
   const i=launch.indexOf(item);
-  const next=[...launch.slice(i+1),...launch.slice(0,i)].find(d=>d.sku!=='cultivated-tote');
+  const previous=launch[(i+launch.length-1)%launch.length], next=launch[(i+1)%launch.length];
   const row=el('div','','retail-product');const media=el('div','','retail-hero'),hero=el('img');hero.dataset.fashionImage='';media.append(hero);
   const details=el('div','','retail-product-info'), h=el('h1',p.name);h.tabIndex=-1;
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
@@ -273,15 +273,14 @@
   pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(cart.length>=pickupLimit){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined,...(isCharcoal(item.sku,opts[selected])?{confirmedColour:'Charcoal'}:{})});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
   remove.onclick=()=>{const entry=chosen();if(!entry)return;cart=cart.filter(x=>x!==entry);syncCart();updateAction();pay.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' removed from cart.';};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
-  const foot=el('p',[item.choice,'Free local pickup.'].filter(Boolean).join(' '),'retail-help');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
-  const nextLink=link(next.sku==='cultivated-tote'?'next tote ›':'next tee ›',{sku:next.sku});
-  nextLink.className='retail-next';
-  const keep=link('keep shopping');keep.className='retail-keep';
+  const previousLink=link('Previous item',{sku:previous.sku}), nextLink=link('Next item',{sku:next.sku});
+  const keep=link('Keep shopping');keep.className='retail-keep';
   actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
-  const more=el('div','','retail-product-more');more.append(keep,nextLink);
+  const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
+  neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  details.append(titleBlock,...(graphicLabel(item)?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,foot,more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,...(graphicLabel(item)?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
