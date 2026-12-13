@@ -111,3 +111,46 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  await page.goto(site+'/merch/cultivated/?product=cultivated-tis-the-season-tee');
  assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Print area: 12 × 14 in (W × H)');
 },site+'/merch/cultivated/'));
+
+for (const width of [390,1278]) test('Annotated product controls and footer at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:1118});
+ await page.getByRole('heading',{name:/Do You Wanna Build A Snowman/}).waitFor();
+ const info=page.locator('.retail-product-info'), buy=info.getByRole('button',{name:'add to cart',exact:true}), swatches=info.getByRole('group',{name:'Colours'});
+ const nav=info.getByRole('navigation',{name:'Browse products'}), previous=nav.getByRole('link',{name:'Previous item',exact:true}), next=nav.getByRole('link',{name:'Next item',exact:true}), keep=info.getByRole('link',{name:'Keep shopping',exact:true});
+ const footer=page.locator('.shop-foot');
+ const mid=r=>r.x+r.width/2, ai=await info.boundingBox(), ab=await buy.boundingBox(), af=await footer.boundingBox();
+ const thumbBoxes=await Promise.all((await swatches.getByRole('button').all()).map(b=>b.boundingBox()));
+ assert.ok(Math.abs(mid(ai)-mid(ab))<1 && ab.height<44);
+ assert.ok(Math.abs(mid(ai)-(thumbBoxes[0].x+thumbBoxes.at(-1).x+thumbBoxes.at(-1).width)/2)<1);
+ assert.ok((await keep.boundingBox()).y>(await nav.boundingBox()).y);
+ assert.equal(await info.getByText(/Made to order|Free local pickup/).count(),0);
+ assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
+ assert.equal(await footer.locator('.retail-shipping-note').evaluate(n=>getComputedStyle(n).textAlign),'center');
+ const footerLinks=await Promise.all((await footer.getByRole('navigation').getByRole('link').all()).map(a=>a.boundingBox()));
+ assert.ok(Math.abs(mid(af)-(footerLinks[0].x+footerLinks.at(-1).x+footerLinks.at(-1).width)/2)<1);
+ assert.match(await previous.getAttribute('href'),/product=high-altitude/);
+ assert.match(await next.getAttribute('href'),/product=cultivated-snowman-tee-alt/);
+ await next.click();await page.getByRole('heading',{name:/T-Shirt Alt/}).waitFor();
+ await page.getByRole('link',{name:'Previous item',exact:true}).click();await page.getByRole('heading',{name:/Do You Wanna Build A Snowman/}).waitFor();
+ await page.getByRole('link',{name:'Keep shopping',exact:true}).click();
+ await page.locator('.cultivated-featured-grid').waitFor();
+ assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),true);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+},site+'/merch/cultivated/?product=cultivated-snowman-tee'));
+
+for (const width of [390,1440]) test('Uzi + JT is first in release order at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const cards=page.locator('.cultivated-featured-grid>article');
+ await cards.nth(11).waitFor();
+ assert.equal(await page.locator('.mast').getByText('Pre-orders',{exact:true}).count(),0);
+ assert.deepEqual(await cards.evaluateAll(cards=>cards.map(c=>c.id)),[
+  'photo-tee','photo-crewneck','photo-hoodie','tis-the-season','cultivated-tote','high-altitude',
+  'snowman-alternate','snowman-original','ice-skater','snow-globe','santa-shush-card','dear-santa-letter',
+ ]);
+ assert.deepEqual(await cards.locator('h2 a').evaluateAll(links=>links.slice(0,3).map(a=>new URL(a.href).searchParams.get('product'))),[
+  'cultivated-uzi-jt-t-shirt','cultivated-uzi-jt-crewneck','cultivated-uzi-jt-hoodie',
+ ]);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+},site+'/merch/cultivated/'));
