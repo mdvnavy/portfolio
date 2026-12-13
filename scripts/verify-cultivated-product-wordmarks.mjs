@@ -111,3 +111,18 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  await page.goto(site+'/merch/cultivated/?product=cultivated-tis-the-season-tee');
  assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Print area: 12 × 14 in (W × H)');
 },site+'/merch/cultivated/'));
+
+for (const width of [390,1440]) test('Uzi + JT is first in release order at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const cards=page.locator('.cultivated-featured-grid>article');
+ await cards.nth(11).waitFor();
+ assert.deepEqual(await cards.evaluateAll(cards=>cards.map(c=>c.id)),[
+  'photo-tee','photo-crewneck','photo-hoodie','tis-the-season','cultivated-tote','high-altitude',
+  'snowman-alternate','snowman-original','ice-skater','snow-globe','santa-shush-card','dear-santa-letter',
+ ]);
+ assert.deepEqual(await cards.locator('h2 a').evaluateAll(links=>links.slice(0,3).map(a=>new URL(a.href).searchParams.get('product'))),[
+  'cultivated-uzi-jt-t-shirt','cultivated-uzi-jt-crewneck','cultivated-uzi-jt-hoodie',
+ ]);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+},site+'/merch/cultivated/'));
