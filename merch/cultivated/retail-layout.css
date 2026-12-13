@@ -245,7 +245,7 @@
  width:74.83%;height:auto;max-height:none;mix-blend-mode:normal;
 }
 
-/* Consistent reading order: centered title, then price, then verified graphic size. */
+/* Consistent reading order: centered title, then price, with product details kept separate. */
 .cultivated-collection[data-retail-route="shop"] .grid .caption{
  display:flex;flex-direction:column;align-items:center;justify-content:start;gap:4px;text-align:center;
 }
@@ -253,9 +253,10 @@
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta{align-self:center;text-align:center}
 .cultivated-collection[data-retail-route="shop"] .grid .caption h2,
 .cultivated-collection[data-retail-route="shop"] .grid .caption h3{max-width:100%;overflow-wrap:anywhere}
-.retail-card-graphic,.retail-index-price{font:11px/1.45 var(--retail-mono);color:var(--retail-muted);margin:0;text-align:center}
+.retail-index-price{font:11px/1.45 var(--retail-mono);color:var(--retail-muted);margin:0;text-align:center}
 .retail-strip article{text-align:center}
 .retail-strip a{display:block}
 .retail-strip h2{margin:5px 0 3px}
 .retail-detail-title{text-align:center}
 .retail-detail-title .retail-price{margin:5px 0 0}
+.retail-product-info>.retail-description{margin:6px auto 14px;text-align:center}

@@ -46,9 +46,8 @@
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
-  caption.querySelectorAll('.retail-help,.retail-card-graphic').forEach(node=>node.remove());
+  caption.querySelectorAll('.retail-help').forEach(node=>node.remove());
   meta.replaceChildren(el('span',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents)));
-  if(item.graphic)caption.append(el('p',graphicLabel(item),'retail-card-graphic'));
  }
 
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
@@ -282,7 +281,7 @@
   actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
   const more=el('div','','retail-product-more');more.append(keep,nextLink);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  details.append(titleBlock,payment,choice,thumbs,message,foot,more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,...(item.graphic?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,foot,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
