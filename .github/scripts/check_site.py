@@ -1,6 +1,6 @@
 """Gate CI: static-site build check for portfolio.
 
-Fails if index.html references a local file that does not exist, if CNAME is
+Fails if either entry page references a local file that does not exist, if CNAME is
 not cultivatedco.ca, or if the desktop side rail would show a visible
 scrollbar / stop being sticky / leave the stills gallery outside the
 page-layout content column (a recurring regression), or if the desktop
@@ -349,8 +349,8 @@ def check_audit_live(root, html):
 
     if "data:font" in html or "data:application/font" in html:
         errors.append("index.html still inlines font files as data: URLs; serve fonts/*.woff2 instead.")
-    if 'rel="canonical"' not in html or "https://cultivatedco.ca/" not in html:
-        errors.append("index.html is missing a canonical link to https://cultivatedco.ca/")
+    if 'rel="canonical"' not in html or '<link rel="canonical" href="https://cultivatedco.ca/portfolio/">' not in html:
+        errors.append("Portfolio canonical must point to https://cultivatedco.ca/portfolio/")
     if 'name="description"' not in html:
         errors.append("index.html is missing a meta description")
     if 'property="og:image"' not in html or "assets/og-image.png" not in html:
@@ -397,8 +397,16 @@ def check_audit_live(root, html):
 
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-    html = (root / "index.html").read_text(encoding="utf-8", errors="replace")
-    errors = []
+    home = (root / "index.html").read_text(encoding="utf-8")
+    html = (root / "portfolio" / "index.html").read_text(encoding="utf-8")
+    shop = (root / "merch" / "cultivated" / "index.html").read_text(encoding="utf-8")
+    errors = check_local_refs_and_cname(root, home)
+    if not all(fragment in home for fragment in ("location.replace('/merch/cultivated/' + location.search + location.hash)", 'href="/merch/cultivated/"')):
+        errors.append("Homepage must send shoppers to the existing storefront, with a fallback link")
+    for entry in (home, shop, (root / "shop" / "index.html").read_text(encoding="utf-8")):
+        if re.search(r'href=["\x27](?:https://cultivatedco\.ca)?/portfolio(?:/|["\x27])', entry, re.I):
+            errors.append("Shop pages must not link to the portfolio")
+
     errors.extend(check_local_refs_and_cname(root, html))
     errors.extend(check_side_rail(root, html))
     errors.extend(check_fluid_width(root, html))
