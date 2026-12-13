@@ -144,6 +144,7 @@ for (const width of [390,1440]) test('Uzi + JT is first in release order at '+wi
  await page.setViewportSize({width,height:900});
  const cards=page.locator('.cultivated-featured-grid>article');
  await cards.nth(11).waitFor();
+ assert.equal(await page.locator('.mast').getByText('Pre-orders',{exact:true}).count(),0);
  assert.deepEqual(await cards.evaluateAll(cards=>cards.map(c=>c.id)),[
   'photo-tee','photo-crewneck','photo-hoodie','tis-the-season','cultivated-tote','high-altitude',
   'snowman-alternate','snowman-original','ice-skater','snow-globe','santa-shush-card','dear-santa-letter',
