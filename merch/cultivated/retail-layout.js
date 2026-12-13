@@ -336,7 +336,7 @@
   if(title){const a=link(products[item.sku].name,{sku:item.sku});a.className='retail-product-link';title.replaceWith(a);}
   formatCaption(card,item);
  }
- const foot=page.querySelector('.retail-foot-nav');foot.hidden=false;
+ const foot=page.querySelector('.retail-foot-nav'), shippingNote=page.querySelector('.retail-shipping-note');foot.hidden=false;
  for(const [sel,options] of [['[data-foot-shop]',{}],['[data-foot-all]',{all:true}]]){
   const a=foot.querySelector(sel);a.href=route(options);a.dataset.retailLink='';
  }
@@ -353,6 +353,8 @@
   const item=bySku.get(q.get('product')),all=!item&&q.get('view')==='all',cartView=!item&&q.get('view')==='cart';
   grid.hidden=!!item||all||cartView;panel.hidden=!item&&!cartView;index.hidden=!all;nav.hidden=false;
   page.dataset.retailRoute=item?'product':all?'all':cartView?'cart':'shop';
+  if(page.dataset.retailRoute==='shop'){if(shippingNote.nextElementSibling===foot)foot.after(shippingNote);}
+  else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
   const h=item?detail(item):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();

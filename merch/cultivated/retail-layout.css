@@ -177,7 +177,6 @@
 .cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid .product-media{background:var(--retail-tile)}
 .cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid #cultivated-tote.has-tote-card-designs .product-media img{position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:auto;max-height:none;object-fit:contain}
 .cultivated-collection[data-retail-route="shop"] .cultivated-teasers{margin-top:46px}
-.cultivated-collection[data-retail-route="shop"] #holiday-teaser-heading{margin:0 0 14px;font:12px/1.45 var(--retail-mono);text-transform:uppercase;letter-spacing:.055em;color:var(--retail-muted)}
 .retail-size{border:0;border-radius:0;background:var(--retail-wash);color:var(--retail-ink);min-height:23px;width:100%;font:12px var(--retail-mono);text-align:center}
 .retail-foot-nav:not([hidden]){display:flex;gap:18px}
 .cultivated-collection[data-retail-route] .shop-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font:12px/1.45 var(--retail-mono);color:var(--retail-muted);border:0}
@@ -226,10 +225,11 @@
 /* Preserve the approved footer link without reviving the retired preorder block. */
 .cultivated-collection:not([data-retail-route="shop"]) .retail-mailing-link{display:none}
 .cultivated-collection[data-retail-route="shop"] .retail-foot-nav .retail-mailing-link{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-/* Wrap the tagline below the navigation when both intrinsic widths no longer fit. */
-.cultivated-collection[data-retail-route="shop"] .shop-foot{display:flex;flex-wrap:wrap;justify-content:space-between}
-.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-shipping-note{flex:0 0 100%}
-.cultivated-collection[data-retail-route="shop"] .retail-foot-nav{flex:0 1 auto;min-width:0;flex-wrap:wrap;align-items:center}
+/* On Shop, center the links above the shipping note. */
+.cultivated-collection[data-retail-route="shop"] .shop-foot{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:6px}
+.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-shipping-note{text-align:center}
+.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-footer-tagline{display:none}
+.cultivated-collection[data-retail-route="shop"] .retail-foot-nav{min-width:0;flex-wrap:wrap;align-items:center;justify-content:center}
 @media(max-width:620px){.cultivated-collection[data-retail-route="shop"] .shop-foot .retail-foot-nav{column-gap:clamp(10px,4vw,18px);row-gap:0}}
 /* Enlarge existing touch areas without changing the cart icon or adding borders. */
 @media(pointer:coarse){
