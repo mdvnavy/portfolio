@@ -239,7 +239,7 @@
 }
 
 /* Same image canvas and optical garment bounds for the active T-shirt cards. */
-.cultivated-collection[data-retail-route] .grid :is(#photo-tee,#high-altitude,#tis-the-season) .product-media img,
+.cultivated-collection[data-retail-route] .grid :is(#photo-tee,#high-altitude,#tis-the-season,#basics-wordmark-t-shirt,#basics-3c-logo-t-shirt) .product-media img,
 .cultivated-collection[data-retail-route] .grid .product-media img[src*="/wave-2/"],
 .cultivated-collection[data-retail-route] .grid .product-media img[src^="wave-2/"]{
  position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);
