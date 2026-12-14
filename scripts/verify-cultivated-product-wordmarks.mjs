@@ -70,7 +70,7 @@ for (const width of [390,1440]) test('Cultivated names and no overflow at '+widt
  await page.setViewportSize({width,height:900});
  await page.locator('[data-row] a').first().waitFor({timeout:5000});
  const names=await page.locator('[data-row] a:visible').evaluateAll(links=>links.map(x=>x.getAttribute('aria-label')));
- const products=names.map(n=>n.trim()); assert.equal(products.length,12, JSON.stringify(names));
+ const products=names.map(n=>n.trim()); assert.equal(products.length,17, JSON.stringify(names));
  assert.ok(products.every(x=>x.startsWith('CULTIVATED\u00ae ')&&!x.startsWith('CULTIVATED\u00ae CULTIVATED')));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.goto(site+'/merch/cultivated/?product=high-altitude');
@@ -95,7 +95,7 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  gate.wave.release(true);
  await page.setViewportSize({width,height:900});
  const cards=page.locator('.cultivated-featured-grid .caption');
- assert.equal(await cards.count(),12);
+ assert.equal(await cards.count(),17);
  const stats=await cards.evaluateAll(nodes=>nodes.map(c=>{
    const title=c.querySelector('h2'),price=c.querySelector('.product-meta'),dim=c.querySelector('.retail-card-graphic'),center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;};
    return {stack:price.getBoundingClientRect().top>=title.getBoundingClientRect().bottom,centered:Math.abs(center(c)-center(title))<2&&Math.abs(center(c)-center(price))<2,dim:dim?.textContent,rhs:price.textContent};
@@ -165,10 +165,10 @@ for (const width of [390,1440]) test('Uzi + JT is first in release order at '+wi
  gate.wave.release(true);
  await page.setViewportSize({width,height:900});
  const cards=page.locator('.cultivated-featured-grid>article');
- await cards.nth(11).waitFor();
+ await cards.nth(16).waitFor();
  assert.equal(await page.locator('.mast').getByText('Pre-orders',{exact:true}).count(),0);
  assert.deepEqual(await cards.evaluateAll(cards=>cards.map(c=>c.id)),[
-  'photo-tee','photo-crewneck','photo-hoodie','tis-the-season','cultivated-tote','high-altitude',
+  'photo-tee','photo-crewneck','photo-hoodie','basics-wordmark-t-shirt','basics-wordmark-sweater','basics-wordmark-hooded-sweater','basics-3c-logo-t-shirt','basics-3c-logo-hooded-sweater','tis-the-season','cultivated-tote','high-altitude',
   'snowman-alternate','snowman-original','ice-skater','snow-globe','santa-shush-card','dear-santa-letter',
  ]);
  assert.deepEqual(await cards.locator('h2 a').evaluateAll(links=>links.slice(0,3).map(a=>new URL(a.href).searchParams.get('product'))),[
