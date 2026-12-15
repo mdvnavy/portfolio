@@ -220,15 +220,16 @@
   submit.type='submit';msg.setAttribute('role','status');
   form.append(group,pickupNote,addressBox,shipNote,total,submit,msg);container.append(form);
   let busy=false, ready=false, config=null;
+  const deliverySelected=()=> (method.value==='pickup'&&!pickup.disabled)||(method.value==='ship'&&!ship.disabled);
   function refresh(){
    const shipping=method.value==='ship', goods=subtotal(), shippingFee=goods>35000?0:3000;
    ship.textContent=shippingFee?'Ontario Shipping (CA$30)':'Ontario Shipping (free)';
    method.disabled=busy||!ready;
-   pickupNote.hidden=!ready||shipping;
+   pickupNote.hidden=!ready||method.value!=='pickup';
    addressBox.hidden=!ready||!shipping;addressBox.disabled=busy||addressBox.hidden;
    shipNote.hidden=addressBox.hidden;
    amount.textContent=currency.format((goods+(shipping?shippingFee:0))/100)+' CAD';
-   submit.disabled=busy||!ready;
+   submit.disabled=busy||!ready||!deliverySelected();
   }
   function refreshOptions(){
    if(config){
@@ -238,9 +239,12 @@
     ship.disabled=config.shipping!==true||!supports(config.skus,config.maxItems);
     ready=!pickup.disabled||!ship.disabled;
     if(ready){
-     if(method.selectedOptions[0]?.disabled)method.value=pickup.disabled?'ship':'pickup';
+     if(!deliverySelected())method.value=pickup.disabled?'ship':'pickup';
      msg.textContent=pickup.disabled?'Free pickup is not available for this cart.':ship.disabled&&config.shipping===true?'Ontario shipping is not available for this cart size or item selection.':'';
-    }else msg.textContent='This cart is too large or has an unavailable item. Review your items and try again.';
+    }else{
+     method.value='';
+     msg.textContent='This cart is too large or has an unavailable item. Review your items and try again.';
+    }
    }
    refresh();
   }
@@ -263,7 +267,7 @@
   })();
   form.onsubmit=async e=>{
    e.preventDefault();
-   if(!ready||busy||method.selectedOptions[0]?.disabled||!form.reportValidity())return;
+   if(!ready||busy||!deliverySelected()||!form.reportValidity())return;
    const fulfillment=method.value, data={items:items(),fulfillment};
    if(fulfillment==='ship'){
     const address=Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value]));
