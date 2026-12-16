@@ -68,8 +68,8 @@ for(const first of ['snowman','wave3']) {
   await page.locator('.retail-cart-row').nth(2).waitFor();
   assertEntries(await stored(),original);
   assert.equal(await page.locator('.retail-cart-row').count(),3);
-  assert.match(await page.locator('.retail-basket').innerText(),/Snow Globe Tee/);
-  assert.match(await page.locator('.retail-basket').innerText(),/Cultivated On Ice Tee/);
+  assert.match(await page.locator('.retail-basket').innerText(),/CULTIVATED® Snow Globe T-Shirt/);
+  assert.match(await page.locator('.retail-basket').innerText(),/CULTIVATED® On Ice T-Shirt/);
   assert.match(await page.locator('.retail-basket').innerText(),/Size: L/);
   assert.match(await page.locator('.retail-basket').innerText(),/Colour: White/);
   await page.reload({waitUntil:'domcontentloaded'});
@@ -79,7 +79,7 @@ for(const first of ['snowman','wave3']) {
 }
 test('removing a restored item does not resurrect it when the other wave loads',()=>withFixture(async({page,gate,stored})=>{
  gate.wave3.release(true);
- await page.getByRole('button',{name:'Remove Cultivated On Ice Tee White'}).click();
+ await page.getByRole('button',{name:'Remove CULTIVATED® On Ice T-Shirt White'}).click();
  assertEntries(await stored(),original.filter(x=>x.sku!==ice));
  gate.snowman.release(true);
  await page.locator('.retail-cart-row').nth(1).waitFor();
@@ -91,7 +91,7 @@ test('a failed Wave 3 image still shows the full saved cart',()=>withFixture(asy
  gate.snowman.release(true);
  await page.locator('.retail-cart-row').nth(2).waitFor();
  assert.equal(await page.locator('.retail-cart-row').count(),3);
- assert.match(await page.locator('.retail-basket').innerText(),/Cultivated On Ice Tee/);
- assert.match(await page.locator('.retail-basket').innerText(),/Snow Globe Tee/);
+ assert.match(await page.locator('.retail-basket').innerText(),/CULTIVATED® On Ice T-Shirt/);
+ assert.match(await page.locator('.retail-basket').innerText(),/CULTIVATED® Snow Globe T-Shirt/);
  assertEntries(await stored(),original);
 }));
