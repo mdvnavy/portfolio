@@ -218,5 +218,10 @@ for (const width of [320,390,780,1024,1440]) test('Storefront fit and cart hando
  await page.getByRole('heading',{name:'Holiday ’26'}).waitFor();
  await page.goto(site+'/merch/cultivated/?product='+dear);
  await page.getByRole('heading',{name:/Dear Santa Letter T-Shirt/}).waitFor();
+ const title = page.getByRole('heading',{name:/Dear Santa Letter T-Shirt/});
+ assert.deepEqual(await title.locator('.retail-unbroken').evaluate(e => [
+  getComputedStyle(e).color, getComputedStyle(e.parentElement).color, getComputedStyle(e).whiteSpace
+ ]), await title.evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).color, 'nowrap']),
+ 'Keeping T-Shirt together must not change the product title colour');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
 }, site+'/merch/cultivated/'));

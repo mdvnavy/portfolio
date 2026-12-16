@@ -283,6 +283,7 @@
 .retail-quantity button:focus-visible{outline:2px solid var(--retail-accent);outline-offset:-3px}
 
 .retail-unbroken{white-space:nowrap}
+.retail-product-info h1 .retail-unbroken{color:inherit}
 .retail-pickup-note{text-wrap:pretty}
 @media(min-width:621px){.retail-pickup-note{font-size:.75rem}}
 @media(max-width:620px){.retail-mini-pay{grid-column:1/-1;justify-self:center;width:calc((100% - 4px)/2)}}
