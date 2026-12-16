@@ -281,3 +281,8 @@
 .retail-quantity button{min-width:44px;min-height:44px;border:0;background:#fff;color:inherit;font:inherit;cursor:pointer}
 .retail-quantity button:disabled{opacity:.42;cursor:default}
 .retail-quantity button:focus-visible{outline:2px solid var(--retail-accent);outline-offset:-3px}
+
+.retail-unbroken{white-space:nowrap}
+.retail-pickup-note{text-wrap:pretty}
+@media(min-width:621px){.retail-pickup-note{font-size:.75rem}}
+@media(max-width:620px){.retail-mini-pay{grid-column:1/-1;justify-self:center;width:calc((100% - 4px)/2)}}
