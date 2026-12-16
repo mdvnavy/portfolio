@@ -105,7 +105,7 @@ test('failed Wave 3 images: full three-tee cart checks out by Ontario shipping a
 const allProducts = site + '/merch/cultivated/?view=all';
 const waveCards = { 'ice-skater': ice, 'snow-globe': globe };
 const waveTile = (page, id) => page.locator('[data-row="'+id+'"]');
-const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp';
+const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp?v=tee-frame-1';
 
 test('All Products swaps in exact approved art after delayed loads without replacing links', () => withFixture(async ({ page, gate }) => {
  for (const id of Object.keys(waveCards)) {
@@ -117,13 +117,14 @@ test('All Products swaps in exact approved art after delayed loads without repla
  gate.wave.release(true);
  for (const [id, sku] of Object.entries(waveCards)) {
   const image = waveTile(page, id).locator('img');
+  await image.scrollIntoViewIfNeeded();
   await page.waitForFunction(({ id, src }) => { const img = document.querySelector('[data-row="'+id+'"] img'); return img?.getAttribute('src') === src && img.complete && img.naturalWidth > 0; }, { id, src: approvedSrc(sku) });
   assert.equal(await image.getAttribute('src'), approvedSrc(sku));
  }
  assert.equal(await iceLink.evaluate(link => document.activeElement === link), true);
  // The Dec 8 wave promoted the Santa Shush card: its tile now carries the
  // Wave 4 approved art instead of the teaser this assertion originally held.
- assert.equal(await waveTile(page, 'santa-shush-card').locator('img').getAttribute('src'), 'wave-2/cultivated-santa-shush-tee-black-approved.webp');
+ assert.equal(await waveTile(page, 'santa-shush-card').locator('img').getAttribute('src'), approvedSrc('cultivated-santa-shush-tee'));
  await page.getByRole('link', { name: 'Shop', exact: true }).first().click();
  for (const [id, sku] of Object.entries(waveCards)) {
   assert.equal(await page.locator('#'+id+' .product-media img').getAttribute('src'), approvedSrc(sku));

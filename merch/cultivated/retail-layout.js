@@ -46,6 +46,11 @@
     ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
+ function keepTeeTogether(node){
+  const parts=node.textContent.split(/(T-Shirt)/g);
+  if(parts.length>1)node.replaceChildren(...parts.map((part,i)=>i%2?el('span',part,'retail-unbroken'):document.createTextNode(part)));
+  return node;
+ }
  const priceLabel=cents=>currency.format(cents/100)+' CAD';
  const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
@@ -57,7 +62,7 @@
 
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
   if(sku)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
- function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return a;}
+ function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
  function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
  const storage='cultivated-stock-cart-v1', pickupLimit=20, lineLimit=10, sizes=['S','M','L','XL','2XL'];
  // Keep known release lines in storage even before their release loader runs.
@@ -204,7 +209,7 @@
   const pickup=el('option','Free Pickup'), ship=el('option',subtotal()>35000?'Ontario Shipping (free)':'Ontario Shipping (CA$30)');
   pickup.value='pickup';ship.value='ship';pickup.disabled=true;ship.disabled=true;
   method.name='fulfillment';method.append(pickup,ship);group.append(method);
-  const pickupNote=el('p','4260 Weston Rd, North York, ON M9L 1W9. Wait for your pickup confirmation.','retail-help');
+  const pickupNote=el('p','4260 Weston Rd, North York, ON M9L 1W9. Wait for your pickup confirmation.','retail-help retail-pickup-note');
   const addressBox=el('fieldset','','retail-checkout-address'), fields={};
   addressBox.append(el('legend','Ontario shipping address'));
   for(const [name,label,max,autocomplete] of [['recipient','Recipient name',120,'shipping name'],['line1','Street address',160,'shipping address-line1'],['line2','Apartment or unit (optional)',100,'shipping address-line2'],['city','City',100,'shipping address-level2'],['postalCode','Ontario postal code',7,'shipping postal-code']]){
@@ -294,7 +299,7 @@
   const i=launch.indexOf(item);
   const previous=launch[(i+launch.length-1)%launch.length], next=launch[(i+1)%launch.length];
   const row=el('div','','retail-product');const media=el('div','','retail-hero'),hero=el('img');hero.dataset.fashionImage='';media.append(hero);
-  const details=el('div','','retail-product-info'), h=el('h1',p.name);h.tabIndex=-1;
+  const details=el('div','','retail-product-info'), h=keepTeeTogether(el('h1',p.name));h.tabIndex=-1;
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
   const buttons=opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
@@ -363,7 +368,7 @@
     display.classList.add('retail-tote-strip');
    }else{const image=original.querySelector('.product-media img').cloneNode(false);image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
-   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,el('h2',name));article.append(a,el('p',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents),'retail-index-price'));}
+   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));article.append(a,el('p',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents),'retail-index-price'));}
    strip.append(article);
   }
   index.replaceChildren(h,strip);return h;
@@ -407,7 +412,7 @@
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   e.preventDefault();history.pushState({},'',a.href);show(true);
  });
- window.addEventListener('popstate',()=>show(true));show(false);
+ window.addEventListener('popstate',()=>show(true));
  async function loadSnowman(){
   if(!validHost())return;
   const links=snowman.map(d=>actionUrl(d.hostedCheckout));
@@ -424,7 +429,6 @@
    formatCaption(card,d);
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
   });
-  show(false);
   snowman.forEach((d,i)=>{
    const probe=new Image();
    probe.onload=()=>{const target=cards[i]?.querySelector('.product-media img');if(target)target.src=snowmanOptions(d)[0].src;};
@@ -465,7 +469,6 @@
    };
    probe.src=src;
   });
-  show(false);
  }
  loadDec06();
  async function loadDec08(){
@@ -501,9 +504,10 @@
    };
    probe.src=src;
   });
-  show(false);
  }
  loadDec08();
+ // Resolve deep links with the complete catalog before mounting the route.
+ show(false);
  if(validHost()&&page.dataset.retailRoute==='shop'){
   for(const endpoint of [...Object.values(teeEndpoints),'merch-release','merch-graphic-totes'])readRelease(endpoint);
  }

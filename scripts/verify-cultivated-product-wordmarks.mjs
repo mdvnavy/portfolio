@@ -57,7 +57,13 @@ async function withFixture(body, url = shop) {
     sessionStorage.setItem('checkout-fixture', '1');
    }
   }, { key, cart });
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.addInitScript(()=>{
+  window.__cultivatedIndexMounts=0;
+  new MutationObserver(records=>{
+   window.__cultivatedIndexMounts+=records.filter(r=>r.target.nodeType===1&&r.target.matches('[data-immersive-index]')&&[...r.addedNodes].some(n=>n.nodeName==='H1')).length;
+  }).observe(document,{childList:true,subtree:true});
+ });
+ await page.goto(url, { waitUntil: 'domcontentloaded' });
   if (url === shop) await page.getByRole('heading', { name: 'Order Summary' }).waitFor();
   try { await body({ page, gate, posts }); }
   finally { gate.wave.release(true); }
@@ -70,6 +76,7 @@ for (const width of [390,1440]) test('Cultivated names and no overflow at '+widt
  await page.setViewportSize({width,height:900});
  await page.locator('[data-row] a').first().waitFor({timeout:5000});
  const names=await page.locator('[data-row] a:visible').evaluateAll(links=>links.map(x=>x.getAttribute('aria-label')));
+ assert.equal(await page.evaluate(()=>window.__cultivatedIndexMounts),1,'Mount the complete catalog once');
  const products=names.map(n=>n.trim()); assert.equal(products.length,17, JSON.stringify(names));
  assert.ok(products.every(x=>x.startsWith('CULTIVATED\u00ae ')&&!x.startsWith('CULTIVATED\u00ae CULTIVATED')));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -176,3 +183,45 @@ for (const width of [390,1440]) test('Uzi + JT is first in release order at '+wi
  ]);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 },site+'/merch/cultivated/'));
+
+for (const width of [320,390,780,1024,1440]) test('Storefront fit and cart handoff at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const mini=page.getByRole('complementary',{name:'Cart summary'});
+ const view=mini.getByRole('link',{name:'View cart'});
+ await view.waitFor();
+ const axis=await view.evaluate(e=>{
+  const a=e.getBoundingClientRect(), p=e.parentElement.getBoundingClientRect();
+  return Math.abs((a.left+a.right-p.left-p.right)/2);
+ });
+ if(width<=620)assert.ok(axis<0.15,'View cart must be centered in the mobile summary: '+axis);
+ const grid=await page.locator('[data-standard-grid] .grid article:visible').evaluateAll(nodes=>{
+  const [a,b]=nodes.map(n=>n.getBoundingClientRect());
+  const foot=document.querySelector('.shop-foot').getBoundingClientRect();
+  const grid=nodes[0].parentElement.getBoundingClientRect();
+  return {gap:b.left-a.right, widthError:Math.abs(a.width-b.width),axisError:Math.abs(grid.left+grid.right-foot.left-foot.right)/2};
+ });
+ assert.ok(Math.abs(grid.gap-(width<=620?9:16))<0.15,JSON.stringify(grid));
+ assert.ok(grid.widthError<0.15 && grid.axisError<0.15,JSON.stringify(grid));
+ await view.press('Enter');
+ await page.getByRole('heading',{name:'Order Summary'}).waitFor();
+ const note=page.locator('.retail-pickup-note');
+ await note.waitFor();
+ await page.evaluate(()=>document.fonts.ready);
+ const lines=await note.evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return new Set([...r.getClientRects()].map(b=>b.top)).size;});
+ if(width>=780)assert.equal(lines,1,'pickup note fits on one line when the basket has room');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
+ const tees=page.locator('.retail-cart-row .retail-unbroken');
+ assert.ok(await tees.count()>0);
+ assert.ok((await tees.evaluateAll(spans=>spans.map(e=>[e.textContent,e.getClientRects().length]))).every(([t,n])=>t==='T-Shirt'&&n===1));
+ await page.goBack();
+ await page.getByRole('heading',{name:'Holiday ’26'}).waitFor();
+ await page.goto(site+'/merch/cultivated/?product='+dear);
+ await page.getByRole('heading',{name:/Dear Santa Letter T-Shirt/}).waitFor();
+ const title = page.getByRole('heading',{name:/Dear Santa Letter T-Shirt/});
+ assert.deepEqual(await title.locator('.retail-unbroken').evaluate(e => [
+  getComputedStyle(e).color, getComputedStyle(e.parentElement).color, getComputedStyle(e).whiteSpace
+ ]), await title.evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).color, 'nowrap']),
+ 'Keeping T-Shirt together must not change the product title colour');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
+}, site+'/merch/cultivated/'));
