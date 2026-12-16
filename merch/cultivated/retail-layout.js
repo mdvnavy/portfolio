@@ -52,13 +52,18 @@
   return node;
  }
  // Supplier references: Canada Sportswear Urban S05280, Foundry L00585,
- // Forge L00580, Horizon S05670. Only explicitly mapped storefront SKUs.
+ // Forge L00580, Horizon S05670, and Ecorite B9510. Only mapped storefront SKUs.
  const urban='Heavyweight · 280 GSM · 100% cotton jersey';
  const fleece='Heavyweight · 440 GSM · 70% cotton, 30% polyester fleece';
  const fabricBySku=new Map([
   ['cultivated-uzi-jt-t-shirt',urban],
   ['cultivated-uzi-jt-crewneck',fleece],
   ['cultivated-uzi-jt-hoodie',fleece],
+  ['cultivated-wordmark-t-shirt',urban],
+  ['cultivated-3c-logo-t-shirt',urban],
+  ['cultivated-wordmark-hooded-sweater',fleece],
+  ['cultivated-3c-logo-hooded-sweater',fleece],
+  ['cultivated-tote','310 GSM (11 oz) · 100% natural cotton canvas'],
   ['cultivated-tis-the-season-tee',urban],
   ['cultivated-snowman-tee',urban],
   ['cultivated-snowman-tee-alt',urban],

@@ -238,8 +238,12 @@ for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices
   ['cultivated-tis-the-season-tee',/280 GSM.*100% cotton jersey/],
   ['cultivated-dear-santa-letter-tee',/280 GSM.*100% cotton jersey/],
   ['high-altitude',/240 GSM.*100% cotton jersey.*vintage wash/],
-  ['cultivated-wordmark-hooded-sweater',null],
-  ['cultivated-tote',null]
+  ['cultivated-wordmark-t-shirt',/280 GSM.*100% cotton jersey/],
+  ['cultivated-3c-logo-t-shirt',/280 GSM.*100% cotton jersey/],
+  ['cultivated-wordmark-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-3c-logo-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-wordmark-sweater',null],
+  ['cultivated-tote',/310 GSM \(11 oz\).*100% natural cotton canvas/]
  ];
  for(const [sku,expected] of variants){
   await page.goto(browse+'?product='+sku);
@@ -248,6 +252,10 @@ for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices
   const spec=page.locator('.retail-detail-title .retail-price + .retail-fabric');
   if(expected)assert.match(await spec.innerText(),expected);
   else assert.equal(await spec.count(),0);
+  if(sku.startsWith('cultivated-wordmark-')&&expected){
+   await page.getByRole('button',{name:/^(Ivory|White)$/}).click();
+   assert.match(await spec.innerText(),expected);
+  }
   assert.ok(await noOverflow(),sku+' overflows');
  }
  await page.goto(browse+'?view=cart');
