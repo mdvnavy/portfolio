@@ -316,3 +316,30 @@ for (const [width,seed] of [[320,0],[1440,.999]]) test('Approved shop colour mix
  await page.getByRole('link',{name:'All Products',exact:true}).first().click();
  assert.match(await page.locator('[data-row="'+waveId+'"] img').getAttribute('src'),/-black-approved\.webp/);
 }, site+'/merch/cultivated/'));
+
+for(const width of [320,390,620,740]) test('Mobile detail image and existing typography centred at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ await page.goto(site+'/merch/cultivated/?product=cultivated-wordmark-t-shirt');
+ const hero=page.locator('.retail-hero img');
+ await hero.waitFor({state:'visible'});
+ const specs=page.locator('.retail-description');
+ assert.match(await page.locator('.retail-fabric').innerText(),/280 GSM.*100% cotton jersey/);
+ assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · White ink');
+ const metrics=await hero.evaluate(img=>{
+  const box=img.getBoundingClientRect(), details=document.querySelector('.retail-product-info').getBoundingClientRect();
+  const title=getComputedStyle(document.querySelector('.retail-product-info h1'));
+  const fit=getComputedStyle(img).objectFit;
+  return {mediaCenter:(box.left+box.right)/2,detailsCenter:(details.left+details.right)/2,viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,fit,font:title.fontFamily,weight:title.fontWeight};
+ });
+ assert.ok(Math.abs(metrics.mediaCenter-metrics.viewport/2)<=1,JSON.stringify(metrics));
+ assert.ok(Math.abs(metrics.mediaCenter-metrics.detailsCenter)<=1,JSON.stringify(metrics));
+ assert.equal(metrics.scroll,metrics.viewport);
+ assert.equal(metrics.fit,'contain');
+ assert.equal(metrics.font,'system-ui, sans-serif');
+ assert.equal(metrics.weight,'680');
+ await page.getByRole('button',{name:'White',exact:true}).click();
+ assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · Black ink');
+ await page.goto(site+'/merch/cultivated/?product=cultivated-uzi-jt-t-shirt');
+ assert.match(await page.locator('.retail-description').innerText(),/5 × 6\.24 in/);
+}));

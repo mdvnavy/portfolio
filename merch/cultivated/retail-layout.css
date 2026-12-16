@@ -292,3 +292,9 @@
 .cultivated-collection[data-retail-route]{--retail-price-navy:#142747}
 .retail-detail-title .retail-price,.retail-basket :is(.retail-line-price,.retail-summary-total strong),.retail-mini-amount{color:var(--retail-price-navy)}
 .retail-fabric{margin:5px 0 0;font:.82rem/1.42 var(--retail-mono);color:var(--retail-muted);text-align:center;text-wrap:pretty}
+
+/* Mobile detail: align the full, uncropped image to the same centreline as the product specs. */
+@media(max-width:740px){
+ .cultivated-collection[data-retail-route="product"] .retail-product{width:100%;margin-inline:auto;grid-template-columns:minmax(0,1fr);gap:15px}
+ .cultivated-collection[data-retail-route="product"] .retail-hero{width:100%;min-width:0;justify-self:center}
+}

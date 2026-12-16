@@ -8,11 +8,11 @@
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-crewneck',card:'photo-crewneck',graphic:'5 × 6.24',cents:10500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-hoodie',card:'photo-hoodie',graphic:'5 × 6.24',cents:12500,photoDrop:true,choice:'Made to order.'},
-  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true},
-  {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true},
-  {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true},
-  {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true},
-  {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true},
+  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true,frontMark:'3C logo'},
+  {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true,frontMark:'3C logo'},
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
   {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
@@ -354,10 +354,13 @@
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
   const fabric=fabricBySku.get(item.sku);
   if(fabric)titleBlock.append(el('p',fabric,'retail-fabric'));
-  details.append(titleBlock,...(graphicLabel(item)?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
+  const measurement=graphicLabel(item);
+  const graphic=item.frontMark||measurement?el('p',measurement,'retail-description'):null;
+  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
+   if(item.frontMark&&graphic)graphic.textContent='Graphic: '+item.frontMark+' · Centre chest · '+(x.label==='Black'?'White ink':'Black ink');
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    if(item.photoDrop||item.basics){
