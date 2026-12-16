@@ -242,7 +242,8 @@
 /* Same image canvas and optical garment bounds for the active T-shirt cards. */
 .cultivated-collection[data-retail-route] .grid :is(#photo-tee,#high-altitude,#tis-the-season,#basics-wordmark-t-shirt,#basics-3c-logo-t-shirt) .product-media img,
 .cultivated-collection[data-retail-route] .grid .product-media img[src*="/wave-2/"],
-.cultivated-collection[data-retail-route] .grid .product-media img[src^="wave-2/"]{
+.cultivated-collection[data-retail-route] .grid .product-media img[src^="wave-2/"],
+.cultivated-collection[data-retail-route] .grid .product-media img[data-shop-wave]{
  position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);
  width:74.83%;height:auto;max-height:none;mix-blend-mode:normal;
 }
@@ -286,3 +287,7 @@
 .retail-pickup-note{text-wrap:pretty}
 @media(min-width:621px){.retail-pickup-note{font-size:.75rem}}
 @media(max-width:620px){.retail-mini-pay{grid-column:1/-1;justify-self:center;width:calc((100% - 4px)/2)}}
+
+.cultivated-collection[data-retail-route]{--retail-price-navy:#142747}
+.retail-detail-title .retail-price,.retail-basket :is(.retail-line-price,.retail-summary-total strong),.retail-mini-amount{color:var(--retail-price-navy)}
+.retail-fabric{margin:5px 0 0;font:.82rem/1.42 var(--retail-mono);color:var(--retail-muted);text-align:center;text-wrap:pretty}
