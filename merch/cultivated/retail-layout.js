@@ -8,11 +8,11 @@
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-crewneck',card:'photo-crewneck',graphic:'5 × 6.24',cents:10500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-hoodie',card:'photo-hoodie',graphic:'5 × 6.24',cents:12500,photoDrop:true,choice:'Made to order.'},
-  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true},
-  {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true},
-  {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true},
-  {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true},
-  {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true},
+  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true,frontMark:'3C logo'},
+  {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true,frontMark:'3C logo'},
   {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
   {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
@@ -51,6 +51,28 @@
   if(parts.length>1)node.replaceChildren(...parts.map((part,i)=>i%2?el('span',part,'retail-unbroken'):document.createTextNode(part)));
   return node;
  }
+ // Supplier references: Canada Sportswear Urban S05280, Foundry L00585,
+ // Forge L00580, Horizon S05670, and Ecorite B9510. Only mapped storefront SKUs.
+ const urban='Heavyweight · 280 GSM · 100% cotton jersey';
+ const fleece='Heavyweight · 440 GSM · 70% cotton, 30% polyester fleece';
+ const fabricBySku=new Map([
+  ['cultivated-uzi-jt-t-shirt',urban],
+  ['cultivated-uzi-jt-crewneck',fleece],
+  ['cultivated-uzi-jt-hoodie',fleece],
+  ['cultivated-wordmark-t-shirt',urban],
+  ['cultivated-3c-logo-t-shirt',urban],
+  ['cultivated-wordmark-hooded-sweater',fleece],
+  ['cultivated-3c-logo-hooded-sweater',fleece],
+  ['cultivated-tote','310 GSM (11 oz) · 100% natural cotton canvas'],
+  ['cultivated-tis-the-season-tee',urban],
+  ['cultivated-snowman-tee',urban],
+  ['cultivated-snowman-tee-alt',urban],
+  ['cultivated-on-ice-tee',urban],
+  ['cultivated-snow-globe-tee',urban],
+  ['cultivated-santa-shush-tee',urban],
+  ['cultivated-dear-santa-letter-tee',urban],
+  ['high-altitude','240 GSM · 100% cotton jersey · vintage wash']
+ ]);
  const priceLabel=cents=>currency.format(cents/100)+' CAD';
  const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
@@ -141,7 +163,9 @@
   mini.hidden=!count||page.dataset.retailRoute==='cart';
   if(mini.hidden)return;
   const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
-  mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),el('div','subtotal '+currency.format(subtotal/100),'retail-mini-subtotal'));
+  const miniSubtotal=el('div','','retail-mini-subtotal');
+  miniSubtotal.append('subtotal ',el('span',currency.format(subtotal/100),'retail-mini-amount'));
+  mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View cart',{cartView:true});view.className='retail-mini-pay';
   mini.append(view);
  }
@@ -328,10 +352,18 @@
   const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  details.append(titleBlock,...(graphicLabel(item)?[el('p',graphicLabel(item),'retail-description')]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
+  const fabric=fabricBySku.get(item.sku);
+  if(fabric)titleBlock.append(el('p',fabric,'retail-fabric'));
+  const measurement=graphicLabel(item);
+  const graphic=item.frontMark||measurement?el('p',measurement,'retail-description'):null;
+  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
+   if(item.frontMark&&graphic){
+    const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
+    graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
+   }
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    if(item.photoDrop||item.basics){
@@ -393,6 +425,39 @@
  orderStatus.setAttribute('role','status');
  orderStatus.hidden=true;
  nav.after(orderStatus);
+ function setShopPalette(){
+  // Keep the same mix while navigating or reloading this tab. No user ID or cart state.
+  const key='cultivated-shop-palette-v1';
+  let choices;
+  try{choices=JSON.parse(sessionStorage.getItem(key));}catch{}
+  if(!Array.isArray(choices)||choices.length!==4||choices.some((x,i)=>!Number.isInteger(x)||x<0||x>(i===0?2:1))){
+   choices=[Math.floor(Math.random()*3),...Array.from({length:3},()=>Math.floor(Math.random()*2))];
+   try{sessionStorage.setItem(key,JSON.stringify(choices));}catch{}
+  }
+  const fleece=['cultivated-wordmark-sweater','cultivated-wordmark-hooded-sweater','cultivated-3c-logo-hooded-sweater'];
+  const picks=[...fleece.filter((_,i)=>i!==choices[0]),...[
+   ['cultivated-snowman-tee','cultivated-snowman-tee-alt'],
+   ['cultivated-on-ice-tee','cultivated-snow-globe-tee'],
+   ['cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee']
+  ].map((pair,i)=>pair[choices[i+1]])];
+  for(const sku of picks){
+   const item=bySku.get(sku);
+   if(!item)continue;
+   const product=products[sku], choice=optionList(item,product).find(o=>o.label==='White'||o.label==='Ivory');
+   const image=grid.querySelector('#'+item.card+' .product-media img');
+   if(!image||!choice)continue;
+   // The catalog strip clones just the img, so its approved default art stays intact.
+   const picture=el('picture'),source=el('source'),defaultAlt=image.alt;
+   if(item.hostedCheckout)image.dataset.shopWave='';
+   source.srcset=choice.src;source.type='image/webp';
+   image.before(picture);picture.append(source,image);
+   image.alt=product.name+' in '+choice.label;
+   image.addEventListener('error',()=>{
+    if(!source.isConnected)return;
+    source.remove();image.alt=defaultAlt;
+   });
+  }
+ }
  function show(focus){
   cleanup();cleanup=()=>{};const q=new URL(location.href).searchParams;
   const returned=q.get('checkout')||q.get('shipping');
@@ -506,6 +571,7 @@
   });
  }
  loadDec08();
+ setShopPalette();
  // Resolve deep links with the complete catalog before mounting the route.
  show(false);
  if(validHost()&&page.dataset.retailRoute==='shop'){

@@ -106,7 +106,7 @@ test('failed Wave 4 images: full three-tee cart checks out by Ontario shipping a
 const allProducts = site + '/merch/cultivated/?view=all';
 const waveCards = { 'santa-shush-card': shush, 'dear-santa-letter': dear };
 const waveTile = (page, id) => page.locator('[data-row="' + id + '"]');
-const approvedSrc = sku => 'wave-2/' + sku + '-black-approved.webp';
+const approvedSrc = sku => 'wave-2/' + sku + '-black-approved.webp?v=tee-frame-1';
 
 test('All Products swaps in exact approved art after delayed loads without replacing links', () => withFixture(async ({ page, gate }) => {
  for (const id of Object.keys(waveCards)) {

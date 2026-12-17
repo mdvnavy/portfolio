@@ -92,7 +92,7 @@ for (const width of [390,1440]) test('T-shirt cards match the High Guide frame a
   const pic=page.locator(id+' .product-media img');
   await pic.scrollIntoViewIfNeeded();
   await page.waitForFunction(id=>{const i=document.querySelector(id+' .product-media img');return i?.naturalWidth===1198 && i.naturalHeight===1313;},id);
-  stats.push(await pic.evaluate(i=>({ratio:i.getBoundingClientRect().width/i.parentElement.clientWidth,blend:getComputedStyle(i).mixBlendMode,name:i.closest('article').querySelector('h2 a').textContent})));
+  stats.push(await pic.evaluate(i=>({ratio:i.getBoundingClientRect().width/i.closest('.product-media').clientWidth,blend:getComputedStyle(i).mixBlendMode,name:i.closest('article').querySelector('h2 a').textContent})));
  }
  assert.ok(stats.every(x=>Math.abs(x.ratio-stats[0].ratio)<.01&&x.blend==='normal'&&/^CULTIVATED\u00ae .+T-Shirt(?: Alt)?$/.test(x.name)), JSON.stringify(stats));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -225,3 +225,136 @@ for (const width of [320,390,780,1024,1440]) test('Storefront fit and cart hando
  'Keeping T-Shirt together must not change the product title colour');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
 }, site+'/merch/cultivated/'));
+
+for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const navy='rgb(20, 39, 71)';
+ const browse=site+'/merch/cultivated/';
+ const row=(selector)=>page.locator(selector).first();
+ const ink=(selector)=>row(selector).evaluate(e=>getComputedStyle(e).color);
+ const noOverflow=()=>page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth);
+ assert.equal(await ink('.grid .product-meta span'), 'rgb(69, 87, 71)');
+ assert.equal(await ink('.retail-mini-amount'),navy);
+ const variants=[
+  ['cultivated-uzi-jt-t-shirt',/280 GSM.*100% cotton jersey/],
+  ['cultivated-uzi-jt-crewneck',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-uzi-jt-hoodie',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-tis-the-season-tee',/280 GSM.*100% cotton jersey/],
+  ['cultivated-dear-santa-letter-tee',/280 GSM.*100% cotton jersey/],
+  ['high-altitude',/240 GSM.*100% cotton jersey.*vintage wash/],
+  ['cultivated-wordmark-t-shirt',/280 GSM.*100% cotton jersey/],
+  ['cultivated-3c-logo-t-shirt',/280 GSM.*100% cotton jersey/],
+  ['cultivated-wordmark-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-3c-logo-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
+  ['cultivated-wordmark-sweater',null],
+  ['cultivated-tote',/310 GSM \(11 oz\).*100% natural cotton canvas/]
+ ];
+ for(const [sku,expected] of variants){
+  await page.goto(browse+'?product='+sku);
+  await row('.retail-detail-title .retail-price').waitFor();
+  assert.equal(await ink('.retail-detail-title .retail-price'),navy);
+  const spec=page.locator('.retail-detail-title .retail-price + .retail-fabric');
+  if(expected)assert.match(await spec.innerText(),expected);
+  else assert.equal(await spec.count(),0);
+  if(sku.startsWith('cultivated-wordmark-')&&expected){
+   await page.getByRole('button',{name:/^(Ivory|White)$/}).click();
+   assert.match(await spec.innerText(),expected);
+  }
+  assert.ok(await noOverflow(),sku+' overflows');
+ }
+ await page.goto(browse+'?view=cart');
+ await row('.retail-summary-total strong').waitFor();
+ for(const selector of ['.retail-line-price','.retail-summary-total strong']) assert.equal(await ink(selector),navy);
+ assert.ok(await noOverflow());
+}, site+'/merch/cultivated/'));
+
+for (const [width,seed] of [[320,0],[1440,.999]]) test('Approved shop colour mix at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ await page.evaluate(()=>sessionStorage.removeItem('cultivated-shop-palette-v1'));
+ await page.addInitScript(value=>{Math.random=()=>value;},seed);
+ await page.reload({waitUntil:'domcontentloaded'});
+ const grid=page.locator('[data-standard-grid]');
+ const picks=()=>grid.locator('picture source').evaluateAll(nodes=>nodes.map(n=>[n.closest('article').id,n.getAttribute('srcset')]));
+ const first=await picks();
+ assert.equal(first.length,5);
+ assert.equal(first.filter(([,s])=>s.includes('ivory')).length,2);
+ assert.equal(first.filter(([,s])=>s.includes('white-approved')).length,3);
+ assert.ok(first.every(([id])=>!id.startsWith('photo-')));
+ for(const [id,src] of first){
+  const img=page.locator('#'+id+' picture img');
+  await img.scrollIntoViewIfNeeded();
+  await page.waitForFunction(({id,src})=>{
+   const im=document.querySelector('#'+id+' picture img');
+   if(!im||!im.complete||!im.naturalWidth||!im.currentSrc.endsWith(src))return false;
+   return true;
+  },{id,src},{timeout:3000}).catch(async e=>{throw Error(id+' '+JSON.stringify(await img.evaluate(im=>[im.currentSrc,im.complete,im.naturalWidth,im.getBoundingClientRect().toJSON(),im.closest('.product-media').getBoundingClientRect().toJSON()]))+' '+e.message);});
+  const fit=await img.evaluate(im=>{
+   const cn=document.createElement('canvas');cn.width=128;cn.height=128;
+   const c=cn.getContext('2d');c.drawImage(im,0,0,128,128);
+   const pixels=c.getImageData(0,0,128,128).data,b=im.getBoundingClientRect(),f=im.closest('.product-media').getBoundingClientRect();
+   let left=128,top=128,right=0,bottom=0;
+   for(let y=0;y<128;y++) for(let x=0;x<128;x++) if(pixels[(y*128+x)*4+3]>24){
+    left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);
+   }
+   const fit=getComputedStyle(im).objectFit;
+   let w=b.width,h=b.height;
+   if(fit==='contain'||fit==='cover'){const scale=(fit==='contain'?Math.min:Math.max)(w/im.naturalWidth,h/im.naturalHeight);w=scale*im.naturalWidth;h=scale*im.naturalHeight;}
+   if(fit==='none'){w=im.naturalWidth;h=im.naturalHeight;}
+   const x=b.x+(b.width-w)/2,y=b.y+(b.height-h)/2;
+   return [x+w*left/128-f.left,y+h*top/128-f.top,f.right-x-w*right/128,f.bottom-y-h*bottom/128];
+  });
+  assert.ok(fit.every(x=>x>=-1.5),id+' garment alpha bounds clipped: '+JSON.stringify(fit));
+
+ }
+ await page.reload({waitUntil:'domcontentloaded'});
+ assert.deepEqual(await picks(),first);
+ const waveId=first.find(([,s])=>s.includes('white-approved'))[0];
+ await grid.locator('#'+waveId+' h2 a').click();
+ assert.match(await page.locator('.retail-hero img').getAttribute('src'),/-black-approved\.webp/);
+ await page.getByRole('link',{name:'All Products',exact:true}).first().click();
+ assert.match(await page.locator('[data-row="'+waveId+'"] img').getAttribute('src'),/-black-approved\.webp/);
+}, site+'/merch/cultivated/'));
+
+for(const width of [320,390,620,740]) test('Mobile detail image and existing typography centred at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ await page.goto(site+'/merch/cultivated/?product=cultivated-wordmark-t-shirt');
+ const hero=page.locator('.retail-hero img');
+ await hero.waitFor({state:'visible'});
+ const specs=page.locator('.retail-description');
+ assert.match(await page.locator('.retail-fabric').innerText(),/280 GSM.*100% cotton jersey/);
+ assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · White ink');
+ const metrics=await hero.evaluate(img=>{
+  const box=img.getBoundingClientRect(), details=document.querySelector('.retail-product-info').getBoundingClientRect();
+  const title=getComputedStyle(document.querySelector('.retail-product-info h1'));
+  const fit=getComputedStyle(img).objectFit;
+  return {mediaCenter:(box.left+box.right)/2,detailsCenter:(details.left+details.right)/2,viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,fit,font:title.fontFamily,weight:title.fontWeight};
+ });
+ assert.ok(Math.abs(metrics.mediaCenter-metrics.viewport/2)<=1,JSON.stringify(metrics));
+ assert.ok(Math.abs(metrics.mediaCenter-metrics.detailsCenter)<=1,JSON.stringify(metrics));
+ assert.equal(metrics.scroll,metrics.viewport);
+ assert.equal(metrics.fit,'contain');
+ assert.equal(metrics.font,'system-ui, sans-serif');
+ assert.equal(metrics.weight,'680');
+ await page.getByRole('button',{name:'White',exact:true}).click();
+ assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · Black ink');
+ await page.goto(site+'/merch/cultivated/?product=cultivated-uzi-jt-t-shirt');
+ assert.match(await page.locator('.retail-description').innerText(),/5 × 6\.24 in/);
+}));
+
+for(const [sku,alternate] of [['cultivated-3c-logo-t-shirt','White'],['cultivated-3c-logo-hooded-sweater','Ivory']]){
+ test('3C graphic specs do not guess ink for '+sku,()=>withFixture(async({page,gate})=>{
+  gate.wave.release(true);
+  await page.goto(site+'/merch/cultivated/?product='+sku);
+  const specs=page.locator('.retail-description');
+  await specs.waitFor();
+  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  const hero=page.locator('.retail-hero img');
+  const black=await hero.getAttribute('src');
+  await page.getByRole('button',{name:alternate,exact:true}).click();
+  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  assert.notEqual(await hero.getAttribute('src'),black);
+ }));
+}
