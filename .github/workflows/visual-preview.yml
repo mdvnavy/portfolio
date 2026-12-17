@@ -94,7 +94,8 @@ jobs:
               `Before (base) and after (head) screenshots, desktop 1440x900 and iPhone 13, routes: \`${process.env.ROUTES}\`.`,
               `Download: ${process.env.ARTIFACT_URL || runUrl} (run: ${runUrl})`,
               `Before: ${list('before').join(', ') || 'none'}`, `After: ${list('after').join(', ') || 'none'}`,
-              '', 'To approve (Glyph or Proto): comment `Visual review: APPROVED` + `Reviewer: Glyph|Proto` + `SHA: ' + sha.slice(0,7) + '`, then add the `visual-approved` label.'].join('\n');
+              '', 'To approve (Glyph or Proto): comment `Visual review: APPROVED` + `Reviewer: Glyph|Proto` + `SHA: ' + sha.slice(0,7) + '`, then add the `visual-approved` label.',
+              'Antigravity: a repository maintainer can attest to a verified PASS and desktop/mobile coverage using the exact-commit format in `.github/workflows/visual-gate.yml`. Add the label after attesting.'].join('\n');
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: num, per_page: 100 });
             const mine = comments.find(c => (c.body || '').startsWith(marker));
             if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
