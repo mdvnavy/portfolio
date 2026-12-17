@@ -360,7 +360,10 @@
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
-   if(item.frontMark&&graphic)graphic.textContent='Graphic: '+item.frontMark+' · Centre chest · '+(x.label==='Black'?'White ink':'Black ink');
+   if(item.frontMark&&graphic){
+    const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
+    graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
+   }
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    if(item.photoDrop||item.basics){

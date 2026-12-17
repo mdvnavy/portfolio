@@ -343,3 +343,18 @@ for(const width of [320,390,620,740]) test('Mobile detail image and existing typ
  await page.goto(site+'/merch/cultivated/?product=cultivated-uzi-jt-t-shirt');
  assert.match(await page.locator('.retail-description').innerText(),/5 × 6\.24 in/);
 }));
+
+for(const [sku,alternate] of [['cultivated-3c-logo-t-shirt','White'],['cultivated-3c-logo-hooded-sweater','Ivory']]){
+ test('3C graphic specs do not guess ink for '+sku,()=>withFixture(async({page,gate})=>{
+  gate.wave.release(true);
+  await page.goto(site+'/merch/cultivated/?product='+sku);
+  const specs=page.locator('.retail-description');
+  await specs.waitFor();
+  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  const hero=page.locator('.retail-hero img');
+  const black=await hero.getAttribute('src');
+  await page.getByRole('button',{name:alternate,exact:true}).click();
+  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  assert.notEqual(await hero.getAttribute('src'),black);
+ }));
+}
