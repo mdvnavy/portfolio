@@ -4,6 +4,16 @@
 #      "Reviewer: Glyph" or "Reviewer: Proto" and "SHA: <first 7+ chars of head SHA>",
 #      posted after the head commit; then
 #   2. the `visual-approved` label (adding it re-runs this check).
+# Antigravity also qualifies via a repository maintainer’s unedited attestation
+# with the full head SHA and the same PR's successful visual-preview artifact.
+# Use an unedited comment from an account with Maintain or Admin access:
+#   Visual review: APPROVED
+#   Reviewer: Antigravity
+#   SHA: <full 40-character PR head SHA>
+#   Evidence: https://github.com/<owner>/<repo>/actions/runs/<run-id>/artifacts/<artifact-id>
+#   Attestation: I verified Antigravity's PASS and desktop/mobile evidence for this exact commit.
+# Confirm the review covers all affected surfaces; the CI artifact alone is not sign-off.
+# Apply the approval label after the attestation; the artifact must still be available.
 # Any new push removes `visual-approved`, forcing a re-review.
 # No secrets other than GITHUB_TOKEN. No deploys.
 name: visual-gate
@@ -12,6 +22,7 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
 permissions:
   contents: read
+  actions: read
   pull-requests: write
   issues: write
 concurrency:
@@ -49,8 +60,8 @@ jobs:
               await summary.addRaw('No visual paths changed. Pass.').write();
               return;
             }
-            await ensureLabel('visual', 'd4c5f9', 'Touches visual paths; needs Glyph/Proto review');
-            await ensureLabel('visual-approved', '0e8a16', 'Design review done by Glyph or Proto for the current head SHA');
+            await ensureLabel('visual', 'd4c5f9', 'Touches visual paths; needs design review');
+            await ensureLabel('visual-approved', '0e8a16', 'Design review complete for the current head SHA');
             if (!labels.includes('visual')) {
               try { await github.rest.issues.addLabels({ owner, repo, issue_number: num, labels: ['visual'] }); } catch (e) { core.warning(`could not add visual label: ${e.message}`); }
             }
@@ -58,7 +69,7 @@ jobs:
             if (context.payload.action === 'synchronize' && labels.includes('visual-approved')) {
               try { await github.rest.issues.removeLabel({ owner, repo, issue_number: num, name: 'visual-approved' }); } catch (e) {}
               await summary.addRaw('New push after approval: removed `visual-approved`. Re-review needed.').write();
-              core.setFailed('New commits after visual approval: Glyph/Proto must re-review this head SHA.');
+              core.setFailed('New commits after visual approval: A reviewer must re-review this head SHA.');
               return;
             }
             const { data: commit } = await github.rest.repos.getCommit({ owner, repo, ref: headSha });
@@ -73,6 +84,39 @@ jobs:
                 && new Date(c.created_at) >= headTime;
             });
             const hasLabel = labels.includes('visual-approved');
+            if (!review && hasLabel) {
+              // Antigravity reviews are relayed by a human maintainer, not submitted as that agent.
+              const format = /^Visual review: APPROVED\r?\nReviewer: Antigravity\r?\nSHA: ([a-f0-9]{40})\r?\nEvidence: https:\/\/github\.com\/([^/\s]+)\/([^/\s]+)\/actions\/runs\/([1-9][0-9]*)\/artifacts\/([1-9][0-9]*)\r?\nAttestation: I verified Antigravity's PASS and desktop\/mobile evidence for this exact commit\.$/;
+              const candidates = comments.flatMap(c => {
+                const m = (c.body || '').trim().match(format);
+                return m && m[1] === headSha && m[2] === owner && m[3] === repo
+                  && c.user?.type === 'User' && c.created_at === c.updated_at
+                  && new Date(c.created_at) >= headTime ? [{ comment: c, runId: m[4], artifactId: m[5] }] : [];
+              });
+              if (candidates.length) {
+                const events = await github.paginate(github.rest.issues.listEvents, { owner, repo, issue_number: num, per_page: 100 });
+                const lastLabel = events.filter(e => ['labeled', 'unlabeled'].includes(e.event) && e.label?.name === 'visual-approved')
+                  .sort((a, b) => new Date(b.created_at) - new Date(a.created_at) || b.id - a.id)[0];
+                for (const { comment, runId, artifactId } of candidates) {
+                  if (lastLabel?.event !== 'labeled' || new Date(lastLabel.created_at) < new Date(comment.created_at)) continue;
+                  try {
+                    const { data: access } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: comment.user.login });
+                    if (!['admin', 'maintain'].includes(access.role_name) && access.permission !== 'admin') continue;
+                    const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: runId });
+                    if (run.path?.split('@')[0] !== '.github/workflows/visual-preview.yml' ||
+                        run.event !== 'pull_request' || run.conclusion !== 'success' || run.head_sha !== headSha) continue;
+                    const { data: artifact } = await github.rest.actions.getArtifact({ owner, repo, artifact_id: artifactId });
+                    if (artifact.expired !== false || String(artifact.workflow_run?.id) !== runId ||
+                        artifact.workflow_run?.head_sha !== headSha ||
+                        artifact.name !== 'visual-preview-pr' + num + '-' + headSha) continue;
+                    await summary.addRaw('APPROVED by Antigravity, attested by a repository maintainer: ' + comment.html_url).write();
+                    return;
+                  } catch (error) {
+                    core.warning('Could not verify an Antigravity attestation (HTTP ' + (error.status || 'unknown') + ').');
+                  }
+                }
+              }
+            }
             if (review && hasLabel) {
               const who = review.body.match(/Reviewer:\s*(Glyph|Proto)/i)[1];
               await summary.addRaw(`APPROVED by ${who} for ${headSha.slice(0,7)}: ${review.html_url}`).write();
@@ -80,7 +124,7 @@ jobs:
               return;
             }
             const missing = [];
-            if (!review) missing.push(`a PR comment starting "Visual review: APPROVED" with "Reviewer: Glyph|Proto" and "SHA: ${headSha.slice(0,7)}", posted after the head commit`);
+            if (!review) missing.push(`a PR comment starting "Visual review: APPROVED" with "Reviewer: Glyph|Proto" and "SHA: ${headSha.slice(0,7)}", posted after the head commit, or an eligible Antigravity attestation with desktop/mobile evidence`);
             if (!hasLabel) missing.push('the `visual-approved` label (add it after the comment)');
             await summary.addRaw('Missing: ').addList(missing).write();
             core.setFailed('Visual change needs design review: ' + missing.join('; '));
