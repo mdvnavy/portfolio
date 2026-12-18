@@ -175,7 +175,7 @@
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta,
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta>span{white-space:nowrap;font:12px/1.45 var(--retail-mono)!important;color:var(--retail-muted)}
 .cultivated-collection[data-retail-route="shop"] .grid .caption .product-meta small{display:none}
-.cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid .product-media{background:var(--retail-tile)}
+.cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid #cultivated-tote.has-tote-card-designs .product-media{background:transparent}
 .cultivated-collection[data-retail-route="shop"] .cultivated-featured-grid #cultivated-tote.has-tote-card-designs .product-media img{position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:auto;max-height:none;object-fit:contain}
 .cultivated-collection[data-retail-route="shop"] .cultivated-teasers{margin-top:46px}
 .retail-size{border:0;border-radius:0;background:var(--retail-wash);color:var(--retail-ink);min-height:23px;width:100%;font:12px var(--retail-mono);text-align:center}
