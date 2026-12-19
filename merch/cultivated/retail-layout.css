@@ -132,7 +132,7 @@
 .retail-nav:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;width:min(650px,calc(100% - 24px));min-height:82px;padding:0 8px}
 .retail-nav-links{display:flex;gap:12px;align-items:center;white-space:nowrap}
 .retail-nav-links>a{font:12px/1.45 var(--retail-mono)}
-.retail-nav .retail-wordmark{grid-column:2;display:grid;place-items:center;inline-size:clamp(112px,25vw,148px);min-block-size:32px;color:var(--retail-ink)}
+.retail-nav .retail-wordmark{grid-column:2;display:grid;place-items:center;inline-size:clamp(112px,25vw,148px);min-block-size:32px;color:#000000}
 .retail-wordmark svg{display:block;width:100%;height:auto}
 .retail-nav .retail-cart-icon{grid-column:3;justify-self:end;font:13px var(--retail-mono)}
 .cultivated-collection[data-retail-route] main{width:min(670px,calc(100% - 32px));padding-inline:8px;margin:auto}
