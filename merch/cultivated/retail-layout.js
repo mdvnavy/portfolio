@@ -381,6 +381,17 @@
   select(0);
   return h;
  }
+ // Hide an undecoded or failed listing image, not its link or reserved space.
+ // Keep its approved URL in place; the browser can recover on a new load.
+ function showSnowmanArtWhenReady(image, item){
+  image.dataset.snowmanArt='';
+  const reveal=()=>{image.dataset.snowmanArt=image.naturalWidth>0?'ready':'';};
+  image.addEventListener('load',reveal);
+  image.addEventListener('error',()=>{image.dataset.snowmanArt='';});
+  const src=snowmanOptions(item)[0].src;
+  if(image.getAttribute('src')!==src) image.src=src;
+  reveal();
+ }
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
@@ -398,7 +409,7 @@
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
-   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(!future&&snowman.includes(item))image.src=snowmanOptions(item)[0].src;image.loading='lazy';image.alt='';display.append(image);}
+   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));article.append(a,el('p',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents),'retail-index-price'));}
    strip.append(article);
@@ -425,6 +436,7 @@
  orderStatus.setAttribute('role','status');
  orderStatus.hidden=true;
  nav.after(orderStatus);
+ let shopPaletteSet=false;
  function setShopPalette(){
   // Keep the same mix while navigating or reloading this tab. No user ID or cart state.
   const key='cultivated-shop-palette-v1';
@@ -466,7 +478,19 @@
   const item=bySku.get(q.get('product')),all=!item&&q.get('view')==='all',cartView=!item&&q.get('view')==='cart';
   grid.hidden=!!item||all||cartView;panel.hidden=!item&&!cartView;index.hidden=!all;nav.hidden=false;
   page.dataset.retailRoute=item?'product':all?'all':cartView?'cart':'shop';
-  if(page.dataset.retailRoute==='shop'){if(shippingNote.nextElementSibling===foot)foot.after(shippingNote);}
+  if(page.dataset.retailRoute==='shop'){
+   if(!shopPaletteSet){
+    shopPaletteSet=true;
+    // Install the chosen picture source before giving it a default src.
+    // Avoid requesting a Black pre-load for a White card or a hidden Shop.
+    setShopPalette();
+    for(const d of snowman){
+     const image=grid.querySelector('#'+d.card+' .product-media img');
+     if(bySku.has(d.sku)&&image)showSnowmanArtWhenReady(image,d);
+    }
+   }
+   if(shippingNote.nextElementSibling===foot)foot.after(shippingNote);
+  }
   else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
@@ -493,11 +517,6 @@
    const title=card.querySelector('.caption h3');const h=el('h2');const t=link(d.name,{sku:d.sku});t.className='retail-product-link';h.append(t);title.replaceWith(h);
    formatCaption(card,d);
    card.classList.remove('cultivated-teaser');liveGrid.append(card);
-  });
-  snowman.forEach((d,i)=>{
-   const probe=new Image();
-   probe.onload=()=>{const target=cards[i]?.querySelector('.product-media img');if(target)target.src=snowmanOptions(d)[0].src;};
-   probe.src=snowmanOptions(d)[0].src;
   });
  }
  loadSnowman();
@@ -571,7 +590,6 @@
   });
  }
  loadDec08();
- setShopPalette();
  // Resolve deep links with the complete catalog before mounting the route.
  show(false);
  if(validHost()&&page.dataset.retailRoute==='shop'){
