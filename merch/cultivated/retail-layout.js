@@ -22,7 +22,7 @@
   {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
  ].map(x=>({...x,cents:8000,choice:'Made to order.'}));
- const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v='+(d.sku==='cultivated-snowman-tee'?'snowman-lettering-2':'tee-frame-1')}));
+ const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v='+'snowman-full-wordmark-1'}));
  // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
  // payment links for these two products exist. loadDec06 validates both links
  // before promoting the cards, so with either link missing it does nothing and
@@ -398,7 +398,7 @@
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
-   }else{const image=original.querySelector('.product-media img').cloneNode(false);image.loading='lazy';image.alt='';display.append(image);}
+   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(!future&&snowman.includes(item))image.src=snowmanOptions(item)[0].src;image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));article.append(a,el('p',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents),'retail-index-price'));}
    strip.append(article);
