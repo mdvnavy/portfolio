@@ -219,6 +219,8 @@
 .retail-checkout :is(input,select){font:inherit;padding:.55rem;min-height:44px;min-width:0;box-sizing:border-box}
 .retail-checkout-address{display:grid;gap:.75rem;border:0;padding:0;margin:0}
 .retail-checkout-address legend{font-weight:650;padding:0;margin-bottom:.5rem}
+.retail-checkout .retail-rate-note,.retail-checkout .retail-import-note,.retail-basket>.retail-checkout-wrap+a{text-align:center}
+.retail-basket>.retail-checkout-wrap+a{display:block}
 .retail-checkout [hidden]{display:none}
 .retail-checkout .retail-order{min-height:44px;justify-self:stretch;text-align:center}
 .retail-checkout :focus-visible{outline:2px solid var(--retail-accent);outline-offset:3px}
