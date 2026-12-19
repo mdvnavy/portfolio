@@ -416,7 +416,6 @@
   }
   index.replaceChildren(h,strip);return h;
  }
- nav.querySelector('[data-retail-home]').href=route();nav.querySelector('[data-retail-home]').dataset.retailLink='';
  nav.querySelector('[data-retail-shop]').href=route();nav.querySelector('[data-retail-shop]').dataset.retailLink='';
  nav.querySelector('[data-retail-all]').href=route({all:true});nav.querySelector('[data-retail-all]').dataset.retailLink='';
  for(const item of launch){

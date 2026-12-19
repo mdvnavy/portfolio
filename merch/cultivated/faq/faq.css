@@ -1,0 +1,20 @@
+[data-retail-route="faq"] .faq-main{padding-block:clamp(26px,6vw,50px) 56px}
+.faq-main h1{margin:0 0 26px;font:700 clamp(1.22rem,2.4vw,1.55rem)/1.2 system-ui,sans-serif;letter-spacing:-.04em}
+.faq-list{max-width:52ch;margin:0;display:grid;gap:23px}
+.faq-list dt{font-weight:700;margin-block-end:4px}
+.faq-list dd{margin:0;overflow-wrap:anywhere}
+.faq-list a{text-underline-offset:3px}
+[data-retail-route="faq"] .shop-foot{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:6px}
+[data-retail-route="faq"] .shop-foot .retail-shipping-note{text-align:center}
+[data-retail-route="faq"] .retail-foot-nav{min-width:0;flex-wrap:wrap;justify-content:center;align-items:center}
+[data-retail-route="faq"] .retail-foot-nav .retail-mailing-link{display:inline-flex;align-items:center;min-height:44px}
+[data-retail-route="faq"] .retail-foot-nav [aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+[data-retail-route="faq"] .retail-footer-tagline{display:none}
+[data-retail-route="faq"] a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.faq-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.faq-language{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font:12px/1.45 var(--retail-mono);margin:-10px 0 12px}
+.faq-language a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;text-decoration:none}
+.faq-language a:hover,.faq-language [aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+[lang="fr-CA"] [data-retail-route="faq"] .retail-nav-links{white-space:normal;column-gap:7px}
+[data-retail-route="faq"] .retail-nav .retail-wordmark{color:#000000}
