@@ -303,10 +303,11 @@
 img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 
 .retail-subscribe{box-sizing:border-box;width:min(100% - 2rem,24rem);padding:1.5rem;border:0;background:var(--retail-paper,#f9faf7);color:var(--retail-ink,#19251d);text-align:center}
+.retail-subscribe[open]{display:grid;gap:14px}
 .retail-subscribe::backdrop{background:rgb(18 26 21 / .5)}
 .retail-subscribe h2{margin:0;font:650 1.5rem/1.2 system-ui,sans-serif}
-.retail-subscribe p{margin:.65rem 0 1rem}
+.retail-subscribe p{margin:0}
 .retail-subscribe .retail-order,.retail-subscribe button{min-height:44px}
 .retail-subscribe .retail-order{display:flex;align-items:center;justify-content:center}
-.retail-subscribe button{display:block;margin:.5rem auto 0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.retail-subscribe button{display:block;margin:0 auto;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .retail-subscribe :focus-visible{outline:2px solid var(--retail-accent,#224532);outline-offset:3px}
