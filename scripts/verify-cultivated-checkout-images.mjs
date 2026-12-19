@@ -105,7 +105,7 @@ test('failed Wave 3 images: full three-tee cart checks out by Ontario shipping a
 const allProducts = site + '/merch/cultivated/?view=all';
 const waveCards = { 'ice-skater': ice, 'snow-globe': globe };
 const waveTile = (page, id) => page.locator('[data-row="'+id+'"]');
-const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp?v=tee-frame-1';
+const approvedSrc = sku => 'wave-2/'+sku+'-black-approved.webp?v=snowman-locked-ab-1';
 
 test('All Products swaps in exact approved art after delayed loads without replacing links', () => withFixture(async ({ page, gate }) => {
  for (const id of Object.keys(waveCards)) {
