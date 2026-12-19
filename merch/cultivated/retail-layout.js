@@ -280,13 +280,15 @@
     if(!res.ok)throw Error('Quote unavailable');
     const data=await res.json();
     if(!active()||sequence!==generation||key!==fingerprint())return;
-    if(typeof data.quoteId!=='string'||!data.quoteId||!Number.isSafeInteger(data.shippingCents)||data.shippingCents<=0||!Number.isSafeInteger(data.totalCents)||data.totalCents<subtotal()+data.shippingCents||data.currency!=='CAD'||data.tracked!==true||!Number.isSafeInteger(data.expiresAt)||data.expiresAt<=Date.now()||data.expiresAt-Date.now()>900000)throw Error('Invalid quote');
+    if(typeof data.quoteId!=='string'||!data.quoteId||!Number.isSafeInteger(data.shippingCents)||data.shippingCents<=0||!Number.isSafeInteger(data.taxCents)||data.taxCents<0||(data.dutiesCents!==undefined&&data.dutiesCents!==0)||!Number.isSafeInteger(data.totalCents)||data.totalCents!==subtotal()+data.shippingCents+data.taxCents||data.currency!=='CAD'||data.tracked!==true||!Number.isSafeInteger(data.expiresAt)||data.expiresAt<=Date.now()||data.expiresAt-Date.now()>900000)throw Error('Invalid quote');
     quote={...data,key};quoteNote.replaceChildren(el('strong',data.serviceLabel==='Standard tracked shipping'?'Standard tracked shipping':'Tracked shipping'),document.createTextNode(' · '+currency.format(data.shippingCents/100)+' CAD'));
     expiryTimer=setTimeout(()=>{if(sequence===generation){invalidate();quoteNote.textContent='Shipping quote expired. Request a new quote.';refresh();}},data.expiresAt-Date.now());
    }catch{if(active()&&sequence===generation)quoteNote.textContent='Shipping quote unavailable. Check the address and try again, or choose pickup.';}
    finally{if(active()&&sequence===generation){pending=false;refresh();}}
   };
   const shipNote=el('p','Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.','retail-help');
+  const taxLine=el('div','','retail-selection-meta'), taxAmount=el('span');
+  taxLine.append(el('span','Tax'),taxAmount);
   const total=el('div','','retail-summary-total'), amount=el('strong');
   total.append(el('span','Order total'),amount);
   const submit=el('button','Checkout','retail-order'), msg=el('p','Checking checkout availability.','retail-help');
@@ -308,6 +310,8 @@
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
    if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+currency.format(gbMinimum()/100)+' CAD in merchandise after discounts, before shipping and taxes. Add '+currency.format(gbShortfall()/100)+' CAD to request a quote.':'UK shipping is not available for this cart.';}
    shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.';
+   const verifiedTax=rated?currentQuote()?.taxCents:0;
+   if(verifiedTax>0){taxAmount.textContent=currency.format(verifiedTax/100)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
    amount.textContent=rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':currency.format((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0))/100)+' CAD';
    submit.disabled=busy||!ready||!deliverySelected()||(shipping&&external()&&!currentQuote());
   }
