@@ -91,7 +91,7 @@
 .retail-mini-count,.retail-mini-subtotal{background:var(--retail-wash);padding:3px 5px;font-size:.72rem}
 .retail-mini-subtotal{padding:6px 5px}
 .retail-basket{margin:30px auto;max-width:540px}
-.retail-basket h1{font-size:1.4rem;letter-spacing:0}
+.retail-basket h1{font-size:1.4rem;letter-spacing:0;text-align:center}
 .retail-basket .retail-cart-row{display:grid;grid-template-columns:72px minmax(0,1fr) 104px;gap:12px;align-items:center;background:var(--retail-wash);margin:10px 0;padding:8px}
 .retail-cart-row>img{width:72px;height:65px;object-fit:contain;mix-blend-mode:multiply}
 .retail-line-actions{display:grid;gap:4px}
@@ -218,11 +218,12 @@
 .retail-checkout label{display:grid;gap:.25rem}
 .retail-checkout :is(input,select){font:inherit;padding:.55rem;min-height:44px;min-width:0;box-sizing:border-box}
 .retail-checkout-address{display:grid;gap:.75rem;border:0;padding:0;margin:0}
-.retail-checkout-address legend{font-weight:650;padding:0;margin-bottom:.5rem}
+.retail-checkout-address legend{font-weight:650;padding:0;margin-bottom:.5rem;text-align:center;width:100%}
 .retail-checkout .retail-rate-note,.retail-checkout .retail-import-note,.retail-basket>.retail-checkout-wrap+a{text-align:center}
 .retail-basket>.retail-checkout-wrap+a{display:block}
 .retail-checkout [hidden],.retail-checkout .retail-checkout-status:empty{display:none}
 .retail-checkout .retail-order{min-height:44px;justify-self:stretch;text-align:center}
+.retail-checkout .retail-quote-button{font-size:.9rem;text-decoration:none}
 .retail-checkout :focus-visible{outline:2px solid var(--retail-accent);outline-offset:3px}
 
 /* Preserve the approved footer link without reviving the retired preorder block. */

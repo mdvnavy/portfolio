@@ -170,7 +170,7 @@
   mini.append(view);
  }
  function savedCart(){
-  const h=el('h1','Order Summary');
+  const h=el('h1','ORDER SUMMARY');
   const body=el('div','','retail-basket');
   body.append(h);
   const visible=visibleCart();
@@ -248,7 +248,7 @@
   const regions={CA:'AB BC MB NB NL NS NT NU ON PE QC SK YT',GB:'',US:'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'};
   function option(select,value,label=value){const opt=el('option',label);opt.value=value;select.append(opt);}
   option(country,'CA','Canada');
-  const quoteButton=el('button','Get shipping quote','retail-order'),quoteNote=el('p','','retail-help retail-rate-note');
+  const quoteButton=el('button','Get shipping quote','retail-order retail-quote-button'),quoteNote=el('p','','retail-help retail-rate-note');
   quoteButton.type='button';quoteNote.setAttribute('role','status');addressBox.append(quoteButton,quoteNote);
   let quote=null,pending=false,sequence=0,expiryTimer;
   const markets=()=>config?.carrierRates===true&&Array.isArray(config.carrierCountries)?config.carrierCountries:[];
