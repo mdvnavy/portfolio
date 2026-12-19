@@ -291,7 +291,7 @@
   taxLine.append(el('span','Tax'),taxAmount);
   const total=el('div','','retail-summary-total'), amount=el('strong');
   total.append(el('span','Order total'),amount);
-  const submit=el('button','Checkout','retail-order'), msg=el('p','Checking checkout availability.','retail-help');
+  const submit=el('button','Checkout','retail-order'), msg=el('p','Checking checkout availability.','retail-help retail-checkout-status');
   submit.type='submit';msg.setAttribute('role','status');
   form.append(group,pickupNote,addressBox,shipNote,total,submit,msg);container.append(form);
   let busy=false, ready=false, config=null;
