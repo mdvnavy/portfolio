@@ -252,12 +252,22 @@
   quoteButton.type='button';quoteNote.setAttribute('role','status');addressBox.append(quoteButton,quoteNote);
   let quote=null,pending=false,sequence=0,expiryTimer;
   const markets=()=>config?.carrierRates===true&&Array.isArray(config.carrierCountries)?config.carrierCountries:[];
-  const expanded=()=>markets().includes('CA');
+  const canadianExclusions=()=>{const x=config?.carrierExcludedRegions?.CA;return Array.isArray(x)&&x.every(r=>typeof r==='string'&&regions.CA.split(' ').includes(r))?x:null;};
+  const marketRegionAllowed=(market,code)=>{
+   if(market==='CA'){
+    if(code==='ON')return true;
+    const excluded=canadianExclusions();
+    return Boolean(markets().includes('CA')&&excluded&&regions.CA.split(' ').includes(code)&&!excluded.includes(code)&&(code!=='QC'||config?.carrierQuebecEnabled===true));
+   }
+   if(market==='US')return markets().includes('US')&&regions.US.split(' ').includes(code);
+   return market==='GB'&&markets().includes('GB')&&Boolean(gbMinimum());
+  };
+  const expanded=()=>markets().some(m=>m==='US'||(m==='CA'&&canadianExclusions())||(m==='GB'&&gbMinimum()));
   function updateRegions(){
    region.replaceChildren();option(region,'','Select province or state');
    if(country.value==='GB'){regionLabel.hidden=true;region.required=false;fields.postalCode.maxLength=8;fields.postalCode.pattern='[A-Za-z0-9]{2,4} ?[0-9][A-Za-z]{2}';return;}
    region.required=true;
-   for(const code of regions[country.value].split(' '))option(region,code);
+   for(const code of regions[country.value].split(' '))if(marketRegionAllowed(country.value,code))option(region,code);
    if(country.value==='CA')region.value='ON';
    fields.postalCode.maxLength=country.value==='US'?10:7;
    fields.postalCode.pattern=country.value==='US'?'[0-9]{5}(?:-[0-9]{4})?':'[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]';
@@ -268,12 +278,13 @@
   const gbMinimum=()=>{const n=config?.marketMinSubtotalCents?.GB;return Number.isSafeInteger(n)&&n>0?n:null;};
   const gbShortfall=()=>country.value==='GB'&&gbMinimum()?Math.max(0,gbMinimum()-subtotal()):0;
   const blockedByMinimum=()=>country.value==='GB'&&(!gbMinimum()||gbShortfall()>0);
-  const currentQuote=()=>!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
+  const approvedDestination=()=>marketRegionAllowed(country.value,region.value);
+  const currentQuote=()=>approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
   function invalidate(){quote=null;pending=false;++sequence;clearTimeout(expiryTimer);quoteNote.textContent='';}
   country.onchange=()=>{updateRegions();invalidate();refresh();};
   addressBox.addEventListener('input',e=>{if(e.target!==country){invalidate();refresh();}});
   quoteButton.onclick=async()=>{
-   if(!external()||blockedByMinimum()||pending||!form.reportValidity())return;
+   if(!external()||!approvedDestination()||blockedByMinimum()||pending||!form.reportValidity())return;
    const key=fingerprint(), generation=++sequence;quote=null;pending=true;refresh();quoteNote.textContent='Getting a shipping quote.';
    try{
     const res=await fetch(endpoint+'/quote',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items:items(),shippingAddress:destination()}),signal:AbortSignal.timeout(12000)});
@@ -307,7 +318,7 @@
    const rated=shipping&&external();
    countryLabel.hidden=regionLabel.hidden=!expanded();regionLabel.hidden=!expanded()||country.value==='GB';country.disabled=!expanded();region.disabled=!expanded()||country.value==='GB';
    if(rated&&blockedByMinimum()&&(quote||pending))invalidate();
-   quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||blockedByMinimum();
+   quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||blockedByMinimum()||(rated&&!approvedDestination());
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
    if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+currency.format(gbMinimum()/100)+' CAD in merchandise after discounts, before shipping and taxes. Add '+currency.format(gbShortfall()/100)+' CAD to request a quote.':'UK shipping is not available for this cart.';}
    shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.';
@@ -363,7 +374,7 @@
     const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
     const payload=await response.json();
     if(!active())return;
-    if(!response.ok){msg.textContent=payload.message||'Checkout is unavailable. Your cart is still here.';return;}
+    if(!response.ok){if(response.status===409&&fulfillment==='ship'&&external()){invalidate();quoteNote.textContent='Refresh the shipping quote before checking out.';msg.textContent='';return;}msg.textContent=payload.message||'Checkout is unavailable. Your cart is still here.';return;}
     const next=new URL(payload.url);
     if(next.origin!=='https://checkout.stripe.com'||next.username||next.password||!/^\/[cg]\/pay\/cs_live_[A-Za-z0-9_]+$/.test(next.pathname))throw Error('Unexpected checkout');
     location.assign(next.href);
