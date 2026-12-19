@@ -311,3 +311,12 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 .retail-subscribe .retail-order{display:flex;align-items:center;justify-content:center}
 .retail-subscribe button{display:block;margin:0 auto;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .retail-subscribe :focus-visible{outline:2px solid var(--retail-accent,#224532);outline-offset:3px}
+
+@media(max-width:620px){
+ .retail-nav:not([hidden]){grid-template-rows:32px minmax(44px,auto);row-gap:2.5px;align-items:stretch}
+ .retail-nav .retail-wordmark{grid-area:1/2;align-items:end}
+ .retail-nav .retail-nav-links{grid-area:2/2;justify-content:center;align-items:stretch}
+ .retail-nav .retail-nav-links>a{display:flex;align-items:flex-start;min-height:44px;line-height:1}
+ .retail-nav .retail-cart-icon{grid-area:1/3/3/4;align-self:start;margin-top:8px}
+ .retail-mini:not([hidden]){top:78.5px}
+}
