@@ -496,6 +496,8 @@
   prevArrow.setAttribute('aria-hidden','true');nextArrow.setAttribute('aria-hidden','true');
   previousLink.prepend(prevArrow);nextLink.append(nextArrow);
   const keep=link('Keep shopping');keep.className='retail-keep';
+  // Keep native link semantics and the visual tab order on browsers that skip plain links.
+  for(const action of [previousLink,nextLink,keep])action.tabIndex=0;
   const specs=garmentSpecs(item);
   const summary=el('div','','retail-product-purchase-summary'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);

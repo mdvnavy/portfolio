@@ -142,6 +142,21 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  assert.ok(Math.abs(mid(af)-(footerLinks[0].x+footerLinks.at(-1).x+footerLinks.at(-1).width)/2)<1);
  assert.match(await previous.getAttribute('href'),/product=high-altitude/);
  assert.match(await next.getAttribute('href'),/product=cultivated-snowman-tee-alt/);
+ const controls=[info.getByLabel('Size',{exact:true}),info.locator('.retail-size-guide summary'),previous,next,buy,keep];
+ await controls[0].focus();
+ for(const [i,control] of controls.entries()){
+  if(i)await page.keyboard.press('Tab');
+  assert.equal(await control.evaluate(el=>document.activeElement===el),true);
+ }
+ for(let i=controls.length-2;i>=0;i--){
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await controls[i].evaluate(el=>document.activeElement===el),true);
+ }
+ await page.keyboard.press('Tab');
+ await page.keyboard.press('Enter');
+ assert.equal(await info.locator('.retail-size-guide').getAttribute('open'),'');
+ await page.keyboard.press('Enter');
+ assert.equal(await info.locator('.retail-size-guide').getAttribute('open'),null);
  await next.click();await page.getByRole('heading',{name:/T-Shirt Alt/}).waitFor();
  await page.getByRole('link',{name:'Previous item',exact:true}).click();await page.getByRole('heading',{name:/Do You Wanna Build A Snowman/}).waitFor();
  await page.getByRole('link',{name:'Keep shopping',exact:true}).click();
