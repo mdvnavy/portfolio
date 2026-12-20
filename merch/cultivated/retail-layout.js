@@ -103,13 +103,10 @@
   const block=el('details','','retail-size-guide');
   const summary=el('summary',code==='B9510'?'Bag dimensions':'Size chart');
   block.append(summary);
-  const source=el('a','Manufacturer reference','retail-size-source');
   if(code==='B9510'){
-   block.append(el('p','Ecorite · B9510 Deluxe Cotton Zipper Travel Tote'),el('p','Bag: 18″ wide × 16″ high × 6″ deep. Handles: 26″ long.'));
-   source.href='https://static1.squarespace.com/static/6378de124c52df7c4d50b81d/t/65a7f543b08b532a7b9a060f/1705506128456/Bags%2B-%2BSports%2B-%2BWellness.pdf#page=71';
+   block.append(el('p','18″ wide × 16″ high × 6″ deep, excluding handles. Handles are 26″ long.'));
   }else{
    const chart=charts[code];
-   block.append(el('p','Canada Sportswear · '+code+' · '+chart.model));
    const table=el('table','','retail-size-table'), caption=el('caption','Garment measurements in inches');
    const head=el('thead'), heading=el('tr'), body=el('tbody');
    for(const label of ['Size','Chest','Back length','Sleeve']){
@@ -123,13 +120,22 @@
     body.append(row);
    }
    block.append(table,el('p','Chest is measured around the garment. Back length runs from the high shoulder point to the back hem; sleeve length starts at the centre back neck and runs over the shoulder.'));
-   source.href='https://www.blanks.ca/media/sellsheet/canada-sportswear/'+code+'-Size-Chart.pdf';
   }
-  block.append(source);
   return block;
  }
  const priceLabel=cents=>formatCents(cents)+' CAD';
- const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
+ // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
+ // Tote: Ecorite 2024 Showcase, style B9510. Product copy uses the approved catalog, not supplier copy.
+ const productDescription=(item,colour)=>{
+  const fabric=fabricBySku.get(item.sku);
+  if(item.sku==='cultivated-tote')return '310 GSM 100% natural cotton canvas. Measures 18 × 16 × 6 inches, excluding handles.';
+  const material=fabric===urban?'280 GSM heavyweight 100% cotton jersey.':fabric===fleece?'440 GSM fleece in 70% cotton, 30% polyester.':item.sku==='high-altitude'?'240 GSM vintage-wash 100% cotton jersey.':'';
+  const dimensions=(item.printArea||item.graphic)?.replace(' x ',' × ');
+  const ink=colour?(colour==='Black'?'White ':'Black '):'';
+  const size=dimensions?' ('+dimensions+' in)':'';
+  const artwork=item.photoDrop?'Photo print and white wordmark on the centre chest'+size+'.':item.frontMark?((item.frontMark==='3C logo'?'':ink)+item.frontMark+' on the centre chest.'):item.sku==='high-altitude'?'Reindeer graphic printed on the front'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Holiday scene printed on the front'+size+'.':dimensions?'Printed graphic measures '+dimensions+' inches.':'';
+  return [material,artwork].filter(Boolean).join(' ');
+ };
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
@@ -491,19 +497,14 @@
   const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  const fabric=fabricBySku.get(item.sku);
-  if(fabric)titleBlock.append(el('p',fabric,'retail-fabric'));
-  const measurement=graphicLabel(item);
-  const graphic=item.frontMark||measurement?el('p',measurement,'retail-description'):null;
+  const copy=productDescription(item);
+  const description=copy?el('p',copy,'retail-description'):null;
   const specs=garmentSpecs(item);
-  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,...(specs?[specs]:[]),more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,...(description?[description]:[]),payment,choice,thumbs,message,...(specs?[specs]:[]),more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
-   if(item.frontMark&&graphic){
-    const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
-    graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
-   }
+   if(description)description.textContent=productDescription(item,x.label);
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    if(item.photoDrop||item.basics){

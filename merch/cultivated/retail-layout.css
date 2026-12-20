@@ -331,4 +331,3 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 .retail-size-table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.85rem}
 .retail-size-table caption{margin:.45rem 0}
 .retail-size-table th,.retail-size-table td{padding:.18rem .15rem;text-align:center}
-.retail-size-source{display:inline-block;font-size:.85rem;margin:.35rem 0}
