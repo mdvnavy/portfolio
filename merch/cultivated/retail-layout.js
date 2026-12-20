@@ -39,7 +39,17 @@
   {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'CULTIVATED® Santa Shush T-Shirt',graphic:'9.8 × 14.0',hostedCheckout:'https://buy.stripe.com/eVq28rf3C6JP33k4ub8og0j'},
   {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
- const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
+ const wholeCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:0});
+ const fractionalCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
+ const formatCents=cents=>(cents%100===0?wholeCurrency:fractionalCurrency).format(cents/100);
+ const canadianRegions='AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' ');
+ const hasCarrierMarket=cfg=>cfg?.carrierRates===true&&Array.isArray(cfg.carrierCountries)&&cfg.carrierCountries.some(m=>{
+  if(m==='US')return true;
+  if(m==='GB')return Number.isSafeInteger(cfg.marketMinSubtotalCents?.GB)&&cfg.marketMinSubtotalCents.GB>0;
+  const excluded=cfg.carrierExcludedRegions?.CA;
+  return m==='CA'&&Array.isArray(excluded)&&excluded.every(r=>canadianRegions.includes(r))&&canadianRegions.some(r=>r!=='ON'&&!excluded.includes(r)&&(r!=='QC'||cfg.carrierQuebecEnabled===true));
+ });
+ const carrierItemEligible=(cfg,sku)=>cfg?.shipping===true&&hasCarrierMarket(cfg)&&Number.isSafeInteger(cfg.carrierMaxItems)&&cfg.carrierMaxItems>0&&Array.isArray(cfg.carrierSkus)&&cfg.carrierSkus.includes(sku);
  const optionList=(d,p)=>d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
@@ -73,7 +83,7 @@
   ['cultivated-dear-santa-letter-tee',urban],
   ['high-altitude','240 GSM · 100% cotton jersey · vintage wash']
  ]);
- const priceLabel=cents=>currency.format(cents/100)+' CAD';
+ const priceLabel=cents=>formatCents(cents)+' CAD';
  const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
@@ -164,7 +174,7 @@
   if(mini.hidden)return;
   const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  miniSubtotal.append('subtotal ',el('span',currency.format(subtotal/100),'retail-mini-amount'));
+  miniSubtotal.append('subtotal ',el('span',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View cart',{cartView:true});view.className='retail-mini-pay';
   mini.append(view);
@@ -299,7 +309,7 @@
     const data=await res.json();
     if(!active()||sequence!==generation||key!==fingerprint())return;
     if(typeof data.quoteId!=='string'||!data.quoteId||!Number.isSafeInteger(data.shippingCents)||data.shippingCents<=0||!Number.isSafeInteger(data.taxCents)||data.taxCents<0||(data.dutiesCents!==undefined&&data.dutiesCents!==0)||!Number.isSafeInteger(data.totalCents)||data.totalCents!==subtotal()+data.shippingCents+data.taxCents||data.currency!=='CAD'||data.tracked!==true||!Number.isSafeInteger(data.expiresAt)||data.expiresAt<=Date.now()||data.expiresAt-Date.now()>900000)throw Error('Invalid quote');
-    quote={...data,key};quoteNote.replaceChildren(el('strong',data.serviceLabel==='Standard tracked shipping'?'Standard tracked shipping':'Tracked shipping'),document.createTextNode(' · '+currency.format(data.shippingCents/100)+' CAD'));
+    quote={...data,key};quoteNote.replaceChildren(el('strong',data.serviceLabel==='Standard tracked shipping'?'Standard tracked shipping':'Tracked shipping'),document.createTextNode(' · '+formatCents(data.shippingCents)+' CAD'));
     expiryTimer=setTimeout(()=>{if(sequence===generation){invalidate();quoteNote.textContent='Shipping quote expired. Request a new quote.';refresh();}},data.expiresAt-Date.now());
    }catch{if(active()&&sequence===generation)quoteNote.textContent='Shipping quote unavailable. Check the address and try again, or choose pickup.';}
    finally{if(active()&&sequence===generation){pending=false;pendingKey=null;refresh();}}
@@ -323,7 +333,7 @@
    shipNote.hidden=addressBox.hidden;
    shipNote.classList.toggle('retail-import-note',Boolean(shipping&&requiresQuote()&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'));
    if((quote&&quote.key!==fingerprint())||(pendingKey&&pendingKey!==fingerprint()))invalidate();
-   const rated=shipping&&requiresQuote();
+   const rated=shipping&&requiresQuote(), legacyUnavailable=shipping&&!rated&&!legacyCartSupported();
    countryLabel.hidden=regionLabel.hidden=!expanded();regionLabel.hidden=!expanded()||country.value==='GB';country.disabled=!expanded();region.disabled=!expanded()||country.value==='GB';
    if(rated&&(!carrierCartSupported()||blockedByMinimum())&&(quote||pending))invalidate();
    quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||!carrierCartSupported()||blockedByMinimum()||(rated&&(!approvedDestination()||quotePaused()));
@@ -331,12 +341,12 @@
    if(quoteNote.dataset.marketPause==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketPause;}
    if(rated&&quotePaused()){quoteNote.dataset.marketPause='true';quoteNote.textContent='Tracked shipping is temporarily unavailable. Try again later or choose free pickup.';}
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
-   if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+currency.format(gbMinimum()/100)+' CAD in merchandise after discounts, before shipping and taxes. Add '+currency.format(gbShortfall()/100)+' CAD to request a quote.':'UK shipping is not available for this cart.';}
+   if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+formatCents(gbMinimum())+' CAD in merchandise after discounts, before shipping and taxes. Add '+formatCents(gbShortfall())+' CAD to request a quote.':'UK shipping is not available for this cart.';}
    if(rated&&!carrierCartSupported()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
-   shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Orders are made to order; carrier transit starts after production.';
+   shipNote.textContent=legacyUnavailable?'Shipping is unavailable for this cart and destination. Choose another available destination or change your cart.':rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Orders are made to order; carrier transit starts after production.';
    const verifiedTax=rated?currentQuote()?.taxCents:0;
-   if(verifiedTax>0){taxAmount.textContent=currency.format(verifiedTax/100)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
-   amount.textContent=rated&&(!carrierCartSupported()||quotePaused())?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':currency.format((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0))/100)+' CAD';
+   if(verifiedTax>0){taxAmount.textContent=formatCents(verifiedTax)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
+   amount.textContent=legacyUnavailable?'Shipping unavailable':rated&&(!carrierCartSupported()||quotePaused())?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':formatCents((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0)))+' CAD';
    submit.disabled=busy||!ready||!deliverySelected()||(shipping&&(rated?!currentQuote():!legacyCartSupported()));
   }
   function refreshOptions(){
@@ -436,7 +446,7 @@
   details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
+   hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
    if(item.frontMark&&graphic){
     const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
     graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
@@ -447,7 +457,7 @@
     let cfg=null;
     try { const reply=await fetch(releaseOrigin+'cultivated-shipping',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)}); if(reply.ok) cfg=await reply.json(); } catch {}
     if(token!==serial)return;
-    available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)));
+    available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
     updateAction(); message.hidden=available; if(!available)message.textContent='Not available to order yet.'; return;
    }
    const result=await checkout(item,x);if(token!==serial)return;
