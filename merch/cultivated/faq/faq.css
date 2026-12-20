@@ -3,16 +3,16 @@
  box-sizing:border-box;width:100%;max-width:none;margin:24px auto 40px;padding:0 16px;
  font:11px/1.28 "Courier New",Courier,monospace
 }
-.faq-main:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.cultivated-collection[data-retail-route="faq"] .faq-main:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .faq-main h1{margin:0 0 17px;font:700 15px/1.2 "Courier New",Courier,monospace;letter-spacing:0}
 .faq-list{margin:0;display:grid;gap:19px}
 .faq-list dt{font-size:13px;font-weight:700;margin-block-end:4px}
 .faq-list dd{margin:0;overflow-wrap:anywhere}
-.faq-list a{text-underline-offset:3px}
+.faq-list a{text-underline-offset:3px;scroll-margin-block:6px}
 @media(min-width:768px){
  .cultivated-collection[data-retail-route="faq"] .faq-main{
   width:min(700px,calc(100% - 32px));max-width:700px;height:450px;max-height:calc(100dvh - 130px);
-  margin:clamp(26px,6vw,50px) auto 40px;padding:0 16px 0 0;overflow-y:auto
+  margin:clamp(26px,6vw,50px) auto 40px;padding:5px 16px 0 0;overflow-y:auto
  }
  .faq-list dt{font-size:11px}
 }
@@ -25,7 +25,7 @@
 [data-retail-route="faq"] a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 .faq-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.faq-language{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font:12px/1.45 "Courier New",Courier,monospace;margin:-10px 0 12px}
+.faq-language{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font:12px/1.45 "Courier New",Courier,monospace;margin:0 0 12px}
 .faq-language a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;text-decoration:none}
 .faq-language a:hover,.faq-language [aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
 [lang="fr-CA"] [data-retail-route="faq"] .retail-nav-links{white-space:normal;column-gap:7px}
