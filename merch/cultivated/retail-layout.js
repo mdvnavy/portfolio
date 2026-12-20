@@ -304,7 +304,7 @@
    }catch{if(active()&&sequence===generation)quoteNote.textContent='Shipping quote unavailable. Check the address and try again, or choose pickup.';}
    finally{if(active()&&sequence===generation){pending=false;pendingKey=null;refresh();}}
   };
-  const shipNote=el('p','Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.','retail-help');
+  const shipNote=el('p','Orders are made to order; carrier transit starts after production.','retail-help');
   const taxLine=el('div','','retail-selection-meta'), taxAmount=el('span');
   taxLine.append(el('span','Tax'),taxAmount);
   const total=el('div','','retail-summary-total'), amount=el('strong');
@@ -333,7 +333,7 @@
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
    if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+currency.format(gbMinimum()/100)+' CAD in merchandise after discounts, before shipping and taxes. Add '+currency.format(gbShortfall()/100)+' CAD to request a quote.':'UK shipping is not available for this cart.';}
    if(rated&&!carrierCartSupported()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
-   shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.';
+   shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Orders are made to order; carrier transit starts after production.';
    const verifiedTax=rated?currentQuote()?.taxCents:0;
    if(verifiedTax>0){taxAmount.textContent=currency.format(verifiedTax/100)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
    amount.textContent=rated&&(!carrierCartSupported()||quotePaused())?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':currency.format((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0))/100)+' CAD';
@@ -346,7 +346,7 @@
     ready=!pickup.disabled||!ship.disabled;
     if(ready){
      if(!deliverySelected())method.value=pickup.disabled?'ship':'pickup';
-     msg.textContent=pickup.disabled?'Free pickup is not available for this cart.':ship.disabled&&config.shipping===true?'Ontario shipping is not available for this cart size or item selection.':'';
+     msg.textContent=pickup.disabled?'Free pickup is not available for this cart.':ship.disabled&&config.shipping===true?'Shipping is not available for this cart size or item selection.':'';
     }else{
      method.value='';
      msg.textContent='This cart is too large or has an unavailable item. Review your items and try again.';
@@ -355,7 +355,7 @@
    refresh();
   }
   refresh();
-  method.onchange=()=>{msg.textContent=method.value==='pickup'&&ship.disabled?'Ontario shipping isn’t available for every item in this cart.':'';refresh();};
+  method.onchange=()=>{msg.textContent=method.value==='pickup'&&ship.disabled?'Shipping isn’t available for every item in this cart.':'';refresh();};
   (async()=>{
    try{
     if(!validHost())throw Error('Unexpected storefront');
