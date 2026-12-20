@@ -496,14 +496,14 @@
   prevArrow.setAttribute('aria-hidden','true');nextArrow.setAttribute('aria-hidden','true');
   previousLink.prepend(prevArrow);nextLink.append(nextArrow);
   const keep=link('Keep shopping');keep.className='retail-keep';
-  actions.append(pay,remove);if(size)payment.append(size);payment.append(price,actions);
+  const specs=garmentSpecs(item);
+  actions.append(pay,remove);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(price,actions);
   const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
-  const specs=garmentSpecs(item);
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,...(specs?[specs]:[]),payment,message,more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
