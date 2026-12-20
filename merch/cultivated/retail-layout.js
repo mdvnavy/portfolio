@@ -83,6 +83,51 @@
   ['cultivated-dear-santa-letter-tee',urban],
   ['high-altitude','240 GSM · 100% cotton jersey · vintage wash']
  ]);
+ // Garment measurements are in inches, not body or packed parcel dimensions.
+ const chartSizes=['XS','S','M','L','XL','2XL','3XL','4XL'];
+ const charts={
+  S05280:{model:'Urban heavyweight drop-shoulder cotton T-shirt',rows:[
+   [40,43,46,49,52,56,59,62],[27.75,28.5,29.25,30,30.75,31.5,32.25,33],[19.75,20.5,21.25,22,22.75,23.5,24.25,25]]},
+  L00585:{model:'Foundry heavyweight crewneck sweatshirt',rows:[
+   [42,45,49,53,57,61,65,68],[27.25,28.5,29.75,31,32,33.25,34.5,35.5],[35,36,37,38,39,40,41,42]]},
+  L00580:{model:'Forge heavyweight pullover hoodie',rows:[
+   [42,45,49,53,57,61,65,68],[26.25,27.5,28.75,30,31,32.25,33.5,34.5],[35,36,37,38,39,40,41,42]]},
+  S05670:{model:'Horizon vintage-wash cotton crewneck T-shirt',rows:[
+   [34,38,42,45,49,54,58,62],[27.5,28.5,29.5,30.5,32,32.5,33.5,34.5],[15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5]]}
+ };
+ function garmentSpecs(item){
+  const sku=item.sku, fabric=fabricBySku.get(sku);
+  if(!fabric)return null;
+  const code=fabric===urban?'S05280':sku==='cultivated-uzi-jt-crewneck'?'L00585':fabric===fleece?'L00580':sku==='high-altitude'?'S05670':sku==='cultivated-tote'?'B9510':null;
+  if(!code)return null;
+  const block=el('details','','retail-size-guide');
+  const summary=el('summary',code==='B9510'?'Bag dimensions':'Size chart');
+  block.append(summary);
+  const source=el('a','Manufacturer reference','retail-size-source');
+  if(code==='B9510'){
+   block.append(el('p','Ecorite · B9510 Deluxe Cotton Zipper Travel Tote'),el('p','Bag: 18″ wide × 16″ high × 6″ deep. Handles: 26″ long.'));
+   source.href='https://static1.squarespace.com/static/6378de124c52df7c4d50b81d/t/65a7f543b08b532a7b9a060f/1705506128456/Bags%2B-%2BSports%2B-%2BWellness.pdf#page=71';
+  }else{
+   const chart=charts[code];
+   block.append(el('p','Canada Sportswear · '+code+' · '+chart.model));
+   const table=el('table','','retail-size-table'), caption=el('caption','Garment measurements in inches');
+   const head=el('thead'), heading=el('tr'), body=el('tbody');
+   for(const label of ['Size','Chest','Back length','Sleeve']){
+    const th=el('th',label);th.scope='col';heading.append(th);
+   }
+   head.append(heading);table.append(caption,head,body);
+   for(const size of sizesFor(sku)){
+    const i=chartSizes.indexOf(size);if(i<0)continue;
+    const row=el('tr'), th=el('th',size);th.scope='row';row.append(th);
+    for(const measure of chart.rows)row.append(el('td',String(measure[i])));
+    body.append(row);
+   }
+   block.append(table,el('p','Chest is measured around the garment. Back length runs from the high shoulder point to the back hem; sleeve length starts at the centre back neck and runs over the shoulder.'));
+   source.href='https://www.blanks.ca/media/sellsheet/canada-sportswear/'+code+'-Size-Chart.pdf';
+  }
+  block.append(source);
+  return block;
+ }
  const priceLabel=cents=>formatCents(cents)+' CAD';
  const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
@@ -450,7 +495,8 @@
   if(fabric)titleBlock.append(el('p',fabric,'retail-fabric'));
   const measurement=graphicLabel(item);
   const graphic=item.frontMark||measurement?el('p',measurement,'retail-description'):null;
-  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
+  const specs=garmentSpecs(item);
+  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,...(specs?[specs]:[]),more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';

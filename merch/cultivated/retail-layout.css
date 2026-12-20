@@ -323,3 +323,12 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
  .retail-nav .retail-cart-icon{grid-area:1/3/3/4;align-self:start;margin-top:8px}
  .retail-mini:not([hidden]){top:78.5px}
 }
+
+/* Product-only disclosures share the storefront typography without adding boxes. */
+.retail-size-guide{width:min(100%,22rem);margin:.75rem auto 0;text-align:center}
+.retail-size-guide summary{cursor:pointer;width:max-content;max-width:100%;margin:0 auto}
+.retail-size-guide p{font-size:.85rem;line-height:1.4;margin:.65rem 0}
+.retail-size-table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.85rem}
+.retail-size-table caption{margin:.45rem 0}
+.retail-size-table th,.retail-size-table td{padding:.18rem .15rem;text-align:center}
+.retail-size-source{display:inline-block;font-size:.85rem;margin:.35rem 0}
