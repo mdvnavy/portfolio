@@ -342,3 +342,10 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 .retail-product-info .retail-payment .retail-buy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
 .retail-product-info .retail-payment .retail-buy-actions :is(.retail-order,.retail-keep){min-width:0;min-height:44px;padding:2px 6px}
 .retail-product-info .retail-payment .retail-buy-actions .retail-remove-selected{grid-row:2;grid-column:1/-1}
+
+/* Product-only desktop tracks: 320px leaves room for the longest price and both links. */
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route="product"] .retail-product{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+ .retail-product-info .retail-product-purchase-summary{flex-wrap:nowrap}
+ .retail-product-info .retail-product-purchase-summary .retail-product-neighbors{flex-wrap:nowrap;white-space:nowrap}
+}

@@ -102,6 +102,11 @@
   if(!code)return null;
   const block=el('details','','retail-size-guide');
   const summary=el('summary',code==='B9510'?'Bag dimensions':'Size chart');
+  block.addEventListener('keydown',event=>{
+   if(event.key!=='Escape'||event.defaultPrevented||!block.open||!block.contains(document.activeElement))return;
+   event.preventDefault();event.stopPropagation();
+   block.open=false;summary.focus({preventScroll:true});
+  });
   block.append(summary);
   if(code==='B9510'){
    block.append(el('p','18″ wide × 16″ high × 6″ deep, excluding handles. Handles are 26″ long.'));

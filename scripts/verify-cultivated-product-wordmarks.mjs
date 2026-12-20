@@ -155,8 +155,26 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  await page.keyboard.press('Tab');
  await page.keyboard.press('Enter');
  assert.equal(await info.locator('.retail-size-guide').getAttribute('open'),'');
- await page.keyboard.press('Enter');
- assert.equal(await info.locator('.retail-size-guide').getAttribute('open'),null);
+ const guide=info.locator('.retail-size-guide');
+ const guideSummary=guide.locator('summary');
+ const table=guide.locator('table');
+ await table.evaluate(el=>{el.tabIndex=-1;el.focus();});
+ await page.keyboard.press('Escape');
+ assert.equal(await guide.getAttribute('open'),null);
+ assert.equal(await guideSummary.evaluate(el=>document.activeElement===el),true);
+ await guideSummary.press('Space');
+ assert.equal(await guide.getAttribute('open'),'');
+ await guideSummary.press('Space');
+ assert.equal(await guide.getAttribute('open'),null);
+ await guideSummary.press('Enter');
+ await footer.locator('[data-subscribe]').click();
+ const dialog=page.locator('#cultivated-subscribe');
+ assert.equal(await dialog.getAttribute('open'),'');
+ await page.keyboard.press('Escape');
+ assert.equal(await dialog.getAttribute('open'),null);
+ assert.equal(await guide.getAttribute('open'),'');
+ await guideSummary.press('Escape');
+ assert.equal(await guide.getAttribute('open'),null);
  await next.click();await page.getByRole('heading',{name:/T-Shirt Alt/}).waitFor();
  await page.getByRole('link',{name:'Previous item',exact:true}).click();await page.getByRole('heading',{name:/Do You Wanna Build A Snowman/}).waitFor();
  await page.getByRole('link',{name:'Keep shopping',exact:true}).click();
@@ -164,6 +182,18 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 },site+'/merch/cultivated/?product=cultivated-snowman-tee'));
+
+for(const width of [741,768,1024,1278,1280,1440])test('Longest displayed price and both links stay on one desktop row at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const info=page.locator('.retail-product-info'), price=info.locator('[data-fashion-price]');
+ await price.waitFor();
+ assert.equal(await price.textContent(),'$69.69 CAD');
+ const links=info.getByRole('navigation',{name:'Browse products'}).getByRole('link');
+ const [p,prev,next]=await Promise.all([price.boundingBox(),links.nth(0).boundingBox(),links.nth(1).boundingBox()]);
+ assert.ok(p.x+p.width<=prev.x+1&&prev.x+prev.width<=next.x+1);
+ for(const link of [prev,next])assert.ok(link.y<p.y+p.height&&link.y+link.height>p.y);
+},site+'/merch/cultivated/?product=cultivated-tis-the-season-tee'));
 
 for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>withFixture(async({page,gate})=>{
  gate.wave.release(true);
