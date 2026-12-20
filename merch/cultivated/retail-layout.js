@@ -39,7 +39,17 @@
   {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'CULTIVATED® Santa Shush T-Shirt',graphic:'9.8 × 14.0',hostedCheckout:'https://buy.stripe.com/eVq28rf3C6JP33k4ub8og0j'},
   {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
- const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
+ const wholeCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:0});
+ const fractionalCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
+ const formatCents=cents=>(cents%100===0?wholeCurrency:fractionalCurrency).format(cents/100);
+ const canadianRegions='AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' ');
+ const hasCarrierMarket=cfg=>cfg?.carrierRates===true&&Array.isArray(cfg.carrierCountries)&&cfg.carrierCountries.some(m=>{
+  if(m==='US')return true;
+  if(m==='GB')return Number.isSafeInteger(cfg.marketMinSubtotalCents?.GB)&&cfg.marketMinSubtotalCents.GB>0;
+  const excluded=cfg.carrierExcludedRegions?.CA;
+  return m==='CA'&&Array.isArray(excluded)&&excluded.every(r=>canadianRegions.includes(r))&&canadianRegions.some(r=>r!=='ON'&&!excluded.includes(r)&&(r!=='QC'||cfg.carrierQuebecEnabled===true));
+ });
+ const carrierItemEligible=(cfg,sku)=>cfg?.shipping===true&&hasCarrierMarket(cfg)&&Number.isSafeInteger(cfg.carrierMaxItems)&&cfg.carrierMaxItems>0&&Array.isArray(cfg.carrierSkus)&&cfg.carrierSkus.includes(sku);
  const optionList=(d,p)=>d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
@@ -73,7 +83,7 @@
   ['cultivated-dear-santa-letter-tee',urban],
   ['high-altitude','240 GSM · 100% cotton jersey · vintage wash']
  ]);
- const priceLabel=cents=>currency.format(cents/100)+' CAD';
+ const priceLabel=cents=>formatCents(cents)+' CAD';
  const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
@@ -164,13 +174,13 @@
   if(mini.hidden)return;
   const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  miniSubtotal.append('subtotal ',el('span',currency.format(subtotal/100),'retail-mini-amount'));
+  miniSubtotal.append('subtotal ',el('span',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View cart',{cartView:true});view.className='retail-mini-pay';
   mini.append(view);
  }
  function savedCart(){
-  const h=el('h1','Order Summary');
+  const h=el('h1','ORDER SUMMARY');
   const body=el('div','','retail-basket');
   body.append(h);
   const visible=visibleCart();
@@ -218,7 +228,7 @@
    stepper.append(minus,value,plus);quantityRows.push(refreshLine);
    tools.append(linePrice,stepper,remove);row.append(image,info,tools);body.append(row);
   }
-  const checkoutBlock=el('div');
+  const checkoutBlock=el('div','','retail-checkout-wrap');
   updateQuantities();
   body.append(checkoutBlock,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;
   if(visible.some(needsColourConfirm)){
@@ -228,7 +238,7 @@
   return h;
  }
  function mountCartCheckout(container,items,subtotal,active,setCheckoutBusy){
-  const endpoint='https://bashsystems.net/api/cultivated-shipping';
+   const endpoint='https://bashsystems.net/api/cultivated-shipping';
   const form=el('form','','retail-checkout'), method=el('select'), group=el('label','Delivery method');
   const pickup=el('option','Free Pickup'), ship=el('option',subtotal()>35000?'Ontario Shipping (free)':'Ontario Shipping (CA$30)');
   pickup.value='pickup';ship.value='ship';pickup.disabled=true;ship.disabled=true;
@@ -242,34 +252,111 @@
    if(name==='postalCode')field.autocapitalize='characters';
    fields[name]=field;wrap.append(field);addressBox.append(wrap);
   }
-  const shipNote=el('p','Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.','retail-help');
+  const country=el('select'), region=el('select'), countryLabel=el('label','Country'), regionLabel=el('label','Province or state');
+  country.setAttribute('aria-label','Country');region.setAttribute('aria-label','Province or state');countryLabel.append(country);regionLabel.append(region);addressBox.insertBefore(countryLabel,addressBox.children[1]);addressBox.insertBefore(regionLabel,fields.postalCode.parentNode);
+  country.autocomplete='shipping country';region.autocomplete='shipping address-level1';country.required=true;region.required=true;
+  const regions={CA:'AB BC MB NB NL NS NT NU ON PE QC SK YT',GB:'',US:'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'};
+  function option(select,value,label=value){const opt=el('option',label);opt.value=value;select.append(opt);}
+  option(country,'CA','Canada');
+  const quoteButton=el('button','Get shipping quote','retail-order retail-quote-button'),quoteNote=el('p','','retail-help retail-rate-note');
+  quoteButton.type='button';quoteNote.setAttribute('role','status');addressBox.append(quoteButton,quoteNote);
+  let quote=null,pending=false,pendingKey=null,sequence=0,expiryTimer;
+  const markets=()=>config?.carrierRates===true&&Array.isArray(config.carrierCountries)?config.carrierCountries:[];
+  const canadianExclusions=()=>{const x=config?.carrierExcludedRegions?.CA;return Array.isArray(x)&&x.every(r=>typeof r==='string'&&regions.CA.split(' ').includes(r))?x:null;};
+  const marketRegionAllowed=(market,code)=>{
+   if(market==='CA'){
+    if(code==='ON')return true;
+    const excluded=canadianExclusions();
+    return Boolean(markets().includes('CA')&&excluded&&regions.CA.split(' ').includes(code)&&!excluded.includes(code)&&(code!=='QC'||config?.carrierQuebecEnabled===true));
+   }
+   if(market==='US')return markets().includes('US')&&regions.US.split(' ').includes(code);
+   return market==='GB'&&markets().includes('GB')&&Boolean(gbMinimum());
+  };
+  const ontarioLive=()=>config?.carrierRates===true&&config?.carrierOntarioLive===true;
+  const ontarioQuoteRequired=()=>config?.carrierOntarioQuoteRequired===true||ontarioLive();
+  const expanded=()=>ontarioQuoteRequired()||markets().some(m=>m==='US'||(m==='CA'&&canadianExclusions())||(m==='GB'&&gbMinimum()));
+  function updateRegions(){
+   region.replaceChildren();option(region,'','Select province or state');
+   if(country.value==='GB'){regionLabel.hidden=true;region.required=false;fields.postalCode.maxLength=8;fields.postalCode.pattern='[A-Za-z0-9]{2,4} ?[0-9][A-Za-z]{2}';return;}
+   region.required=true;
+   for(const code of regions[country.value].split(' '))if(marketRegionAllowed(country.value,code))option(region,code);
+   if(country.value==='CA')region.value='ON';
+   fields.postalCode.maxLength=country.value==='US'?10:7;
+   fields.postalCode.pattern=country.value==='US'?'[0-9]{5}(?:-[0-9]{4})?':'[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]';
+  }
+  const destination=()=>({...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value.trim()])),province:expanded()?region.value:'ON',country:expanded()?country.value:'CA'});
+  const outsideOntario=()=>expanded()&&(country.value!=='CA'||region.value!=='ON');
+  const requiresQuote=()=>outsideOntario()||(ontarioQuoteRequired()&&subtotal()<=35000);
+  const quotePaused=()=>!outsideOntario()&&ontarioQuoteRequired()&&subtotal()<=35000&&!ontarioLive();
+  const fingerprint=()=>JSON.stringify([items(),destination(),subtotal()]);
+  const gbMinimum=()=>{const n=config?.marketMinSubtotalCents?.GB;return Number.isSafeInteger(n)&&n>0?n:null;};
+  const gbShortfall=()=>country.value==='GB'&&gbMinimum()?Math.max(0,gbMinimum()-subtotal()):0;
+  const blockedByMinimum=()=>country.value==='GB'&&(!gbMinimum()||gbShortfall()>0);
+  const approvedDestination=()=>marketRegionAllowed(country.value,region.value);
+  const supportsCart=(skus,cap)=>{const rows=items();return Array.isArray(skus)&&Number.isSafeInteger(cap)&&cap>0&&rows.length>0&&rows.reduce((sum,x)=>sum+x.quantity,0)<=cap&&rows.every(x=>skus.includes(x.sku));};
+  const carrierCartSupported=()=>supportsCart(config?.carrierSkus,config?.carrierMaxItems);
+  const legacyCartSupported=()=>supportsCart(config?.skus,config?.maxItems);
+  const currentQuote=()=>carrierCartSupported()&&!quotePaused()&&approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
+  function invalidate(){quote=null;pending=false;pendingKey=null;++sequence;clearTimeout(expiryTimer);quoteNote.textContent='';}
+  country.onchange=()=>{updateRegions();invalidate();refresh();};
+  addressBox.addEventListener('input',e=>{if(e.target!==country){invalidate();refresh();}});
+  quoteButton.onclick=async()=>{
+   if(!requiresQuote()||!carrierCartSupported()||quotePaused()||!approvedDestination()||blockedByMinimum()||pending||!form.reportValidity())return;
+   const key=fingerprint(), generation=++sequence;quote=null;pending=true;pendingKey=key;refresh();quoteNote.textContent='Getting a shipping quote.';
+   try{
+    const res=await fetch(endpoint+'/quote',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items:items(),shippingAddress:destination()}),signal:AbortSignal.timeout(12000)});
+    if(!res.ok)throw Error('Quote unavailable');
+    const data=await res.json();
+    if(!active()||sequence!==generation||key!==fingerprint())return;
+    if(typeof data.quoteId!=='string'||!data.quoteId||!Number.isSafeInteger(data.shippingCents)||data.shippingCents<=0||!Number.isSafeInteger(data.taxCents)||data.taxCents<0||(data.dutiesCents!==undefined&&data.dutiesCents!==0)||!Number.isSafeInteger(data.totalCents)||data.totalCents!==subtotal()+data.shippingCents+data.taxCents||data.currency!=='CAD'||data.tracked!==true||!Number.isSafeInteger(data.expiresAt)||data.expiresAt<=Date.now()||data.expiresAt-Date.now()>900000)throw Error('Invalid quote');
+    quote={...data,key};quoteNote.replaceChildren(el('strong',data.serviceLabel==='Standard tracked shipping'?'Standard tracked shipping':'Tracked shipping'),document.createTextNode(' · '+formatCents(data.shippingCents)+' CAD'));
+    expiryTimer=setTimeout(()=>{if(sequence===generation){invalidate();quoteNote.textContent='Shipping quote expired. Request a new quote.';refresh();}},data.expiresAt-Date.now());
+   }catch{if(active()&&sequence===generation)quoteNote.textContent='Shipping quote unavailable. Check the address and try again, or choose pickup.';}
+   finally{if(active()&&sequence===generation){pending=false;pendingKey=null;refresh();}}
+  };
+  const shipNote=el('p','Orders are made to order; carrier transit starts after production.','retail-help');
+  const taxLine=el('div','','retail-selection-meta'), taxAmount=el('span');
+  taxLine.append(el('span','Tax'),taxAmount);
   const total=el('div','','retail-summary-total'), amount=el('strong');
   total.append(el('span','Order total'),amount);
-  const submit=el('button','Checkout','retail-order'), msg=el('p','Checking checkout availability.','retail-help');
+  const submit=el('button','Checkout','retail-order'), msg=el('p','Checking checkout availability.','retail-help retail-checkout-status');
   submit.type='submit';msg.setAttribute('role','status');
   form.append(group,pickupNote,addressBox,shipNote,total,submit,msg);container.append(form);
   let busy=false, ready=false, config=null;
   const deliverySelected=()=> (method.value==='pickup'&&!pickup.disabled)||(method.value==='ship'&&!ship.disabled);
   function refresh(){
    const shipping=method.value==='ship', goods=subtotal(), shippingFee=goods>35000?0:3000;
-   ship.textContent=shippingFee?'Ontario Shipping (CA$30)':'Ontario Shipping (free)';
+   ship.textContent=requiresQuote()?'Tracked shipping':shippingFee?'Ontario Shipping (CA$30)':'Ontario Shipping (free)';
    method.disabled=busy||!ready;
    pickupNote.hidden=!ready||method.value!=='pickup';
    addressBox.hidden=!ready||!shipping;addressBox.disabled=busy||addressBox.hidden;
    shipNote.hidden=addressBox.hidden;
-   amount.textContent=currency.format((goods+(shipping?shippingFee:0))/100)+' CAD';
-   submit.disabled=busy||!ready||!deliverySelected();
+   shipNote.classList.toggle('retail-import-note',Boolean(shipping&&requiresQuote()&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'));
+   if((quote&&quote.key!==fingerprint())||(pendingKey&&pendingKey!==fingerprint()))invalidate();
+   const rated=shipping&&requiresQuote(), legacyUnavailable=shipping&&!rated&&!legacyCartSupported();
+   countryLabel.hidden=regionLabel.hidden=!expanded();regionLabel.hidden=!expanded()||country.value==='GB';country.disabled=!expanded();region.disabled=!expanded()||country.value==='GB';
+   if(rated&&(!carrierCartSupported()||blockedByMinimum())&&(quote||pending))invalidate();
+   quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||!carrierCartSupported()||blockedByMinimum()||(rated&&(!approvedDestination()||quotePaused()));
+   if(quoteNote.dataset.carrierIneligible==='true'){quoteNote.textContent='';delete quoteNote.dataset.carrierIneligible;}
+   if(quoteNote.dataset.marketPause==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketPause;}
+   if(rated&&quotePaused()){quoteNote.dataset.marketPause='true';quoteNote.textContent='Tracked shipping is temporarily unavailable. Try again later or choose free pickup.';}
+   if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
+   if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+formatCents(gbMinimum())+' CAD in merchandise after discounts, before shipping and taxes. Add '+formatCents(gbShortfall())+' CAD to request a quote.':'UK shipping is not available for this cart.';}
+   if(rated&&!carrierCartSupported()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
+   shipNote.textContent=legacyUnavailable?'Shipping is unavailable for this cart and destination. Choose another available destination or change your cart.':rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Orders are made to order; carrier transit starts after production.';
+   const verifiedTax=rated?currentQuote()?.taxCents:0;
+   if(verifiedTax>0){taxAmount.textContent=formatCents(verifiedTax)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
+   amount.textContent=legacyUnavailable?'Shipping unavailable':rated&&(!carrierCartSupported()||quotePaused())?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':formatCents((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0)))+' CAD';
+   submit.disabled=busy||!ready||!deliverySelected()||(shipping&&(rated?!currentQuote():!legacyCartSupported()));
   }
   function refreshOptions(){
    if(config){
-    const rows=items(), count=rows.reduce((sum,x)=>sum+x.quantity,0);
-    const supports=(skus,cap)=>Array.isArray(skus)&&Number.isInteger(cap)&&count<=cap&&rows.every(x=>skus.includes(x.sku));
-    pickup.disabled=config.pickup!==true||!supports(config.pickupSkus,config.pickupMaxItems);
-    ship.disabled=config.shipping!==true||!supports(config.skus,config.maxItems);
+    pickup.disabled=config.pickup!==true||!supportsCart(config.pickupSkus,config.pickupMaxItems);
+    ship.disabled=config.shipping!==true||(!legacyCartSupported()&&!(expanded()&&carrierCartSupported()));
     ready=!pickup.disabled||!ship.disabled;
     if(ready){
      if(!deliverySelected())method.value=pickup.disabled?'ship':'pickup';
-     msg.textContent=pickup.disabled?'Free pickup is not available for this cart.':ship.disabled&&config.shipping===true?'Ontario shipping is not available for this cart size or item selection.':'';
+     msg.textContent=pickup.disabled?'Free pickup is not available for this cart.':ship.disabled&&config.shipping===true?'Shipping is not available for this cart size or item selection.':'';
     }else{
      method.value='';
      msg.textContent='This cart is too large or has an unavailable item. Review your items and try again.';
@@ -278,7 +365,7 @@
    refresh();
   }
   refresh();
-  method.onchange=()=>{msg.textContent=method.value==='pickup'&&ship.disabled?'Ontario shipping isn’t available for every item in this cart.':'';refresh();};
+  method.onchange=()=>{msg.textContent=method.value==='pickup'&&ship.disabled?'Shipping isn’t available for every item in this cart.':'';refresh();};
   (async()=>{
    try{
     if(!validHost())throw Error('Unexpected storefront');
@@ -290,24 +377,24 @@
     const loaded=await res.json();
     if(!active())return;
     if(loaded.pickup!==true&&loaded.shipping!==true)throw Error('Checkout disabled');
-    config=loaded;refreshOptions();
+    config=loaded;if(expanded()){if(markets().includes('US'))option(country,'US','United States');if(markets().includes('GB')&&gbMinimum())option(country,'GB','United Kingdom');updateRegions();addressBox.firstChild.textContent='Shipping address';fields.postalCode.parentNode.firstChild.textContent='Postal code or ZIP';}refreshOptions();
    }catch{if(active())msg.textContent='Checkout is temporarily unavailable. Your cart is still here.';}
    finally{if(active())refresh();}
   })();
   form.onsubmit=async e=>{
    e.preventDefault();
-   if(!ready||busy||!deliverySelected()||!form.reportValidity())return;
+   if(!ready||busy||!deliverySelected()||!form.reportValidity()||(method.value==='ship'&&(requiresQuote()?!currentQuote():!legacyCartSupported())))return;
    const fulfillment=method.value, data={items:items(),fulfillment};
    if(fulfillment==='ship'){
-    const address=Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value]));
-    data.shippingAddress={...address,province:'ON',country:'CA'};
+    data.shippingAddress=expanded()?destination():{...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value])),province:'ON',country:'CA'};
+    if(requiresQuote())data.shippingQuoteId=currentQuote().quoteId;
    }
    busy=true;setCheckoutBusy(true);refresh();msg.textContent='Opening checkout.';
    try{
     const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
     const payload=await response.json();
     if(!active())return;
-    if(!response.ok){msg.textContent=payload.message||'Checkout is unavailable. Your cart is still here.';return;}
+    if(!response.ok){if(response.status===409&&fulfillment==='ship'&&requiresQuote()){invalidate();quoteNote.textContent='Refresh the shipping quote before checking out.';msg.textContent='';return;}msg.textContent=payload.message||'Checkout is unavailable. Your cart is still here.';return;}
     const next=new URL(payload.url);
     if(next.origin!=='https://checkout.stripe.com'||next.username||next.password||!/^\/[cg]\/pay\/cs_live_[A-Za-z0-9_]+$/.test(next.pathname))throw Error('Unexpected checkout');
     location.assign(next.href);
@@ -359,7 +446,7 @@
   details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=currency.format(x.cents/100)+' CAD';
+   hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
    if(item.frontMark&&graphic){
     const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
     graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
@@ -370,7 +457,7 @@
     let cfg=null;
     try { const reply=await fetch(releaseOrigin+'cultivated-shipping',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)}); if(reply.ok) cfg=await reply.json(); } catch {}
     if(token!==serial)return;
-    available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)));
+    available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
     updateAction(); message.hidden=available; if(!available)message.textContent='Not available to order yet.'; return;
    }
    const result=await checkout(item,x);if(token!==serial)return;
