@@ -158,7 +158,9 @@ for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>with
  assert.equal(await page.getByRole('heading',{name:/More Holiday/}).count(),0);
  assert.equal(await page.getByRole('heading',{name:/^Holiday/}).count(),1);
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
- assert.deepEqual(await nav.getByRole('link').allTextContents(),['Shop','All Products','Subscribe']);
+ const sharedLinks=['Shop','All Products','Subscribe','FAQ'];
+ assert.deepEqual(await nav.getByRole('link').allTextContents(),sharedLinks);
+ assert.equal(await nav.getByRole('link',{name:'FAQ',exact:true}).getAttribute('href'),'/merch/cultivated/faq/');
  assert.match(await nav.getByRole('link',{name:'Subscribe'}).getAttribute('href'),/^https:\/\/mailchi\.mp\//);
  assert.match(await note.innerText(),/Free Ontario shipping on eligible orders over CA\$350/);
  const [f,n,s]=await Promise.all([footer.boundingBox(),nav.boundingBox(),note.boundingBox()]);
@@ -167,7 +169,9 @@ for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>with
  assert.equal(await note.evaluate(n=>getComputedStyle(n).textAlign),'center');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await nav.getByRole('link',{name:'All Products'}).click();
- assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),true);
+ assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
+ assert.deepEqual(await nav.getByRole('link').allTextContents(),sharedLinks);
+ assert.equal(await nav.evaluate(n=>n.previousElementSibling.className),'retail-shipping-note');
  await nav.getByRole('link',{name:'Shop',exact:true}).click();
  assert.equal(await nav.evaluate(n=>n.nextElementSibling.className),'retail-shipping-note');
 },site+'/merch/cultivated/'));
