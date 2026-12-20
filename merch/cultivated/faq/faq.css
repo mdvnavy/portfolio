@@ -30,3 +30,7 @@
 .faq-language a:hover,.faq-language [aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
 [lang="fr-CA"] [data-retail-route="faq"] .retail-nav-links{white-space:normal;column-gap:7px}
 [data-retail-route="faq"] .retail-nav .retail-wordmark{color:#000000}
+
+/* The FAQ is a reading page: keep its header in flow so document reflow and
+   keyboard scrolling never put questions or focused links behind it. */
+[data-retail-route="faq"] .retail-nav:not([hidden]){position:static}
