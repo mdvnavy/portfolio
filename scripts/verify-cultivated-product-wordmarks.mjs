@@ -113,7 +113,8 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  await page.locator('#snow-globe h2 a').click();
  assert.equal(await page.locator('.retail-product-info .retail-description').count(),1);
  assert.match(await page.locator('.retail-product-info .retail-description').innerText(),/Printed graphic measures 9[.]4 [x\u00d7] 10[.]2 inches[.]/);
- assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt\s+\$80 CAD/);
+ assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt/);
+ assert.equal(await page.locator('.retail-payment .retail-price').innerText(),'$80 CAD');
  assert.equal(await page.locator('.retail-detail-title').evaluate(n=>getComputedStyle(n).textAlign),'center');
  await page.goto(site+'/merch/cultivated/?product=cultivated-tis-the-season-tee');
  assert.match(await page.locator('.retail-product-info .retail-description').innerText(),/Holiday scene printed on the front [(]12 [x\u00d7] 14 in[)][.]/);
@@ -242,7 +243,7 @@ for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices
   ['cultivated-uzi-jt-hoodie',/440 GSM.*70% cotton, 30% polyester/],
   ['cultivated-tis-the-season-tee',/280 GSM.*100% cotton jersey/],
   ['cultivated-dear-santa-letter-tee',/280 GSM.*100% cotton jersey/],
-  ['high-altitude',/240 GSM.*100% cotton jersey.*vintage wash/],
+  ['high-altitude',/240 GSM.*vintage-wash.*100% cotton jersey/],
   ['cultivated-wordmark-t-shirt',/280 GSM.*100% cotton jersey/],
   ['cultivated-3c-logo-t-shirt',/280 GSM.*100% cotton jersey/],
   ['cultivated-wordmark-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
@@ -252,8 +253,8 @@ for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices
  ];
  for(const [sku,expected] of variants){
   await page.goto(browse+'?product='+sku);
-  await row('.retail-detail-title .retail-price').waitFor();
-  assert.equal(await ink('.retail-detail-title .retail-price'),navy);
+  await row('.retail-payment .retail-price').waitFor();
+  assert.equal(await ink('.retail-payment .retail-price'),navy);
   const spec=page.locator('.retail-product-info > .retail-description');
   if(expected)assert.match(await spec.innerText(),expected);
   else assert.doesNotMatch(await spec.innerText(),/GSM|fleece|fabric/i);

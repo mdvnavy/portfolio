@@ -263,12 +263,14 @@
 .retail-strip a{display:block}
 .retail-strip h2{margin:5px 0 3px}
 .retail-detail-title{text-align:center}
-.retail-detail-title .retail-price{margin:5px 0 0}
+.retail-product-info .retail-payment .retail-price{margin:5px 0;text-align:center}
 .retail-product-info>.retail-description{margin:6px auto 14px;text-align:center}
 
 /* Detail-only controls; leave the Shop grid and checkout untouched. */
 .retail-product-info .retail-option{text-align:center}
 .retail-product-info .retail-thumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.retail-product-info .retail-product-neighbors a{display:inline-flex;align-items:center;gap:.4em}
+.retail-neighbor-arrow{font-size:1.3em;line-height:1;text-decoration:none}
 .cultivated-collection[data-retail-route="product"] .shop-foot{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 .cultivated-collection[data-retail-route="product"] .shop-foot .retail-shipping-note{text-align:center}
 .cultivated-collection[data-retail-route="product"] .shop-foot .retail-foot-nav{justify-content:center;flex-wrap:wrap}
@@ -292,7 +294,7 @@
 @media(max-width:620px){.retail-mini-pay{grid-column:1/-1;justify-self:center;width:calc((100% - 4px)/2)}}
 
 .cultivated-collection[data-retail-route]{--retail-price-navy:#142747}
-.retail-detail-title .retail-price,.retail-basket :is(.retail-line-price,.retail-summary-total strong),.retail-mini-amount{color:var(--retail-price-navy)}
+.retail-product-info .retail-payment .retail-price,.retail-basket :is(.retail-line-price,.retail-summary-total strong),.retail-mini-amount{color:var(--retail-price-navy)}
 .retail-fabric,.retail-product-info>.retail-description{font:.82rem/1.42 var(--retail-mono)}
 .retail-fabric{margin:5px 0 0;color:var(--retail-muted);text-align:center;text-wrap:pretty}
 

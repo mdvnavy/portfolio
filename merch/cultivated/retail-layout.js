@@ -473,7 +473,7 @@
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
   const buttons=opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
     const im=el('img');im.src=o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
-  const price=el('p','','retail-price');price.dataset.fashionPrice='';
+  const price=el('p','','retail-price');price.dataset.fashionPrice='';price.setAttribute('aria-live','polite');
   const sized=item.sku!=='cultivated-tote';
   const size=sized?el('select','','retail-size'):null;
   if(size){
@@ -492,15 +492,18 @@
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
   const previousLink=link('Previous item',{sku:previous.sku}), nextLink=link('Next item',{sku:next.sku});
+  const prevArrow=el('span','‹','retail-neighbor-arrow'), nextArrow=el('span','›','retail-neighbor-arrow');
+  prevArrow.setAttribute('aria-hidden','true');nextArrow.setAttribute('aria-hidden','true');
+  previousLink.prepend(prevArrow);nextLink.append(nextArrow);
   const keep=link('Keep shopping');keep.className='retail-keep';
-  actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
+  actions.append(pay,remove);if(size)payment.append(size);payment.append(price,actions);
   const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
-  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
+  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
   const specs=garmentSpecs(item);
-  details.append(titleBlock,...(description?[description]:[]),payment,choice,thumbs,message,...(specs?[specs]:[]),more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,...(specs?[specs]:[]),payment,message,more);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
