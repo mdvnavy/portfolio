@@ -286,8 +286,15 @@
   }
   const destination=()=>({...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value.trim()])),province:expanded()?region.value:'ON',country:expanded()?country.value:'CA'});
   const outsideOntario=()=>expanded()&&(country.value!=='CA'||region.value!=='ON');
-  const requiresQuote=()=>outsideOntario()||(ontarioQuoteRequired()&&subtotal()<=35000);
-  const quotePaused=()=>!outsideOntario()&&ontarioQuoteRequired()&&subtotal()<=35000&&!ontarioLive();
+  const ontarioCartRequiresQuote=()=>{
+   if(!ontarioQuoteRequired()||subtotal()>35000)return false;
+   const skus=config?.carrierOntarioQuoteSkus, maxItems=config?.carrierOntarioQuoteMaxItems;
+   // Unknown sticky policy must not silently fall back to the Ontario flat rate.
+   if(!Array.isArray(skus)||skus.length===0||!skus.every(sku=>typeof sku==='string'&&sku.length>0)||maxItems!==1)return true;
+   return supportsCart(skus,maxItems);
+  };
+  const requiresQuote=()=>outsideOntario()||ontarioCartRequiresQuote();
+  const quotePaused=()=>!outsideOntario()&&ontarioCartRequiresQuote()&&!ontarioLive();
   const fingerprint=()=>JSON.stringify([items(),destination(),subtotal()]);
   const gbMinimum=()=>{const n=config?.marketMinSubtotalCents?.GB;return Number.isSafeInteger(n)&&n>0?n:null;};
   const gbShortfall=()=>country.value==='GB'&&gbMinimum()?Math.max(0,gbMinimum()-subtotal()):0;
@@ -342,7 +349,7 @@
    if(rated&&quotePaused()){quoteNote.dataset.marketPause='true';quoteNote.textContent='Tracked shipping is temporarily unavailable. Try again later or choose free pickup.';}
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
    if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+formatCents(gbMinimum())+' CAD in merchandise after discounts, before shipping and taxes. Add '+formatCents(gbShortfall())+' CAD to request a quote.':'UK shipping is not available for this cart.';}
-   if(rated&&!carrierCartSupported()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
+   if(rated&&!carrierCartSupported()&&!quotePaused()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
    shipNote.textContent=legacyUnavailable?'Shipping is unavailable for this cart and destination. Choose another available destination or change your cart.':rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Orders are made to order; carrier transit starts after production.';
    const verifiedTax=rated?currentQuote()?.taxCents:0;
    if(verifiedTax>0){taxAmount.textContent=formatCents(verifiedTax)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
