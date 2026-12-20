@@ -142,8 +142,8 @@
   const size=dimensions?' ('+dimensions+(fr?' po)':' in)'):'';
   if(fr){
    const tissu=fabric===urban?'Jersey épais de coton à 100 %, 280 g/m².':fabric===fleece?'Molleton de coton (70 %) et de polyester (30 %), 440 g/m².':item.sku==='high-altitude'?'Jersey de coton délavé à 100 %, 240 g/m².':'';
-   const mark=item.frontMark==='3C logo'?'Logo 3C au centre de la poitrine.':'Logotype CULTIVATED®'+(colour?(colour==='Black'?' blanc':' noir'):'')+' au centre de la poitrine.';
-   const art=item.photoDrop?'Photo et logotype blanc imprimés au centre de la poitrine'+size+'.':item.frontMark?mark:item.sku==='high-altitude'?'Motif de renne imprimé à l’avant'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Scène des Fêtes imprimée à l’avant'+size+'.':dimensions?'Motif imprimé de '+dimensions+' po.':'';
+   const mark=item.frontMark==='3C logo'?'Logo 3C au centre de la poitrine.':'Mot-symbole CULTIVATED®'+(colour?(colour==='Black'?' blanc':' noir'):'')+' au centre de la poitrine.';
+   const art=item.photoDrop?'Photo et mot-symbole blanc imprimés au centre de la poitrine'+size+'.':item.frontMark?mark:item.sku==='high-altitude'?'Motif de renne imprimé à l’avant'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Scène des Fêtes imprimée à l’avant'+size+'.':dimensions?'Motif imprimé de '+dimensions+' po.':'';
    return [tissu,art].filter(Boolean).join(' ');
   }
   const artwork=item.photoDrop?'Photo print and white wordmark on the centre chest'+size+'.':item.frontMark?((item.frontMark==='3C logo'?'':ink)+item.frontMark+' on the centre chest.'):item.sku==='high-altitude'?'Reindeer graphic printed on the front'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Holiday scene printed on the front'+size+'.':dimensions?'Printed graphic measures '+dimensions+' inches.':'';
@@ -359,7 +359,12 @@
   };
   const requiresQuote=()=>outsideOntario()||ontarioCartRequiresQuote();
   const quotePaused=()=>!outsideOntario()&&ontarioCartRequiresQuote()&&!ontarioLive();
-  const fingerprint=()=>JSON.stringify([items(),destination(),subtotal()]);
+  const checkoutLocale=()=>{
+   const locale=fr?'fr-CA':'en-CA';
+   return Array.isArray(config?.checkoutLocales)&&config.checkoutLocales.includes(locale)?{locale}:{};
+  };
+  // A locale change is a full navigation; the quote cannot survive or bind to the other language.
+  const fingerprint=()=>JSON.stringify([items(),destination(),subtotal(),checkoutLocale().locale]);
   const gbMinimum=()=>{const n=config?.marketMinSubtotalCents?.GB;return Number.isSafeInteger(n)&&n>0?n:null;};
   const gbShortfall=()=>country.value==='GB'&&gbMinimum()?Math.max(0,gbMinimum()-subtotal()):0;
   const blockedByMinimum=()=>country.value==='GB'&&(!gbMinimum()||gbShortfall()>0);
@@ -375,7 +380,7 @@
    if(!requiresQuote()||!carrierCartSupported()||quotePaused()||!approvedDestination()||blockedByMinimum()||pending||!form.reportValidity())return;
    const key=fingerprint(), generation=++sequence;quote=null;pending=true;pendingKey=key;refresh();quoteNote.textContent=t('Getting a shipping quote.');
    try{
-    const res=await fetch(endpoint+'/quote',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items:items(),shippingAddress:destination()}),signal:AbortSignal.timeout(12000)});
+    const res=await fetch(endpoint+'/quote',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items:items(),shippingAddress:destination(),...checkoutLocale()}),signal:AbortSignal.timeout(12000)});
     if(!res.ok)throw Error('Quote unavailable');
     const data=await res.json();
     if(!active()||sequence!==generation||key!==fingerprint())return;
@@ -455,7 +460,7 @@
   form.onsubmit=async e=>{
    e.preventDefault();
    if(!ready||busy||!deliverySelected()||!form.reportValidity()||(method.value==='ship'&&(requiresQuote()?!currentQuote():!legacyCartSupported())))return;
-   const fulfillment=method.value, data={items:items(),fulfillment};
+   const fulfillment=method.value, data={items:items(),fulfillment,...checkoutLocale()};
    if(fulfillment==='ship'){
     data.shippingAddress=expanded()?destination():{...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value])),province:'ON',country:'CA'};
     if(requiresQuote())data.shippingQuoteId=currentQuote().quoteId;
