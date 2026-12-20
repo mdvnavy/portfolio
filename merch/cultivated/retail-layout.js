@@ -497,13 +497,14 @@
   previousLink.prepend(prevArrow);nextLink.append(nextArrow);
   const keep=link('Keep shopping');keep.className='retail-keep';
   const specs=garmentSpecs(item);
-  actions.append(pay,remove);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(price,actions);
-  const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
-  neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
+  const summary=el('div','','retail-product-purchase-summary'), neighbors=el('nav','','retail-product-neighbors');
+  neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
+  summary.append(price,neighbors);
+  actions.append(pay,remove,keep);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(summary,actions);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message,more);row.append(media,details);panel.replaceChildren(row);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';

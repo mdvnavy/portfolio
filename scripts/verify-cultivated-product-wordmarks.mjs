@@ -129,9 +129,12 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  const footer=page.locator('.shop-foot');
  const mid=r=>r.x+r.width/2, ai=await info.boundingBox(), ab=await buy.boundingBox(), af=await footer.boundingBox();
  const thumbBoxes=await Promise.all((await swatches.getByRole('button').all()).map(b=>b.boundingBox()));
- assert.ok(Math.abs(mid(ai)-mid(ab))<1 && ab.height<44);
+ const kb=await keep.boundingBox(), nb=await nav.boundingBox(), pb=await info.locator('[data-fashion-price]').boundingBox();
+ assert.ok(Math.abs(mid(ai)-(ab.x+kb.x+kb.width)/2)<1 && ab.height>=44);
+ assert.ok(Math.abs(ab.width-kb.width)<1&&Math.abs(ab.y-kb.y)<1&&ab.x+ab.width<=kb.x);
+ assert.ok(pb.x+pb.width<=nb.x+1&&pb.y<ab.y);
  assert.ok(Math.abs(mid(ai)-(thumbBoxes[0].x+thumbBoxes.at(-1).x+thumbBoxes.at(-1).width)/2)<1);
- assert.ok((await keep.boundingBox()).y>(await nav.boundingBox()).y);
+ assert.ok(kb.y>nb.y);
  assert.equal(await info.getByText(/Made to order|Free local pickup/).count(),0);
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
  assert.equal(await footer.locator('.retail-shipping-note').evaluate(n=>getComputedStyle(n).textAlign),'center');

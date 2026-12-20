@@ -333,3 +333,11 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 .retail-size-table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.85rem}
 .retail-size-table caption{margin:.45rem 0}
 .retail-size-table th,.retail-size-table td{padding:.18rem .15rem;text-align:center}
+
+/* Product purchase panel only; the store grid, cart and footer are unchanged. */
+.retail-product-info .retail-product-purchase-summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.retail-product-info .retail-product-purchase-summary .retail-price{text-align:left;white-space:nowrap}
+.retail-product-info .retail-product-purchase-summary .retail-product-neighbors{margin-left:auto;justify-content:flex-end;gap:4px 10px}
+.retail-product-info .retail-payment .retail-buy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+.retail-product-info .retail-payment .retail-buy-actions :is(.retail-order,.retail-keep){min-width:0;min-height:44px;padding:2px 6px}
+.retail-product-info .retail-payment .retail-buy-actions .retail-remove-selected{grid-row:2;grid-column:1/-1}
