@@ -83,8 +83,64 @@
   ['cultivated-dear-santa-letter-tee',urban],
   ['high-altitude','240 GSM · 100% cotton jersey · vintage wash']
  ]);
+ // Garment measurements are in inches, not body or packed parcel dimensions.
+ const chartSizes=['XS','S','M','L','XL','2XL','3XL','4XL'];
+ const charts={
+  S05280:{model:'Urban heavyweight drop-shoulder cotton T-shirt',rows:[
+   [40,43,46,49,52,56,59,62],[27.75,28.5,29.25,30,30.75,31.5,32.25,33],[19.75,20.5,21.25,22,22.75,23.5,24.25,25]]},
+  L00585:{model:'Foundry heavyweight crewneck sweatshirt',rows:[
+   [42,45,49,53,57,61,65,68],[27.25,28.5,29.75,31,32,33.25,34.5,35.5],[35,36,37,38,39,40,41,42]]},
+  L00580:{model:'Forge heavyweight pullover hoodie',rows:[
+   [42,45,49,53,57,61,65,68],[26.25,27.5,28.75,30,31,32.25,33.5,34.5],[35,36,37,38,39,40,41,42]]},
+  S05670:{model:'Horizon vintage-wash cotton crewneck T-shirt',rows:[
+   [34,38,42,45,49,54,58,62],[27.5,28.5,29.5,30.5,32,32.5,33.5,34.5],[15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5]]}
+ };
+ function garmentSpecs(item){
+  const sku=item.sku, fabric=fabricBySku.get(sku);
+  if(!fabric)return null;
+  const code=fabric===urban?'S05280':sku==='cultivated-uzi-jt-crewneck'?'L00585':fabric===fleece?'L00580':sku==='high-altitude'?'S05670':sku==='cultivated-tote'?'B9510':null;
+  if(!code)return null;
+  const block=el('details','','retail-size-guide');
+  const summary=el('summary',code==='B9510'?'Bag dimensions':'Size chart');
+  block.addEventListener('keydown',event=>{
+   if(event.key!=='Escape'||event.defaultPrevented||!block.open||!block.contains(document.activeElement))return;
+   event.preventDefault();event.stopPropagation();
+   block.open=false;summary.focus({preventScroll:true});
+  });
+  block.append(summary);
+  if(code==='B9510'){
+   block.append(el('p','18″ wide × 16″ high × 6″ deep, excluding handles. Handles are 26″ long.'));
+  }else{
+   const chart=charts[code];
+   const table=el('table','','retail-size-table'), caption=el('caption','Garment measurements in inches');
+   const head=el('thead'), heading=el('tr'), body=el('tbody');
+   for(const label of ['Size','Chest','Back length','Sleeve']){
+    const th=el('th',label);th.scope='col';heading.append(th);
+   }
+   head.append(heading);table.append(caption,head,body);
+   for(const size of sizesFor(sku)){
+    const i=chartSizes.indexOf(size);if(i<0)continue;
+    const row=el('tr'), th=el('th',size);th.scope='row';row.append(th);
+    for(const measure of chart.rows)row.append(el('td',String(measure[i])));
+    body.append(row);
+   }
+   block.append(table,el('p','Chest is measured around the garment. Back length runs from the high shoulder point to the back hem; sleeve length starts at the centre back neck and runs over the shoulder.'));
+  }
+  return block;
+ }
  const priceLabel=cents=>formatCents(cents)+' CAD';
- const graphicLabel=item=>item.printArea?'Print area: '+item.printArea+' in (W × H)':item.graphic?'Graphic size: '+item.graphic+' in (W × H)':'';
+ // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
+ // Tote: Ecorite 2024 Showcase, style B9510. Product copy uses the approved catalog, not supplier copy.
+ const productDescription=(item,colour)=>{
+  const fabric=fabricBySku.get(item.sku);
+  if(item.sku==='cultivated-tote')return '310 GSM 100% natural cotton canvas. Measures 18 × 16 × 6 inches, excluding handles.';
+  const material=fabric===urban?'280 GSM heavyweight 100% cotton jersey.':fabric===fleece?'440 GSM fleece in 70% cotton, 30% polyester.':item.sku==='high-altitude'?'240 GSM vintage-wash 100% cotton jersey.':'';
+  const dimensions=(item.printArea||item.graphic)?.replace(' x ',' × ');
+  const ink=colour?(colour==='Black'?'White ':'Black '):'';
+  const size=dimensions?' ('+dimensions+' in)':'';
+  const artwork=item.photoDrop?'Photo print and white wordmark on the centre chest'+size+'.':item.frontMark?((item.frontMark==='3C logo'?'':ink)+item.frontMark+' on the centre chest.'):item.sku==='high-altitude'?'Reindeer graphic printed on the front'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Holiday scene printed on the front'+size+'.':dimensions?'Printed graphic measures '+dimensions+' inches.':'';
+  return [material,artwork].filter(Boolean).join(' ');
+ };
  function formatCaption(card,item){
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
@@ -422,7 +478,7 @@
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
   const buttons=opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
     const im=el('img');im.src=o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
-  const price=el('p','','retail-price');price.dataset.fashionPrice='';
+  const price=el('p','','retail-price');price.dataset.fashionPrice='';price.setAttribute('aria-live','polite');
   const sized=item.sku!=='cultivated-tote';
   const size=sized?el('select','','retail-size'):null;
   if(size){
@@ -441,23 +497,25 @@
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
   const previousLink=link('Previous item',{sku:previous.sku}), nextLink=link('Next item',{sku:next.sku});
+  const prevArrow=el('span','‹','retail-neighbor-arrow'), nextArrow=el('span','›','retail-neighbor-arrow');
+  prevArrow.setAttribute('aria-hidden','true');nextArrow.setAttribute('aria-hidden','true');
+  previousLink.prepend(prevArrow);nextLink.append(nextArrow);
   const keep=link('Keep shopping');keep.className='retail-keep';
-  actions.append(pay,remove);if(size)payment.append(size);payment.append(actions);
-  const more=el('div','','retail-product-more'), neighbors=el('nav','','retail-product-neighbors');
-  neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);more.append(neighbors,keep);
-  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h,price);
-  const fabric=fabricBySku.get(item.sku);
-  if(fabric)titleBlock.append(el('p',fabric,'retail-fabric'));
-  const measurement=graphicLabel(item);
-  const graphic=item.frontMark||measurement?el('p',measurement,'retail-description'):null;
-  details.append(titleBlock,...(graphic?[graphic]:[]),payment,choice,thumbs,message,more);row.append(media,details);panel.replaceChildren(row);
+  // Keep native link semantics and the visual tab order on browsers that skip plain links.
+  for(const action of [previousLink,nextLink,keep])action.tabIndex=0;
+  const specs=garmentSpecs(item);
+  const summary=el('div','','retail-product-purchase-summary'), neighbors=el('nav','','retail-product-neighbors');
+  neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
+  summary.append(price,neighbors);
+  actions.append(pay,remove,keep);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(summary,actions);
+  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);
+  const copy=productDescription(item);
+  const description=copy?el('p',copy,'retail-description'):null;
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
-   if(item.frontMark&&graphic){
-    const ink=item.frontMark==='3C logo'?'':' · '+(x.label==='Black'?'White ink':'Black ink');
-    graphic.textContent='Graphic: '+item.frontMark+' · Centre chest'+ink;
-   }
+   if(description)description.textContent=productDescription(item,x.label);
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
    if(item.photoDrop||item.basics){

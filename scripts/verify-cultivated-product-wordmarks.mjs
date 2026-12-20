@@ -112,11 +112,12 @@ for (const width of [390,1440]) test('Centered listing names and prices, dimensi
  assert.equal(await cards.getByText('Graphic size:',{exact:false}).count(),0);
  await page.locator('#snow-globe h2 a').click();
  assert.equal(await page.locator('.retail-product-info .retail-description').count(),1);
- assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Graphic size: 9.4 × 10.2 in (W × H)');
- assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt\s+\$80 CAD/);
+ assert.match(await page.locator('.retail-product-info .retail-description').innerText(),/Printed graphic measures 9[.]4 [x\u00d7] 10[.]2 inches[.]/);
+ assert.match(await page.locator('.retail-detail-title').innerText(),/Snow Globe T-Shirt/);
+ assert.equal(await page.locator('.retail-payment .retail-price').innerText(),'$80 CAD');
  assert.equal(await page.locator('.retail-detail-title').evaluate(n=>getComputedStyle(n).textAlign),'center');
  await page.goto(site+'/merch/cultivated/?product=cultivated-tis-the-season-tee');
- assert.equal(await page.locator('.retail-product-info .retail-description').innerText(),'Print area: 12 × 14 in (W × H)');
+ assert.match(await page.locator('.retail-product-info .retail-description').innerText(),/Holiday scene printed on the front [(]12 [x\u00d7] 14 in[)][.]/);
 },site+'/merch/cultivated/'));
 
 for (const width of [390,1278]) test('Annotated product controls and footer at '+width,()=>withFixture(async({page,gate})=>{
@@ -128,9 +129,12 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  const footer=page.locator('.shop-foot');
  const mid=r=>r.x+r.width/2, ai=await info.boundingBox(), ab=await buy.boundingBox(), af=await footer.boundingBox();
  const thumbBoxes=await Promise.all((await swatches.getByRole('button').all()).map(b=>b.boundingBox()));
- assert.ok(Math.abs(mid(ai)-mid(ab))<1 && ab.height<44);
+ const kb=await keep.boundingBox(), nb=await nav.boundingBox(), pb=await info.locator('[data-fashion-price]').boundingBox();
+ assert.ok(Math.abs(mid(ai)-(ab.x+kb.x+kb.width)/2)<1 && ab.height>=44);
+ assert.ok(Math.abs(ab.width-kb.width)<1&&Math.abs(ab.y-kb.y)<1&&ab.x+ab.width<=kb.x);
+ assert.ok(pb.x+pb.width<=nb.x+1&&pb.y<ab.y);
  assert.ok(Math.abs(mid(ai)-(thumbBoxes[0].x+thumbBoxes.at(-1).x+thumbBoxes.at(-1).width)/2)<1);
- assert.ok((await keep.boundingBox()).y>(await nav.boundingBox()).y);
+ assert.ok(kb.y>nb.y);
  assert.equal(await info.getByText(/Made to order|Free local pickup/).count(),0);
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
  assert.equal(await footer.locator('.retail-shipping-note').evaluate(n=>getComputedStyle(n).textAlign),'center');
@@ -138,6 +142,39 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  assert.ok(Math.abs(mid(af)-(footerLinks[0].x+footerLinks.at(-1).x+footerLinks.at(-1).width)/2)<1);
  assert.match(await previous.getAttribute('href'),/product=high-altitude/);
  assert.match(await next.getAttribute('href'),/product=cultivated-snowman-tee-alt/);
+ const controls=[info.getByLabel('Size',{exact:true}),info.locator('.retail-size-guide summary'),previous,next,buy,keep];
+ await controls[0].focus();
+ for(const [i,control] of controls.entries()){
+  if(i)await page.keyboard.press('Tab');
+  assert.equal(await control.evaluate(el=>document.activeElement===el),true);
+ }
+ for(let i=controls.length-2;i>=0;i--){
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await controls[i].evaluate(el=>document.activeElement===el),true);
+ }
+ await page.keyboard.press('Tab');
+ await page.keyboard.press('Enter');
+ assert.equal(await info.locator('.retail-size-guide').getAttribute('open'),'');
+ const guide=info.locator('.retail-size-guide');
+ const guideSummary=guide.locator('summary');
+ const table=guide.locator('table');
+ await table.evaluate(el=>{el.tabIndex=-1;el.focus();});
+ await page.keyboard.press('Escape');
+ assert.equal(await guide.getAttribute('open'),null);
+ assert.equal(await guideSummary.evaluate(el=>document.activeElement===el),true);
+ await guideSummary.press('Space');
+ assert.equal(await guide.getAttribute('open'),'');
+ await guideSummary.press('Space');
+ assert.equal(await guide.getAttribute('open'),null);
+ await guideSummary.press('Enter');
+ await footer.locator('[data-subscribe]').click();
+ const dialog=page.locator('#cultivated-subscribe');
+ assert.equal(await dialog.getAttribute('open'),'');
+ await page.keyboard.press('Escape');
+ assert.equal(await dialog.getAttribute('open'),null);
+ assert.equal(await guide.getAttribute('open'),'');
+ await guideSummary.press('Escape');
+ assert.equal(await guide.getAttribute('open'),null);
  await next.click();await page.getByRole('heading',{name:/T-Shirt Alt/}).waitFor();
  await page.getByRole('link',{name:'Previous item',exact:true}).click();await page.getByRole('heading',{name:/Do You Wanna Build A Snowman/}).waitFor();
  await page.getByRole('link',{name:'Keep shopping',exact:true}).click();
@@ -145,6 +182,18 @@ for (const width of [390,1278]) test('Annotated product controls and footer at '
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 },site+'/merch/cultivated/?product=cultivated-snowman-tee'));
+
+for(const width of [741,768,1024,1278,1280,1440])test('Longest displayed price and both links stay on one desktop row at '+width,()=>withFixture(async({page,gate})=>{
+ gate.wave.release(true);
+ await page.setViewportSize({width,height:900});
+ const info=page.locator('.retail-product-info'), price=info.locator('[data-fashion-price]');
+ await price.waitFor();
+ assert.equal(await price.textContent(),'$69.69 CAD');
+ const links=info.getByRole('navigation',{name:'Browse products'}).getByRole('link');
+ const [p,prev,next]=await Promise.all([price.boundingBox(),links.nth(0).boundingBox(),links.nth(1).boundingBox()]);
+ assert.ok(p.x+p.width<=prev.x+1&&prev.x+prev.width<=next.x+1);
+ for(const link of [prev,next])assert.ok(link.y<p.y+p.height&&link.y+link.height>p.y);
+},site+'/merch/cultivated/?product=cultivated-tis-the-season-tee'));
 
 for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>withFixture(async({page,gate})=>{
  gate.wave.release(true);
@@ -154,7 +203,9 @@ for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>with
  assert.equal(await page.getByRole('heading',{name:/More Holiday/}).count(),0);
  assert.equal(await page.getByRole('heading',{name:/^Holiday/}).count(),1);
  assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
- assert.deepEqual(await nav.getByRole('link').allTextContents(),['Shop','All Products','Subscribe']);
+ const sharedLinks=['Shop','All Products','Subscribe','FAQ'];
+ assert.deepEqual(await nav.getByRole('link').allTextContents(),sharedLinks);
+ assert.equal(await nav.getByRole('link',{name:'FAQ',exact:true}).getAttribute('href'),'/merch/cultivated/faq/');
  assert.match(await nav.getByRole('link',{name:'Subscribe'}).getAttribute('href'),/^https:\/\/mailchi\.mp\//);
  assert.match(await note.innerText(),/Free Ontario shipping on eligible orders over CA\$350/);
  const [f,n,s]=await Promise.all([footer.boundingBox(),nav.boundingBox(),note.boundingBox()]);
@@ -163,7 +214,9 @@ for (const width of [320,390,1440]) test('Shop footer layout at '+width,()=>with
  assert.equal(await note.evaluate(n=>getComputedStyle(n).textAlign),'center');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await nav.getByRole('link',{name:'All Products'}).click();
- assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),true);
+ assert.equal(await footer.locator('.retail-footer-tagline').isVisible(),false);
+ assert.deepEqual(await nav.getByRole('link').allTextContents(),sharedLinks);
+ assert.equal(await nav.evaluate(n=>n.previousElementSibling.className),'retail-shipping-note');
  await nav.getByRole('link',{name:'Shop',exact:true}).click();
  assert.equal(await nav.evaluate(n=>n.nextElementSibling.className),'retail-shipping-note');
 },site+'/merch/cultivated/'));
@@ -242,21 +295,21 @@ for (const width of [320,390,1440]) test('Verified fabric and scoped navy prices
   ['cultivated-uzi-jt-hoodie',/440 GSM.*70% cotton, 30% polyester/],
   ['cultivated-tis-the-season-tee',/280 GSM.*100% cotton jersey/],
   ['cultivated-dear-santa-letter-tee',/280 GSM.*100% cotton jersey/],
-  ['high-altitude',/240 GSM.*100% cotton jersey.*vintage wash/],
+  ['high-altitude',/240 GSM.*vintage-wash.*100% cotton jersey/],
   ['cultivated-wordmark-t-shirt',/280 GSM.*100% cotton jersey/],
   ['cultivated-3c-logo-t-shirt',/280 GSM.*100% cotton jersey/],
   ['cultivated-wordmark-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
   ['cultivated-3c-logo-hooded-sweater',/440 GSM.*70% cotton, 30% polyester/],
   ['cultivated-wordmark-sweater',null],
-  ['cultivated-tote',/310 GSM \(11 oz\).*100% natural cotton canvas/]
+  ['cultivated-tote',/310 GSM.*100% natural cotton canvas/]
  ];
  for(const [sku,expected] of variants){
   await page.goto(browse+'?product='+sku);
-  await row('.retail-detail-title .retail-price').waitFor();
-  assert.equal(await ink('.retail-detail-title .retail-price'),navy);
-  const spec=page.locator('.retail-detail-title .retail-price + .retail-fabric');
+  await row('.retail-payment .retail-price').waitFor();
+  assert.equal(await ink('.retail-payment .retail-price'),navy);
+  const spec=page.locator('.retail-product-info > .retail-description');
   if(expected)assert.match(await spec.innerText(),expected);
-  else assert.equal(await spec.count(),0);
+  else assert.doesNotMatch(await spec.innerText(),/GSM|fleece|fabric/i);
   if(sku.startsWith('cultivated-wordmark-')&&expected){
    await page.getByRole('button',{name:/^(Ivory|White)$/}).click();
    assert.match(await spec.innerText(),expected);
@@ -324,8 +377,8 @@ for(const width of [320,390,620,740]) test('Mobile detail image and existing typ
  const hero=page.locator('.retail-hero img');
  await hero.waitFor({state:'visible'});
  const specs=page.locator('.retail-description');
- assert.match(await page.locator('.retail-fabric').innerText(),/280 GSM.*100% cotton jersey/);
- assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · White ink');
+ assert.match(await specs.innerText(),/280 GSM.*100% cotton jersey/);
+ assert.match(await specs.innerText(),/White CULTIVATED® wordmark on the centre chest\./);
  const metrics=await hero.evaluate(img=>{
   const box=img.getBoundingClientRect(), details=document.querySelector('.retail-product-info').getBoundingClientRect();
   const title=getComputedStyle(document.querySelector('.retail-product-info h1'));
@@ -339,9 +392,9 @@ for(const width of [320,390,620,740]) test('Mobile detail image and existing typ
  assert.equal(metrics.font,'system-ui, sans-serif');
  assert.equal(metrics.weight,'680');
  await page.getByRole('button',{name:'White',exact:true}).click();
- assert.equal(await specs.innerText(),'Graphic: CULTIVATED® wordmark · Centre chest · Black ink');
+ assert.match(await specs.innerText(),/Black CULTIVATED® wordmark on the centre chest\./);
  await page.goto(site+'/merch/cultivated/?product=cultivated-uzi-jt-t-shirt');
- assert.match(await page.locator('.retail-description').innerText(),/5 × 6\.24 in/);
+ assert.match(await page.locator('.retail-description').innerText(),/5 [x\u00d7] 6[.]24 in/);
 }));
 
 for(const [sku,alternate] of [['cultivated-3c-logo-t-shirt','White'],['cultivated-3c-logo-hooded-sweater','Ivory']]){
@@ -350,11 +403,13 @@ for(const [sku,alternate] of [['cultivated-3c-logo-t-shirt','White'],['cultivate
   await page.goto(site+'/merch/cultivated/?product='+sku);
   const specs=page.locator('.retail-description');
   await specs.waitFor();
-  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  assert.match(await specs.innerText(),/3C logo on the centre chest\./);
+  assert.doesNotMatch(await specs.innerText(),/(?:black|white) 3C logo/i);
   const hero=page.locator('.retail-hero img');
   const black=await hero.getAttribute('src');
   await page.getByRole('button',{name:alternate,exact:true}).click();
-  assert.equal(await specs.innerText(),'Graphic: 3C logo \u00b7 Centre chest');
+  assert.match(await specs.innerText(),/3C logo on the centre chest\./);
+  assert.doesNotMatch(await specs.innerText(),/(?:black|white) 3C logo/i);
   assert.notEqual(await hero.getAttribute('src'),black);
  }));
 }
