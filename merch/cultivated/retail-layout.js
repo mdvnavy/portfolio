@@ -477,7 +477,7 @@
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
   const buttons=opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
-    const im=el('img');im.src=o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
+    const im=el('img');im.src=item.sku==='cultivated-tis-the-season-tee'?(o.label==='Black'?'tis-the-season-transparent.webp':o.label==='White'?'tis-the-season-white-thumbnail.png':o.src):o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
   const price=el('p','','retail-price');price.dataset.fashionPrice='';price.setAttribute('aria-live','polite');
   const sized=item.sku!=='cultivated-tote';
   const size=sized?el('select','','retail-size'):null;
