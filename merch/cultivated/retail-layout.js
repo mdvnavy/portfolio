@@ -283,12 +283,15 @@
   const gbShortfall=()=>country.value==='GB'&&gbMinimum()?Math.max(0,gbMinimum()-subtotal()):0;
   const blockedByMinimum=()=>country.value==='GB'&&(!gbMinimum()||gbShortfall()>0);
   const approvedDestination=()=>marketRegionAllowed(country.value,region.value);
-  const currentQuote=()=>!quotePaused()&&approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
+  const supportsCart=(skus,cap)=>{const rows=items();return Array.isArray(skus)&&Number.isSafeInteger(cap)&&cap>0&&rows.length>0&&rows.reduce((sum,x)=>sum+x.quantity,0)<=cap&&rows.every(x=>skus.includes(x.sku));};
+  const carrierCartSupported=()=>supportsCart(config?.carrierSkus,config?.carrierMaxItems);
+  const legacyCartSupported=()=>supportsCart(config?.skus,config?.maxItems);
+  const currentQuote=()=>carrierCartSupported()&&!quotePaused()&&approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
   function invalidate(){quote=null;pending=false;pendingKey=null;++sequence;clearTimeout(expiryTimer);quoteNote.textContent='';}
   country.onchange=()=>{updateRegions();invalidate();refresh();};
   addressBox.addEventListener('input',e=>{if(e.target!==country){invalidate();refresh();}});
   quoteButton.onclick=async()=>{
-   if(!requiresQuote()||quotePaused()||!approvedDestination()||blockedByMinimum()||pending||!form.reportValidity())return;
+   if(!requiresQuote()||!carrierCartSupported()||quotePaused()||!approvedDestination()||blockedByMinimum()||pending||!form.reportValidity())return;
    const key=fingerprint(), generation=++sequence;quote=null;pending=true;pendingKey=key;refresh();quoteNote.textContent='Getting a shipping quote.';
    try{
     const res=await fetch(endpoint+'/quote',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({items:items(),shippingAddress:destination()}),signal:AbortSignal.timeout(12000)});
@@ -322,24 +325,24 @@
    if((quote&&quote.key!==fingerprint())||(pendingKey&&pendingKey!==fingerprint()))invalidate();
    const rated=shipping&&requiresQuote();
    countryLabel.hidden=regionLabel.hidden=!expanded();regionLabel.hidden=!expanded()||country.value==='GB';country.disabled=!expanded();region.disabled=!expanded()||country.value==='GB';
-   if(rated&&blockedByMinimum()&&(quote||pending))invalidate();
-   quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||blockedByMinimum()||(rated&&(!approvedDestination()||quotePaused()));
+   if(rated&&(!carrierCartSupported()||blockedByMinimum())&&(quote||pending))invalidate();
+   quoteButton.hidden=quoteNote.hidden=!rated;quoteButton.disabled=pending||busy||!carrierCartSupported()||blockedByMinimum()||(rated&&(!approvedDestination()||quotePaused()));
+   if(quoteNote.dataset.carrierIneligible==='true'){quoteNote.textContent='';delete quoteNote.dataset.carrierIneligible;}
    if(quoteNote.dataset.marketPause==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketPause;}
    if(rated&&quotePaused()){quoteNote.dataset.marketPause='true';quoteNote.textContent='Tracked shipping is temporarily unavailable. Try again later or choose free pickup.';}
    if(quoteNote.dataset.marketMinimum==='true'){quoteNote.textContent='';delete quoteNote.dataset.marketMinimum;}
    if(rated&&country.value==='GB'&&blockedByMinimum()){quoteNote.dataset.marketMinimum='true';quoteNote.textContent=gbMinimum()?'UK shipping requires at least '+currency.format(gbMinimum()/100)+' CAD in merchandise after discounts, before shipping and taxes. Add '+currency.format(gbShortfall()/100)+' CAD to request a quote.':'UK shipping is not available for this cart.';}
+   if(rated&&!carrierCartSupported()){quoteNote.dataset.carrierIneligible='true';quoteNote.textContent='Tracked shipping is not available for this item selection or quantity. Try a different cart or choose free pickup if available.';}
    shipNote.textContent=rated?(country.value!=='CA'&&currentQuote()?.dutyResponsibility==='recipient_on_delivery'?'Import duties, taxes and brokerage are not included. The recipient may owe them on delivery.':'Carrier transit begins after production.'):'Tracked shipping within Ontario. Orders are made to order; carrier transit starts after production.';
    const verifiedTax=rated?currentQuote()?.taxCents:0;
    if(verifiedTax>0){taxAmount.textContent=currency.format(verifiedTax/100)+' CAD';if(!taxLine.isConnected)total.before(taxLine);}else taxLine.remove();
-   amount.textContent=rated&&quotePaused()?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':currency.format((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0))/100)+' CAD';
-   submit.disabled=busy||!ready||!deliverySelected()||(shipping&&requiresQuote()&&!currentQuote());
+   amount.textContent=rated&&(!carrierCartSupported()||quotePaused())?'Shipping quote unavailable':rated&&blockedByMinimum()?'Minimum not met':rated&&!currentQuote()?'Get a shipping quote':currency.format((rated?currentQuote().totalCents:goods+(shipping?shippingFee:0))/100)+' CAD';
+   submit.disabled=busy||!ready||!deliverySelected()||(shipping&&(rated?!currentQuote():!legacyCartSupported()));
   }
   function refreshOptions(){
    if(config){
-    const rows=items(), count=rows.reduce((sum,x)=>sum+x.quantity,0);
-    const supports=(skus,cap)=>Array.isArray(skus)&&Number.isInteger(cap)&&count<=cap&&rows.every(x=>skus.includes(x.sku));
-    pickup.disabled=config.pickup!==true||!supports(config.pickupSkus,config.pickupMaxItems);
-    ship.disabled=config.shipping!==true||!supports(config.skus,config.maxItems);
+    pickup.disabled=config.pickup!==true||!supportsCart(config.pickupSkus,config.pickupMaxItems);
+    ship.disabled=config.shipping!==true||(!legacyCartSupported()&&!(expanded()&&carrierCartSupported()));
     ready=!pickup.disabled||!ship.disabled;
     if(ready){
      if(!deliverySelected())method.value=pickup.disabled?'ship':'pickup';
@@ -370,7 +373,7 @@
   })();
   form.onsubmit=async e=>{
    e.preventDefault();
-   if(!ready||busy||!deliverySelected()||!form.reportValidity()||(method.value==='ship'&&requiresQuote()&&!currentQuote()))return;
+   if(!ready||busy||!deliverySelected()||!form.reportValidity()||(method.value==='ship'&&(requiresQuote()?!currentQuote():!legacyCartSupported())))return;
    const fulfillment=method.value, data={items:items(),fulfillment};
    if(fulfillment==='ship'){
     data.shippingAddress=expanded()?destination():{...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value])),province:'ON',country:'CA'};

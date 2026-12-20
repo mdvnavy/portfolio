@@ -281,7 +281,7 @@
 }
 
 .retail-quantity{display:grid;grid-template-columns:44px minmax(16px,1fr) 44px;align-items:center;text-align:center;font:700 12px/1.4 var(--retail-mono)}
-.retail-quantity button{min-width:44px;min-height:44px;border:0;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.retail-quantity button{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .retail-quantity button:disabled{opacity:.42;cursor:default}
 .retail-quantity button:focus-visible{outline:2px solid var(--retail-accent);outline-offset:-3px}
 
