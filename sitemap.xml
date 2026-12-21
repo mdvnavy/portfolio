@@ -5,4 +5,8 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- Product index pilot -->
+  <url><loc>https://cultivatedco.ca/merch/cultivated/products/wordmark-tee/</loc></url>
+  <url><loc>https://cultivatedco.ca/merch/cultivated/products/canvas-tote/</loc></url>
+  <!-- End product index pilot -->
 </urlset>
