@@ -34,6 +34,24 @@ async function test(browser,width){
  const retry=p.getByRole('button',{name:'Try again'});await retry.waitFor();
  assert.equal(await add().isDisabled(),true);offline=false;await retry.press('Enter');await waitAdd();
  assert.equal(await p.locator('.retail-price').innerText(),'$35 CAD');
+ // Exercise canonical product links and full-page history before adding to cart.
+ await p.goto(base);
+ for(const [id,slug,price] of [
+  ['basics-wordmark-t-shirt','wordmark-tee','$85 CAD'],
+  ['cultivated-tote','canvas-tote','$35 CAD'],
+ ]){
+  const url=base+'products/'+slug+'/';
+  await p.locator('#'+id+' h2 a').click();await p.waitForURL(url);
+  await waitAdd();
+  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url);
+  assert.equal(await p.locator('.retail-price:visible').innerText(),price);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' clipped');
+  await p.reload();await waitAdd();
+  await p.goBack();await p.waitForURL(base);
+  await p.goForward();await p.waitForURL(url);await waitAdd();
+  await p.goBack();await p.waitForURL(base);
+ }
+ await p.goto(base+'products/canvas-tote/');await waitAdd();
  await add().press('Enter');
  await p.getByRole('button',{name:'Jingle Bells',exact:true}).click();await waitAdd();
  assert.equal(await p.locator('.retail-price').innerText(),'$45 CAD');

@@ -25,10 +25,11 @@ for (const [locale, path] of Object.entries(files)) {
     if (base) assert.equal(withoutIndexMetadata(doc), withoutIndexMetadata(nl(old(path))), 'Only canonical/alternate/robots metadata may change; all visible copy, links, styles and scripts must match');
   });
 }
-test('sitemap lists the canonical public shop and only the two public FAQ pages', () => {
+test('sitemap keeps the canonical public shop and both public FAQs', () => {
   const sitemap = nl(read('sitemap.xml'));
   const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.deepEqual(entries, [shop, ...Object.values(urls)]);
+  const shopAndFaq = entries.filter(url => url === shop || url.startsWith(shop + 'faq/'));
+  assert.deepEqual(shopAndFaq, [shop, ...Object.values(urls)]);
   if (base) assert.equal(sitemap.replace(/  <url>\n    <loc>https:\/\/cultivatedco\.ca\/merch\/cultivated\/faq\/(?:fr\/)?<\/loc>\n  <\/url>\n/g, ''), nl(old('sitemap.xml')), 'Only the two public FAQ locs may be added');
   assert.match(nl(read('robots.txt')), /^Sitemap: https:\/\/cultivatedco\.ca\/sitemap\.xml$/m);
   if (base) assert.equal(nl(read('robots.txt')), nl(old('robots.txt')));

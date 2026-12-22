@@ -4,11 +4,13 @@
  const grid=page?.querySelector('[data-standard-grid]'), panel=page?.querySelector('[data-immersive-product]'), index=page?.querySelector('[data-immersive-index]');
  const nav=page?.querySelector('.retail-nav'), mini=page?.querySelector('.retail-mini'), products=window.merchCollection?.products;
  if(!grid||!panel||!index||!nav||!products)return;
+ const pilot=window.cultivatedIndexPilot;
+ const pilotPage=pilot?.skuAt(location.pathname);
  const launch=[
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-crewneck',card:'photo-crewneck',graphic:'5 × 6.24',cents:10500,photoDrop:true,choice:'Made to order.'},
   {sku:'cultivated-uzi-jt-hoodie',card:'photo-hoodie',graphic:'5 × 6.24',cents:12500,photoDrop:true,choice:'Made to order.'},
-  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:8500,basics:true,frontMark:'CULTIVATED® wordmark'},
+  {sku:'cultivated-wordmark-t-shirt',card:'basics-wordmark-t-shirt',cents:pilot?.facts('cultivated-wordmark-t-shirt',products['cultivated-wordmark-t-shirt']).options[0].cents??8500,basics:true,frontMark:'CULTIVATED® wordmark'},
   {sku:'cultivated-wordmark-sweater',card:'basics-wordmark-sweater',cents:10500,basics:true,frontMark:'CULTIVATED® wordmark'},
   {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true,frontMark:'CULTIVATED® wordmark'},
   {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true,frontMark:'3C logo'},
@@ -126,7 +128,7 @@
  // Tote: Ecorite 2024 Showcase, style B9510. Product copy uses the approved catalog, not supplier copy.
  const productDescription=(item,colour)=>{
   const fabric=fabricBySku.get(item.sku);
-  if(item.sku==='cultivated-tote')return '310 GSM 100% natural cotton canvas. Measures 18 × 16 × 6 inches, excluding handles.';
+  const indexed=pilot?.facts(item.sku,products[item.sku],colour); if(indexed)return indexed.description;
   const material=fabric===urban?'280 GSM heavyweight 100% cotton jersey.':fabric===fleece?'440 GSM fleece in 70% cotton, 30% polyester.':item.sku==='high-altitude'?'240 GSM vintage-wash 100% cotton jersey.':'';
   const dimensions=(item.printArea||item.graphic)?.replace(' x ',' × ');
   const ink=colour?(colour==='Black'?'White ':'Black '):'';
@@ -142,7 +144,8 @@
  }
 
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
-  if(sku)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
+  const path=pilot?.path(sku); if(pilotPage||path)url.pathname=path||pilot.base;
+  if(sku&&!path)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
  const storage='cultivated-stock-cart-v1', pickupLimit=20, lineLimit=10, sizes=['S','M','L','XL','2XL'];
  // Keep known release lines in storage even before their release loader runs.
@@ -534,6 +537,7 @@
   const media=card.querySelector('.media-trigger'), title=card.querySelector('.detail-trigger');
   if(media){const a=link('',{sku:item.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+products[item.sku].name);media.replaceWith(a);}
   if(title){const a=link(products[item.sku].name,{sku:item.sku});a.className='retail-product-link';title.replaceWith(a);}
+  if(pilot?.path(item.sku))for(const a of card.querySelectorAll('.retail-media-link,.retail-product-link'))a.href=route({sku:item.sku});
   formatCaption(card,item);
  }
  const foot=page.querySelector('.retail-foot-nav'), shippingNote=page.querySelector('.retail-shipping-note');foot.hidden=false;
@@ -584,7 +588,7 @@
   const returned=q.get('checkout')||q.get('shipping');
   orderStatus.hidden=returned!=='complete'&&returned!=='cancelled';
   orderStatus.textContent=returned==='complete'?'Back from Stripe. Check your payment confirmation before placing another order.':returned==='cancelled'?'Checkout was canceled. Your cart is still here.':'';
-  const item=bySku.get(q.get('product')),all=!item&&q.get('view')==='all',cartView=!item&&q.get('view')==='cart';
+  const item=bySku.get(pilotPage||q.get('product')),all=!item&&q.get('view')==='all',cartView=!item&&q.get('view')==='cart';
   grid.hidden=!!item||all||cartView;panel.hidden=!item&&!cartView;index.hidden=!all;nav.hidden=false;
   page.dataset.retailRoute=item?'product':all?'all':cartView?'cart':'shop';
   if(page.dataset.retailRoute==='shop'){
@@ -608,6 +612,7 @@
   if(focus){window.scrollTo(0,0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(new URL(a.href).pathname!==location.pathname)return;
   e.preventDefault();history.pushState({},'',a.href);show(true);
  });
  window.addEventListener('popstate',()=>show(true));

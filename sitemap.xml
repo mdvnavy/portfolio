@@ -11,4 +11,8 @@
   <url>
     <loc>https://cultivatedco.ca/merch/cultivated/faq/fr/</loc>
   </url>
+  <!-- Product index pilot -->
+  <url><loc>https://cultivatedco.ca/merch/cultivated/products/wordmark-tee/</loc></url>
+  <url><loc>https://cultivatedco.ca/merch/cultivated/products/canvas-tote/</loc></url>
+  <!-- End product index pilot -->
 </urlset>
