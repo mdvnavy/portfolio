@@ -19,6 +19,12 @@ test('generated PDPs match the live retail shell and catalogue source',()=>{
   assert.ok(html.includes('data-standard-grid hidden'));assert.match(html,/<section data-immersive-product><div class="retail-product"/);
  }
 });
+test('the combined sitemap preserves both FAQs and adds exactly two public product URLs',()=>{
+ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.deepEqual(urls,[
+  base,base+'faq/',base+'faq/fr/',base+'products/wordmark-tee/',base+'products/canvas-tote/',
+ ].map(path=>origin+path));
+});
 test('pageview stays origin/privacy scoped and sends the same aggregate-only request once',()=>{
  for(const [o,path,gpc,dnt,count] of [
   [origin,base,false,'0',1],[origin,base+'products/wordmark-tee/',false,'0',1],
