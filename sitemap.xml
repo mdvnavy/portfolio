@@ -5,4 +5,10 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://cultivatedco.ca/merch/cultivated/faq/</loc>
+  </url>
+  <url>
+    <loc>https://cultivatedco.ca/merch/cultivated/faq/fr/</loc>
+  </url>
 </urlset>
