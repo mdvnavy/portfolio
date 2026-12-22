@@ -13,31 +13,24 @@
   {sku:'cultivated-wordmark-hooded-sweater',card:'basics-wordmark-hooded-sweater',cents:12500,basics:true,frontMark:'CULTIVATED® wordmark'},
   {sku:'cultivated-3c-logo-t-shirt',card:'basics-3c-logo-t-shirt',cents:8500,basics:true,frontMark:'3C logo'},
   {sku:'cultivated-3c-logo-hooded-sweater',card:'basics-3c-logo-hooded-sweater',cents:12500,basics:true,frontMark:'3C logo'},
-  {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,action:'[data-holiday-tee-action]',choice:'Made to order.'},
-  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,action:'[data-preorder-sku="cultivated-tote"]',choice:''},
-  {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,action:'[data-high-altitude-action]',choice:'Made to order.'}
+  {sku:'cultivated-tis-the-season-tee',card:'tis-the-season',printArea:'12 × 14',cents:6969,choice:'Made to order.'},
+  {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,choice:''},
+  {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,choice:'Made to order.'}
  ];
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const snowman=[
-  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/5kQ9ATbRq3xD33k4ub8og0f'},
-  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',hostedCheckout:'https://buy.stripe.com/14A6oH9Ji0lravM2m38og0g'}
+  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',catalogWave:true},
+  {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',catalogWave:true}
  ].map(x=>({...x,cents:8000,choice:'Made to order.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v='+'snowman-locked-ab-1'}));
- // Dec 6 wave, Monday Dec 7 release: hostedCheckout stays empty until the Stripe
- // payment links for these two products exist. loadDec06 validates both links
- // before promoting the cards, so with either link missing it does nothing and
- // both tees remain Coming Soon.
+ // Published holiday tees use the regular catalog and cart.
  const dec06=[
-  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'CULTIVATED® On Ice T-Shirt',graphic:'11.2 × 5.7',hostedCheckout:'https://buy.stripe.com/3cI8wP08I4BH7jAbWD8og0h'},
-  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'CULTIVATED® Snow Globe T-Shirt',graphic:'9.4 × 10.2',hostedCheckout:'https://buy.stripe.com/eVq28rg7G0lrdHY1hZ8og0i'}
+  {sku:'cultivated-on-ice-tee',card:'ice-skater',name:'CULTIVATED® On Ice T-Shirt',graphic:'11.2 × 5.7',catalogWave:true},
+  {sku:'cultivated-snow-globe-tee',card:'snow-globe',name:'CULTIVATED® Snow Globe T-Shirt',graphic:'9.4 × 10.2',catalogWave:true}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
- // Dec 8 wave, Tuesday Dec 8 release: same gate as the Dec 6 wave.
- // loadDec08 validates both Stripe payment links before promoting the
- // cards, so with either link missing it does nothing and both tees
- // remain Coming Soon.
  const dec08=[
-  {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'CULTIVATED® Santa Shush T-Shirt',graphic:'9.8 × 14.0',hostedCheckout:'https://buy.stripe.com/eVq28rf3C6JP33k4ub8og0j'},
-  {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',hostedCheckout:'https://buy.stripe.com/aFa5kD1cM4BH1Zg6Cj8og0k'}
+  {sku:'cultivated-santa-shush-tee',card:'santa-shush-card',name:'CULTIVATED® Santa Shush T-Shirt',graphic:'9.8 × 14.0',catalogWave:true},
+  {sku:'cultivated-dear-santa-letter-tee',card:'dear-santa-letter',name:'CULTIVATED® Dear Santa Letter T-Shirt',graphic:'10.2 × 14.0',catalogWave:true}
  ].map(x=>({...x,cents:8000,choice:'Confirm size and colour at checkout.'}));
  const wholeCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:0});
  const fractionalCurrency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});
@@ -50,10 +43,10 @@
   return m==='CA'&&Array.isArray(excluded)&&excluded.every(r=>canadianRegions.includes(r))&&canadianRegions.some(r=>r!=='ON'&&!excluded.includes(r)&&(r!=='QC'||cfg.carrierQuebecEnabled===true));
  });
  const carrierItemEligible=(cfg,sku)=>cfg?.shipping===true&&hasCarrierMarket(cfg)&&Number.isSafeInteger(cfg.carrierMaxItems)&&cfg.carrierMaxItems>0&&Array.isArray(cfg.carrierSkus)&&cfg.carrierSkus.includes(sku);
- const optionList=(d,p)=>d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.hostedCheckout?snowmanOptions(d):p.designVariants
+ const optionList=(d,p)=>d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.catalogWave?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
-    ?p.colorMockups.filter(v=>v.preorder===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
+    ?p.colorMockups.filter(v=>v.orderable===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  function keepTeeTogether(node){
@@ -151,7 +144,6 @@
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
   if(sku)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
- function actionUrl(raw){try{const u=new URL(raw);return u.origin==='https://buy.stripe.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[A-Za-z0-9]+$/.test(u.pathname)&&!u.pathname.toLowerCase().startsWith('/test')?u.href:'';}catch{return '';}}
  const storage='cultivated-stock-cart-v1', pickupLimit=20, lineLimit=10, sizes=['S','M','L','XL','2XL'];
  // Keep known release lines in storage even before their release loader runs.
  // Loaders register on link and card validation alone, never on image loads,
@@ -171,54 +163,22 @@
  let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
- const releaseCache=new Map();
- const teeEndpoints={'cultivated-tis-the-season-tee':'merch-holiday-tee','high-altitude':'merch-high-altitude'};
- const releaseOrigin='https://bashsystems.net/api/';
- const nap=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- async function readRelease(endpoint){
-  const now=Date.now(), cached=releaseCache.get(endpoint);
-  if(cached&&now<cached.expires)return cached.pending;
-  const record={expires:now+64000};
-  record.pending=(async()=>{
-   for(let attempt=0;attempt<2;attempt++){
-    const ac=new AbortController();
-    const timer=setTimeout(()=>ac.abort(),30000);
-    try{
-     const r=await fetch(releaseOrigin+endpoint+(attempt?'?retry='+Date.now():''),{credentials:'omit',cache:'no-store',signal:ac.signal});
-     if(!r.ok)throw new Error('HTTP '+r.status);
-     const json=await r.json();
-     if(typeof json?.open!=='boolean')throw new Error('Unexpected release data');
-     record.expires=Date.now()+15000;
-     return json;
-    }catch{if(attempt===0)await nap(250);}
-    finally{clearTimeout(timer);}
-   }
-   releaseCache.delete(endpoint);
-   return undefined;
-  })();
-  releaseCache.set(endpoint,record);return record.pending;
- }
- async function checkout(d,x){
-  if(!validHost())return {url:'',temporary:false};
-  if(d.hostedCheckout)return {url:actionUrl(d.hostedCheckout),temporary:false};
-  const graphic=x.checkoutDesign,tee=teeEndpoints[d.sku];
-  const release=await readRelease(graphic?'merch-graphic-totes':tee||'merch-release');
-  if(!release)return {url:'',temporary:true};
-  if(release.open!==true)return {url:'',temporary:false};
-  const item=graphic?release.items?.[graphic]:tee?release:release.items?.[d.sku];
-  const scopeOK=graphic||tee&&item?.sku===d.sku||!tee&&release.scope==='cultivated-tote';
-  const url=scopeOK&&item?.cents===x.cents&&item.currency==='cad'&&item.fulfillment==='pickup'?actionUrl(item.checkout):'';
-  return {url,temporary:false};
- }
- function availability(node,result,retry){
-  node.replaceChildren();
-  if(!result.url){
-   node.textContent=result.temporary?'Couldn’t check availability. ':'Pre-order unavailable';
-   if(result.temporary){
-    const b=el('button','Try again','retail-retry');b.type='button';b.onclick=retry;node.append(b);
-   }
-  }
-  node.hidden=!!result.url;
+ const orderEndpoint='https://bashsystems.net/api/cultivated-shipping';
+ let readiness;
+ function orderAvailability(){
+  if(!validHost())return Promise.resolve(undefined);
+  if(readiness&&Date.now()<readiness.expires)return readiness.promise;
+  const current={expires:Infinity};
+  readiness=current;
+  current.promise=fetch(orderEndpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)})
+   .then(async reply=>{
+    if(!reply.ok)throw Error('Ordering status unavailable');
+    const cfg=await reply.json();
+    if(typeof cfg?.pickup!=='boolean'||typeof cfg?.shipping!=='boolean')throw Error('Unexpected ordering status');
+    current.expires=Date.now()+15000;
+    return cfg;
+   }).catch(()=>{if(readiness===current)readiness=undefined;return undefined;});
+  return current.promise;
  }
  function syncCart(){
   try{localStorage.setItem(storage,JSON.stringify(cart));}catch{}
@@ -294,7 +254,7 @@
   return h;
  }
  function mountCartCheckout(container,items,subtotal,active,setCheckoutBusy){
-   const endpoint='https://bashsystems.net/api/cultivated-shipping';
+   const endpoint=orderEndpoint;
   const form=el('form','','retail-checkout'), method=el('select'), group=el('label','Delivery method');
   const pickup=el('option','Free Pickup'), ship=el('option',subtotal()>35000?'Ontario Shipping (free)':'Ontario Shipping (CA$30)');
   pickup.value='pickup';ship.value='ship';pickup.disabled=true;ship.disabled=true;
@@ -517,17 +477,15 @@
    hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=formatCents(x.cents)+' CAD';
    if(description)description.textContent=productDescription(item,x.label);
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-   message.hidden=false;message.textContent='Checking pre-order availability…';available=false;updateAction();
-   if(item.photoDrop||item.basics){
-    let cfg=null;
-    try { const reply=await fetch(releaseOrigin+'cultivated-shipping',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)}); if(reply.ok) cfg=await reply.json(); } catch {}
-    if(token!==serial)return;
-    available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
-    updateAction(); message.hidden=available; if(!available)message.textContent='Not available to order yet.'; return;
+   message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
+   const cfg=await orderAvailability();
+   if(token!==serial)return;
+   available=!!(cfg&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
+   updateAction();message.hidden=available;
+   if(!available){
+    message.textContent=cfg?'Not available to order.':'Couldn’t check order availability. ';
+    if(!cfg){const retry=el('button','Try again','retail-retry');retry.type='button';retry.onclick=()=>select(i);message.append(retry);}
    }
-   const result=await checkout(item,x);if(token!==serial)return;
-   available=!!result.url;updateAction();
-   availability(message,result,()=>select(i));
   }
   cleanup=()=>{serial++;};
   select(0);
@@ -611,7 +569,7 @@
    if(!image||!choice)continue;
    // The catalog strip clones just the img, so its approved default art stays intact.
    const picture=el('picture'),source=el('source'),defaultAlt=image.alt;
-   if(item.hostedCheckout)image.dataset.shopWave='';
+   if(item.catalogWave)image.dataset.shopWave='';
    source.srcset=choice.src;source.type='image/webp';
    image.before(picture);picture.append(source,image);
    image.alt=product.name+' in '+choice.label;
@@ -655,8 +613,6 @@
  window.addEventListener('popstate',()=>show(true));
  async function loadSnowman(){
   if(!validHost())return;
-  const links=snowman.map(d=>actionUrl(d.hostedCheckout));
-  if(links.some(x=>!x)||new Set(links).size!==2)return;
   const cards=snowman.map(d=>grid.querySelector('#'+d.card));
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
@@ -673,8 +629,6 @@
  loadSnowman();
  async function loadDec06(){
   if(!validHost())return;
-  const links=dec06.map(d=>actionUrl(d.hostedCheckout));
-  if(links.some(x=>!x)||new Set(links).size!==2)return;
   const cards=dec06.map(d=>grid.querySelector('#'+d.card));
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
@@ -708,8 +662,6 @@
  loadDec06();
  async function loadDec08(){
   if(!validHost())return;
-  const links=dec08.map(d=>actionUrl(d.hostedCheckout));
-  if(links.some(x=>!x)||new Set(links).size!==2)return;
   const cards=dec08.map(d=>grid.querySelector('#'+d.card));
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
@@ -743,7 +695,4 @@
  loadDec08();
  // Resolve deep links with the complete catalog before mounting the route.
  show(false);
- if(validHost()&&page.dataset.retailRoute==='shop'){
-  for(const endpoint of [...Object.values(teeEndpoints),'merch-release','merch-graphic-totes'])readRelease(endpoint);
- }
 })();
