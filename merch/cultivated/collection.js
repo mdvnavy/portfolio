@@ -16,32 +16,32 @@ window.merchCollection = {
           "label": "Black",
           "swatch": "#292925",
           "image": "cultivated-tis-the-season",
-          "preorder": true
+          "orderable": true
         },
         {
           "label": "Charcoal",
           "swatch": "#3e3d40",
           "image": "cultivated-tis-the-season-charcoal",
           "extension": "png",
-          "preorder": true
+          "orderable": true
         },
         {
           "label": "White",
           "swatch": "#f7f6f2",
           "image": "cultivated-tis-the-season-white",
-          "preorder": true
+          "orderable": true
         },
         {
           "label": "Forest green",
           "swatch": "#254138",
           "image": "cultivated-tis-the-season-forest-green",
-          "preorder": false
+          "orderable": false
         },
         {
           "label": "Navy",
           "swatch": "#28384c",
           "image": "cultivated-tis-the-season-navy",
-          "preorder": false
+          "orderable": false
         }
       ]
     },
@@ -58,14 +58,14 @@ window.merchCollection = {
           "label": "Plain",
           "image": "cultivated/tote-images/plain",
           "extension": "webp",
-          "preorder": true,
+          "orderable": true,
           "cents": 3500
         },
         {
           "label": "Jingle Bells",
           "image": "cultivated/tote-images/jingle-bells",
           "extension": "webp",
-          "preorder": false,
+          "orderable": false,
           "cents": 4500,
           "checkoutDesign": "jingle-bells"
         },
@@ -73,7 +73,7 @@ window.merchCollection = {
           "label": "Jingle Bell Rock",
           "image": "cultivated/tote-images/jingle-bell-rock",
           "extension": "webp",
-          "preorder": false,
+          "orderable": false,
           "cents": 4500,
           "checkoutDesign": "jingle-bell-rock"
         },
@@ -81,7 +81,7 @@ window.merchCollection = {
           "label": "Wreath",
           "image": "cultivated/tote-images/wreath",
           "extension": "webp",
-          "preorder": false,
+          "orderable": false,
           "cents": 4500,
           "checkoutDesign": "wreath"
         },
@@ -89,7 +89,7 @@ window.merchCollection = {
           "label": "Nutcracker",
           "image": "cultivated/tote-images/nutcracker",
           "extension": "webp",
-          "preorder": false,
+          "orderable": false,
           "cents": 4500,
           "checkoutDesign": "nutcracker"
         },
@@ -97,7 +97,7 @@ window.merchCollection = {
           "label": "Little Drummer Boy",
           "image": "cultivated/tote-images/little-drummer-boy",
           "extension": "webp",
-          "preorder": false,
+          "orderable": false,
           "cents": 4500,
           "checkoutDesign": "little-drummer-boy"
         }
