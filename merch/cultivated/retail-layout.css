@@ -395,3 +395,92 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
   display:table;margin:0 auto 8px;padding:11px 8px;min-block-size:44px;font:12px/1.45 var(--retail-mono,monospace);text-decoration:none;
  }
 }
+/* All Products only: two magazine-like columns; keep the horizontal print window. */
+.retail-strip{width:min(580px,100%);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(8px,2.2vw,18px);row-gap:clamp(14px,3vw,24px)}
+.retail-strip-image:not(.retail-tote-strip){height:clamp(73px,16vw,105px)}
+.retail-strip .retail-strip-image:not(.retail-tote-strip)>img,
+.retail-strip a:hover .retail-strip-image:not(.retail-tote-strip)>img{
+ width:var(--print-frame-width,clamp(115px,27vw,184px));
+ left:50%;top:50%;transform:translate(calc(-1 * var(--print-x,50%)),calc(-1 * var(--print-y,42%)));
+}
+.retail-strip [data-row="high-altitude"]{--print-y:43.5%}
+.retail-strip [data-row="ice-skater"]{--print-y:38.07%}
+.retail-strip [data-row^="snowman"]{--print-y:41.3%}
+.retail-strip .retail-tote-strip{height:clamp(73px,16vw,105px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
+.retail-strip .retail-tote-art img,.retail-strip a:hover .retail-tote-art img{width:min(108%,99px)}
+.retail-strip a:focus-visible{outline-offset:3px}
+/* Anchors measured against the catalog's default (not randomly mixed) image masters. */
+.retail-strip [data-row^="q1-"]{--print-y:28%;--print-frame-width:clamp(145px,39vw,220px)}
+.retail-strip [data-row^="q1-capsule-"]{--print-y:37%}
+.retail-strip [data-row^="photo-"]{--print-y:40%}
+.retail-strip [data-row="photo-crewneck"]{--print-y:42%}
+.retail-strip [data-row^="basics-wordmark-"]{--print-y:34%;--print-frame-width:clamp(133px,34vw,205px)}
+.retail-strip [data-row^="basics-3c-"]{--print-y:31%;--print-frame-width:clamp(133px,34vw,205px)}
+.retail-strip [data-row="tis-the-season"]{--print-y:44%}
+.retail-strip [data-row="snow-globe"]{--print-y:47%}
+.retail-strip [data-row="santa-shush-card"],.retail-strip [data-row="dear-santa-letter"]{--print-y:49%}
+/* Shorter blinds and one clean white canvas, not separate tinted tiles. */
+body:has([data-immersive-index]:not([hidden])){background:#fff}
+body:has([data-immersive-index]:not([hidden])) .retail-strip,
+body:has([data-immersive-index]:not([hidden])) [data-immersive-index]{background:#fff}
+.retail-strip-image,.retail-strip .retail-tote-strip,.retail-strip .retail-tote-art{background:transparent}
+.retail-strip-image:not(.retail-tote-strip),.retail-strip .retail-tote-strip{height:clamp(36.5px,8vw,52.5px)}
+.retail-strip .retail-tote-art img,.retail-strip a:hover .retail-tote-art img{width:min(84%,61px);mix-blend-mode:multiply}
+.retail-strip [data-row^="photo-"]{--print-frame-width:clamp(87px,24vw,133px)}
+.retail-strip [data-row="tis-the-season"],.retail-strip [data-row="santa-shush-card"],.retail-strip [data-row="dear-santa-letter"]{--print-frame-width:clamp(78px,22vw,119px)}
+.retail-strip [data-row="high-altitude"],.retail-strip [data-row="snow-globe"],.retail-strip [data-row^="snowman"]{--print-frame-width:clamp(92px,26vw,138px)}
+.cultivated-collection[data-retail-route="all"]{--retail-paper:#fff}
+/* Compact gaps in the two-column index; leave crop geometry intact. */
+.retail-strip{width:min(500px,100%);column-gap:4px;row-gap:6px}
+.retail-strip h2{margin:4px 0 1px}
+.retail-strip .retail-index-price{margin:0}
+/* Match the approved Q1 print-first crop on the older artwork. */
+.retail-strip [data-row="photo-tee"]{--print-frame-width:clamp(138px,37vw,191px);--print-y:40%}
+.retail-strip [data-row="photo-crewneck"]{--print-frame-width:clamp(150px,41vw,211px);--print-y:42%}
+.retail-strip [data-row="photo-hoodie"]{--print-frame-width:clamp(150px,41vw,211px);--print-y:41%}
+.retail-strip [data-row^="basics-wordmark-"],.retail-strip [data-row^="basics-3c-"]{--print-frame-width:clamp(145px,39vw,220px)}
+.retail-strip [data-row="tis-the-season"],.retail-strip [data-row="high-altitude"],.retail-strip [data-row="snow-globe"],.retail-strip [data-row="santa-shush-card"],.retail-strip [data-row="dear-santa-letter"]{--print-frame-width:clamp(130px,35vw,184px)}
+/* Visually match fleece width to the tees; the blind is a detail window. */
+.retail-strip [data-row="photo-hoodie"],
+.retail-strip [data-row="basics-wordmark-hooded-sweater"],
+.retail-strip [data-row="basics-3c-logo-hooded-sweater"]{--print-frame-width:clamp(195px,53vw,286px)}
+/* Actual opaque garment width measured through the window, calibrated to Capsule. */
+.retail-strip [data-row="photo-tee"]{--print-frame-width:clamp(140px,calc(116.60px + 6.000vw),203px)}
+.retail-strip [data-row="photo-crewneck"]{--print-frame-width:clamp(202px,calc(168.57px + 8.571vw),292px)}
+.retail-strip [data-row="photo-hoodie"]{--print-frame-width:clamp(200px,calc(167.31px + 8.381vw),288px)}
+.retail-strip [data-row="basics-wordmark-t-shirt"]{--print-frame-width:clamp(135px,calc(112.71px + 5.714vw),195px)}
+.retail-strip [data-row="basics-wordmark-sweater"]{--print-frame-width:clamp(212px,calc(177.09px + 8.952vw),306px)}
+.retail-strip [data-row="basics-wordmark-hooded-sweater"]{--print-frame-width:clamp(210px,calc(175.09px + 8.952vw),304px)}
+.retail-strip [data-row="basics-3c-logo-t-shirt"]{--print-frame-width:clamp(141px,calc(117.60px + 6.000vw),204px)}
+.retail-strip [data-row="basics-3c-logo-hooded-sweater"]{--print-frame-width:clamp(219px,calc(182.97px + 9.238vw),316px)}
+.retail-strip [data-row="tis-the-season"]{--print-frame-width:clamp(145px,calc(120.86px + 6.190vw),210px)}
+.retail-strip [data-row="high-altitude"]{--print-frame-width:clamp(139px,calc(115.97px + 5.905vw),201px)}
+.retail-strip [data-row="snowman-alternate"]{--print-frame-width:clamp(157px,calc(131.07px + 6.732vw),228px)}
+.retail-strip [data-row="snowman-original"]{--print-frame-width:clamp(138px,calc(114.97px + 5.905vw),200px)}
+.retail-strip [data-row="ice-skater"]{--print-frame-width:clamp(158px,calc(132.21px + 6.732vw),229px)}
+.retail-strip [data-row="snow-globe"]{--print-frame-width:clamp(155px,calc(129.00px + 6.667vw),225px)}
+.retail-strip [data-row="santa-shush-card"]{--print-frame-width:clamp(164px,calc(136.51px + 7.048vw),238px)}
+.retail-strip [data-row="dear-santa-letter"]{--print-frame-width:clamp(164px,calc(136.51px + 7.048vw),238px)}
+.retail-strip [data-row="q1-cultivated-wordmark"]{--print-frame-width:clamp(154px,calc(126.89px + 6.952vw),227px)}
+.retail-strip [data-row="q1-cult-wordmark"]{--print-frame-width:clamp(157px,calc(132.86px + 6.190vw),222px)}
+/* Image-only All Products; product links retain their existing aria-labels. */
+.retail-strip article h2,.retail-strip .retail-index-price{display:none}
+.retail-strip article>a,.retail-strip article:not(:has(>a)){min-height:44px;display:grid;align-content:center}
+.retail-strip a:focus-visible{outline-offset:1px}
+/* Close the white gap between the image-only columns without changing crops. */
+.retail-strip{width:min(100%,clamp(254px,68vw,354px));padding:0;column-gap:4px;row-gap:2px}
+@media(max-width:740px){
+ .retail-strip{column-gap:6px;row-gap:3px}
+ .retail-strip article>a,.retail-strip article:not(:has(>a)){min-height:48px}
+}
+/* A product opens immediately; its selected crop breaks sideways during the reveal. */
+.retail-blind-reveal{position:fixed;z-index:30;pointer-events:none;isolation:isolate;overflow:visible;animation:retail-blind-reveal .18s steps(1,end) both}
+.retail-blind-reveal img{position:absolute;max-width:none;object-fit:fill;pointer-events:none}
+.retail-blind-original{position:absolute;inset:0;overflow:hidden}
+.retail-blind-chroma{position:absolute;inset:0;opacity:.66;animation:retail-blind-shear .18s steps(1,end) both}
+.retail-blind-chroma[data-band="0"]{clip-path:inset(0 -12px 62% -12px);--blind-x1:-8px;--blind-x2:5px}
+.retail-blind-chroma[data-band="1"]{clip-path:inset(30% -12px 28% -12px);--blind-x1:8px;--blind-x2:-5px}
+.retail-blind-chroma[data-band="2"]{clip-path:inset(65% -12px 0 -12px);--blind-x1:-5px;--blind-x2:7px}
+@keyframes retail-blind-reveal{0%{opacity:1}49%{opacity:.83}78%,100%{opacity:0}}
+@keyframes retail-blind-shear{0%{transform:translateX(var(--blind-x1))}39%{transform:translateX(var(--blind-x2))}76%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.retail-blind-reveal{display:none}}
