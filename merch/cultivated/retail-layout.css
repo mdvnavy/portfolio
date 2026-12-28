@@ -473,3 +473,14 @@ body:has([data-immersive-index]:not([hidden])) [data-immersive-index]{background
  .retail-strip{column-gap:6px;row-gap:3px}
  .retail-strip article>a,.retail-strip article:not(:has(>a)){min-height:48px}
 }
+/* A product opens immediately; its selected crop breaks sideways during the reveal. */
+.retail-blind-reveal{position:fixed;z-index:30;pointer-events:none;isolation:isolate;overflow:visible;animation:retail-blind-reveal .18s steps(1,end) both}
+.retail-blind-reveal img{position:absolute;max-width:none;object-fit:fill;pointer-events:none}
+.retail-blind-original{position:absolute;inset:0;overflow:hidden}
+.retail-blind-chroma{position:absolute;inset:0;opacity:.66;animation:retail-blind-shear .18s steps(1,end) both}
+.retail-blind-chroma[data-band="0"]{clip-path:inset(0 -12px 62% -12px);--blind-x1:-8px;--blind-x2:5px}
+.retail-blind-chroma[data-band="1"]{clip-path:inset(30% -12px 28% -12px);--blind-x1:8px;--blind-x2:-5px}
+.retail-blind-chroma[data-band="2"]{clip-path:inset(65% -12px 0 -12px);--blind-x1:-5px;--blind-x2:7px}
+@keyframes retail-blind-reveal{0%{opacity:1}49%{opacity:.83}78%,100%{opacity:0}}
+@keyframes retail-blind-shear{0%{transform:translateX(var(--blind-x1))}39%{transform:translateX(var(--blind-x2))}76%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.retail-blind-reveal{display:none}}
