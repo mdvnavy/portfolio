@@ -377,10 +377,12 @@ img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 .retail-mobile-cart-close{display:none}
 @media(max-width:740px){
  html:has(.cultivated-collection[data-retail-route]:not([data-retail-route="cart"])){
-  scroll-padding-block-end:calc(64px + env(safe-area-inset-bottom,0px))
+  overflow:hidden;background:#fdfdfa;
  }
  .cultivated-collection[data-retail-route]:not([data-retail-route="cart"]){
-  padding-block-end:calc(64px + env(safe-area-inset-bottom,0px))
+  box-sizing:border-box;min-block-size:0;
+  block-size:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));
+  overflow:auto;scroll-padding-block:52px 8px;
  }
  .cultivated-collection[data-retail-route] .retail-nav .retail-cart-icon{
   position:fixed;inset:auto max(12px,calc(env(safe-area-inset-right,0px) + 8px)) calc(env(safe-area-inset-bottom,0px) + 12px) auto;

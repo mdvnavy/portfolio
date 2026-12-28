@@ -669,7 +669,11 @@
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
   const h=item?detail(item):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
-  if(focus){window.scrollTo(0,0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+  if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+ }
+ function scrollShopTo(y){
+  if(mobileCart.matches&&page.dataset.retailRoute!=='cart')page.scrollTo(0,y);
+  else window.scrollTo(0,y);
  }
  function closeMobileCart(){
   if(mobileCartReturn&&history.state?.cultivatedMobileCart===true){history.back();return;}
@@ -681,7 +685,7 @@
  });
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   if(a===cartTrigger&&mobileCart.matches&&page.dataset.retailRoute!=='cart'){
-   e.preventDefault();mobileCartReturn={href:location.href,y:window.scrollY};history.pushState({cultivatedMobileCart:true},'',a.href);show(true);return;
+   e.preventDefault();mobileCartReturn={href:location.href,y:page.scrollTop};history.pushState({cultivatedMobileCart:true},'',a.href);show(true);return;
   }
   if(new URL(a.href).pathname!==location.pathname)return;
   e.preventDefault();history.pushState({},'',a.href);show(true);
@@ -689,7 +693,7 @@
  window.addEventListener('popstate',()=>{
   if(mobileCartReturn?.href===location.href&&page.dataset.retailRoute==='cart'){
    const {y}=mobileCartReturn;mobileCartReturn=null;show(false);
-   requestAnimationFrame(()=>{window.scrollTo(0,y);cartTrigger.focus({preventScroll:true});});
+   requestAnimationFrame(()=>{scrollShopTo(y);cartTrigger.focus({preventScroll:true});});
   }else show(true);
  });
  async function loadSnowman(){
