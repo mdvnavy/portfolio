@@ -1,0 +1,71 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="https://cultivatedco.ca/accessibility/"><title>Accessibility | CULTIVATED®</title><style>@font-face{font-family:Commit;src:url('/merch/cultivated/fonts/CommitMonoV143-VF.woff2') format('woff2');font-weight:100 900; font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#121212;font:400 15px/1.45 Commit,monospace}
+.shell{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:58px 22px 25px}
+main{width:min(100%,870px);text-align:center}h1{margin:0}img{display:block;width:100%;height:auto;margin-inline:auto}
+.cabrio{width:clamp(176px,32vw,370px);transform:translateX(2.72900%)}.didone{width:clamp(136px,24vw,270px);transform:translateX(2.72310%)}
+.stamp{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 16px;margin:16px 0 31px;white-space:nowrap;font-size:14px}.flag{width:34px;height:17px;display:block}
+main nav,footer nav{display:flex;justify-content:center;gap:4px 28px;flex-wrap:wrap}
+main nav{margin-top:34px}.instagram{margin:14px 0 0}.instagram a{padding:0 10px}.instagram svg{display:block;width:22px;height:22px}a{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #161616;outline-offset:4px}footer{margin-top:auto;padding-top:55px;text-align:center;font-size:13px;color:#606060}
+footer nav{gap:4px 22px}.policy{padding-block:100px 64px}h2{font:600 25px Commit,monospace}button{font:inherit}
+@media(max-width:560px){.shell{padding-top:48px}.cabrio{width:min(52%,176px)}.didone{width:min(45%,146px)}.stamp{font-size:12px;gap:6px 11px;margin:15px 0 27px}.flag{width:27px;height:14px}main nav{gap:0 8px;margin-top:25px}footer nav{gap:0 13px}body{font-size:13px}}
+/* The footer is outside the geometric centering of the landing stack. */
+.shell{display:grid;grid-template-areas:"stage";min-height:100svh;padding:0 22px}
+main,footer{grid-area:stage}
+main{place-self:center;width:min(100%,870px)}
+footer{justify-self:center;align-self:end;margin:0;padding:0 0 25px}
+.cabrio{width:var(--cabrio-width,19ch)}.didone{width:var(--didone-width,17ch)}
+.stamp{margin:14px 0 20px}main nav{margin-top:21px}.instagram{margin:8px 0 0}
+@media(max-height:500px){.shell{display:flex;min-height:100svh;padding:28px 16px 16px}.shell main{margin:auto}.shell footer{margin-top:20px;padding:0}}
+.didone{margin-bottom:12px}
+@media(min-height:501px){main:has([data-home]:not([hidden])){transform:translateY(6.875px)}}
+.stamp{flex-direction:column;flex-wrap:nowrap;gap:9px;margin:15px 0 0}
+.flag{width:26px;height:13px}
+main nav{gap:0;margin-top:12px}
+main nav a{padding-inline:10px;position:relative}
+main nav a + a::before{content:"";position:absolute;left:0;top:calc(50% - 5px);height:10px;width:1px;background:#adadad}
+.instagram{margin:3px 0 0}.instagram svg{width:16.5px;height:16.5px}
+.instagram a{min-width:44px;min-height:44px;justify-content:center}
+@media(max-width:560px){main nav a{padding-inline:5px;font-size:12.5px}}
+@media(max-width:360px){.shell{padding-inline:8px}main nav a{padding-inline:3px;font-size:11.5px}}
+
+.lucky{gap:5px}.dice{display:block;overflow:visible;fill:currentColor}
+.dice g{transform-box:fill-box;transform-origin:center}
+.dice .die-a{transform:rotate(-9deg)}.dice .die-b{transform:rotate(11deg)}
+@media(prefers-reduced-motion:no-preference){
+.lucky:is(:hover,:focus-visible) .die-a{animation:roll-a 430ms cubic-bezier(.25,.65,.4,1)}
+.lucky:is(:hover,:focus-visible) .die-b{animation:roll-b 490ms cubic-bezier(.25,.65,.4,1)}
+}
+@keyframes roll-a{0%{transform:rotate(-9deg)}45%{transform:translateY(-2px) rotate(205deg)}100%{transform:rotate(351deg)}}
+@keyframes roll-b{0%{transform:rotate(11deg)}52%{transform:translateY(-2px) rotate(-185deg)}100%{transform:rotate(-349deg)}}
+
+main nav{display:grid;grid-template-columns:1fr;justify-items:center;gap:0;margin-top:11px}
+main nav a,main nav a.lucky{justify-content:center;width:18em;max-width:100%;min-height:38px;font-size:inherit;padding:0 8px}
+main nav a+a::before{content:none}
+main nav .lucky{gap:0}
+main nav .lucky span{position:relative}
+main nav .lucky .dice{position:absolute;left:calc(100% + 5px);top:50%;translate:0 -50%}
+
+main{--row:26px}
+.didone{margin-bottom:calc(var(--row) / 4)}
+.stamp{margin:calc(var(--row) / 3) 0 0;gap:0}
+.stamp time{display:block;line-height:var(--row)}
+.stamp .flag{height:var(--row);overflow:visible}
+main nav{margin-top:var(--row)}
+main nav a,main nav a.lucky{min-height:var(--row);line-height:var(--row)}
+main nav a.lucky{display:grid;grid-auto-rows:var(--row);justify-items:center;align-items:center}
+main nav .lucky .dice{position:static;translate:0 -6px}
+.instagram{margin-top:calc(var(--row) * .6)}
+@media(max-width:560px){main{--row:24px}}
+
+.flag-trigger{display:grid;place-items:center;padding:0;width:44px;height:var(--row);border:0;background:none;color:inherit;cursor:pointer}
+.flag-trigger:focus-visible{outline:2px solid #161616;outline-offset:3px}
+.flag-pixel{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+.flag-trigger.glitch .flag-crisp{animation:flag-normal 420ms steps(1,end)}
+.flag-trigger.glitch .flag-pixel{animation:flag-pixels 420ms steps(1,end)}
+}
+@keyframes flag-normal{0%,78%,100%{visibility:visible}12%{visibility:hidden}}
+@keyframes flag-pixels{0%,78%,100%{visibility:hidden}12%{visibility:visible;transform:translateX(2px)}45%{visibility:visible;transform:translateX(-2px)}65%{visibility:visible;transform:translateX(0)}}
+</style></head>
+ <body><div class="shell"><main class="policy"><h1>Accessibility</h1><p>Under review.</p><a href="/">Back to Cultivated</a></main></div></body></html>
