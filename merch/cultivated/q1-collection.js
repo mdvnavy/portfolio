@@ -3,16 +3,34 @@ const items=[{"sku":"cultivated-q1-cultivated-wordmark","name":"CULTIVATED\u00ae
 const grid=document.querySelector('[data-standard-grid] .grid');
 if(!grid||!window.merchCollection?.products)return;
 window.cultivatedQ1=items;
-const catalog=window.merchCollection.products;
-for(const d of items){
+const catalog=window.merchCollection.products, newest=document.createDocumentFragment();
+const previewKey='cultivated-q1-grid-colours-v1';
+const buyable=items.map(d=>d.options.filter(o=>!o.tonal));
+let labels;
+try{labels=JSON.parse(sessionStorage.getItem(previewKey));}catch{}
+if(!Array.isArray(labels)||labels.length!==items.length||!labels.every((label,i)=>buyable[i].some(o=>o.label===label))){
+ const start=Math.random()<.5?0:1, inks=new Set();
+ labels=buyable.map((options,i)=>{
+  const blank=(start+i)%2?'White':'Black', matching=options.filter(o=>o.blank===blank);
+  const base=matching.length?matching:options;
+  const fresh=base.filter(o=>!o.ink||!inks.has(o.ink));
+  const pool=fresh.length?fresh:base;
+  const option=pool[Math.floor(Math.random()*pool.length)];
+  if(option?.ink)inks.add(option.ink);
+  return option?.label??items[i].options[items[i].default].label;
+ });
+ try{sessionStorage.setItem(previewKey,JSON.stringify(labels));}catch{}
+}
+for(const [i,d] of items.entries()){
  catalog[d.sku]={name:d.name,sized:true,description:d.description,q1:d};
- const opt=d.options[d.default], article=document.createElement('article'), media=document.createElement('div'), caption=document.createElement('div');
+ const opt=buyable[i].find(o=>o.label===labels[i])??d.options[d.default], article=document.createElement('article'), media=document.createElement('div'), caption=document.createElement('div');
  article.id=d.card;media.className='product-media';caption.className='caption';
  const title=document.createElement('h2'), price=document.createElement('div'), img=document.createElement('img');
  function link(label,cls){const a=document.createElement('a');a.textContent=label;a.className=cls;a.href=root+'products/'+d.slug+'/';a.dataset.retailLink='';return a;}
  const cover=link('','retail-media-link');cover.setAttribute('aria-label','View '+d.name);
  img.src=opt.src;img.alt=d.name+' — '+opt.label;img.loading='lazy';img.width=1128;img.height=1128;
  title.append(link(d.name,'retail-product-link'));price.className='product-meta';price.textContent='CAD $75';
- caption.append(title,price);media.append(cover,img);article.append(media,caption);grid.append(article);
+ caption.append(title,price);media.append(cover,img);article.append(media,caption);newest.append(article);
 }
+grid.prepend(newest);
 })();
