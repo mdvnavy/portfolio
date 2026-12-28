@@ -4,10 +4,18 @@
  const grid=page?.querySelector('[data-standard-grid]'), panel=page?.querySelector('[data-immersive-product]'), index=page?.querySelector('[data-immersive-index]');
  const nav=page?.querySelector('.retail-nav'), mini=page?.querySelector('.retail-mini'), products=window.merchCollection?.products;
  if(!grid||!panel||!index||!nav||!products)return;
- const pilot=window.cultivatedIndexPilot;
+ const pilot=window.cultivatedIndexPilot, combined=window.cultivatedCombined;
+ let combinedMounted=false;
  const pilotPage=()=>pilot?.skuAt(location.pathname);
  const cartTrigger=nav.querySelector('[data-retail-cart]');
  const mobileCart=matchMedia('(max-width:740px)');
+ const cartHome=document.createComment('shop cart placement');cartTrigger.before(cartHome);
+ function placeCart(){
+  const actions=mobileCart.matches&&page.dataset.retailRoute==='product'?panel.querySelector('.retail-buy-actions'):null;
+  if(actions){if(cartTrigger.parentElement!==actions)actions.append(cartTrigger);}
+  else if(cartHome.nextSibling!==cartTrigger)cartHome.after(cartTrigger);
+ }
+ mobileCart.addEventListener('change',placeCart);
  let mobileCartReturn=null;
  const launch=[
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
@@ -70,6 +78,9 @@
   ['cultivated-uzi-jt-crewneck',fleece],
   ['cultivated-uzi-jt-hoodie',fleece],
   ['cultivated-wordmark-t-shirt',urban],
+ ['cultivated-q1-cultivated-mirror-heart',urban],
+ ['community-white-tee',urban],
+ ['community-black-hoodie',fleece],
   ['cultivated-3c-logo-t-shirt',urban],
   ['cultivated-wordmark-hooded-sweater',fleece],
   ['cultivated-3c-logo-hooded-sweater',fleece],
@@ -149,7 +160,7 @@
  }
 
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
-  const path=pilot?.path(sku); if(pilotPage()||path)url.pathname=path||pilot.base;
+  const path=pilot?.path(sku); if(pilotPage()||path||combined?.isPath(location.pathname))url.pathname=path||pilot.base;
   if(sku&&!path)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
  const storage='cultivated-stock-cart-v1', pickupLimit=20, lineLimit=10, sizes=['S','M','L','XL','2XL'];
@@ -177,6 +188,8 @@
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const orderEndpoint='https://bashsystems.net/api/cultivated-shipping';
+ const attemptModuleUrl=new URL('checkout-attempt.mjs?v=1',document.currentScript?.src||document.baseURI).href;
+ const reflectSku='cultivated-q1-cultivated-mirror-heart';
  let readiness;
  function orderAvailability(){
   if(!validHost())return Promise.resolve(undefined);
@@ -189,14 +202,19 @@
     const cfg=await reply.json();
     if(typeof cfg?.pickup!=='boolean'||typeof cfg?.shipping!=='boolean')throw Error('Unexpected ordering status');
     current.expires=Date.now()+15000;
-    return cfg;
+    return combined?combined.withoutHeld(cfg):cfg;
    }).catch(()=>{if(readiness===current)readiness=undefined;return undefined;});
   return current.promise;
  }
  function syncCart(){
-  try{localStorage.setItem(storage,JSON.stringify(cart));}catch{}
+  try {
+   // Preserve group lines until coordinated readiness is known; they aren't counted
+   // or shown while held. A temporary readiness failure is not a cart deletion.
+   const held=combined&&!combinedMounted&&Array.isArray(previous)?previous.filter(x=>combined.isSku(x?.sku)):[];
+   localStorage.setItem(storage,JSON.stringify([...cart,...held]));
+  }catch{}
   const visible=visibleCart(),count=countUnits(visible);
-  const cartTarget=nav.querySelector('[data-retail-cart]');
+  const cartTarget=cartTrigger;
   cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
   cartTarget.querySelector('[data-count]').textContent=count;
   mini.hidden=!count||page.dataset.retailRoute==='cart';
@@ -429,7 +447,15 @@
    }
    busy=true;setCheckoutBusy(true);refresh();msg.textContent='Opening checkout.';
    try{
-    const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
+    const headers={'content-type':'application/json'};
+    if(!data.shippingQuoteId&&data.items.some(item=>item.sku===reflectSku)){
+     const {checkoutAttemptHeader,limitedCheckoutAttempt}=await import(attemptModuleUrl);
+     const attempt=await limitedCheckoutAttempt(data);
+     if(!attempt)throw Error('Checkout attempt unavailable');
+     headers[checkoutAttemptHeader]=attempt;
+    }
+    if(!active())return;
+    const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
     const payload=await response.json();
     if(!active())return;
     if(!response.ok){if(response.status===409&&fulfillment==='ship'&&requiresQuote()){invalidate();quoteNote.textContent='Refresh the shipping quote before checking out.';msg.textContent='';return;}msg.textContent=payload.message||'Checkout is unavailable. Your cart is still here.';return;}
@@ -475,13 +501,14 @@
   let selected=0, serial=0;const p=products[item.sku],opts=optionList(item,p);
   const i=launch.indexOf(item);
   const previous=launch[(i+launch.length-1)%launch.length], next=launch[(i+1)%launch.length];
-  const row=el('div','','retail-product');const media=el('div','','retail-hero'),hero=el('img');hero.dataset.fashionImage='';
+  const row=el('div','','retail-product');if(item.community)row.dataset.community='';const media=el('div','','retail-hero'),hero=el('img');hero.dataset.fashionImage='';
   if(typeof globalThis.HTMLDialogElement?.prototype?.showModal==='function'){
    const zoom=el('button','','retail-photo-trigger');zoom.type='button';zoom.setAttribute('aria-label','Zoom product image');zoom.setAttribute('aria-haspopup','dialog');
    const hint=el('span','Zoom','retail-photo-hint');hint.setAttribute('aria-hidden','true');zoom.append(hero,hint);media.append(zoom);
    zoom.addEventListener('click',()=>openProductPhoto(zoom,hero));
   }else media.append(hero);
   const details=el('div','','retail-product-info'), h=keepTeeTogether(el('h1',p.name));h.tabIndex=-1;
+  if(item.community&&p.name.endsWith(' T-shirt'))h.replaceChildren(document.createTextNode(p.name.slice(0,-7)),el('span','T-shirt','retail-unbroken'));
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
   const buttons=item.q1?[]:opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
@@ -526,19 +553,20 @@
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
   summary.append(price,neighbors);
   actions.append(pay,remove,keep);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(summary,actions);
-  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);
+  const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
   details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
+   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
    if(item.q1){blankChooser.value=x.blank;if(inkChooser)inkChooser.value=x.ink;}
    if(description)description.textContent=productDescription(item,x.label);
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
    if(item.q1&&(item.held||x.tonal||!validHost())){
-    message.textContent=item.held?'Limited edition. Ordering is not open.':x.tonal?'Tonal print preview. Ordering is not open.':'Private review. No payment is taken.';
+    if(item.held){message.hidden=true;return;}
+    message.textContent=x.tonal?'Tonal print preview. Ordering is not open.':'Private review. No payment is taken.';
     return;
    }
    const cfg=await orderAvailability();
@@ -644,13 +672,16 @@
   }
  }
  function show(focus){
+  if(cartHome.nextSibling!==cartTrigger)cartHome.after(cartTrigger);
   cleanup();cleanup=()=>{};const q=new URL(location.href).searchParams;
   const returned=q.get('checkout')||q.get('shipping');
   orderStatus.hidden=returned!=='complete'&&returned!=='cancelled';
   orderStatus.textContent=returned==='complete'?'Back from Stripe. Check your payment confirmation before placing another order.':returned==='cancelled'?'Checkout was canceled. Your cart is still here.':'';
-  const item=bySku.get(pilotPage()||q.get('product')),all=!item&&q.get('view')==='all',cartView=!item&&q.get('view')==='cart';
-  grid.hidden=!!item||all||cartView;panel.hidden=!item&&!cartView;index.hidden=!all;nav.hidden=false;
-  page.dataset.retailRoute=item?'product':all?'all':cartView?'cart':'shop';
+  const isHeld=!combinedMounted&&(combined?.isPath(location.pathname)||combined?.isSku(q.get('product')));
+  const item=bySku.get(pilotPage()||q.get('product')),all=!item&&!isHeld&&q.get('view')==='all',cartView=!item&&!isHeld&&q.get('view')==='cart';
+  grid.hidden=!!item||all||cartView||isHeld;panel.hidden=!item&&!cartView&&!isHeld;index.hidden=!all;nav.hidden=false;
+  if(isHeld){const h=el('h1','This product is not available'), back=el('a','Keep shopping');back.href=pilot.base;panel.replaceChildren(h,back);}
+  page.dataset.retailRoute=item?'product':isHeld?'held':all?'all':cartView?'cart':'shop';
   if(page.dataset.retailRoute==='shop'){
    if(!shopPaletteSet){
     shopPaletteSet=true;
@@ -667,7 +698,7 @@
   else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
-  const h=item?detail(item):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
+  const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');placeCart();syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }
@@ -820,4 +851,20 @@
  loadDec08();
  // Resolve deep links with the complete catalog before mounting the route.
  show(false);
+ if(combined&&validHost())orderAvailability().then(cfg=>{
+  if(combinedMounted||!combined.approved(cfg))return;
+  combinedMounted=true;
+  combined.mount(grid.querySelector('.grid'),products);
+  pilot.register(combined.items);
+  launch.unshift(...combined.items);
+  for(const item of combined.items)bySku.set(item.sku,item);
+  const held=Array.isArray(previous)?previous.filter(x=>combined.isSku(x?.sku)):[];
+  cart=entries([...cart,...held]);
+  const q=new URL(location.href).searchParams;
+  // Don't replace an active checkout form or disturb its values. A held group cart
+  // may initially show the empty state, but re-render only before an active form.
+  if(q.get('view')==='cart'&&panel.querySelector('.retail-checkout')){return;}
+  show(false);
+ }).catch(()=>{});
+
 })();
