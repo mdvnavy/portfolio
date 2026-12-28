@@ -401,8 +401,13 @@ def main():
     html = (root / "portfolio" / "index.html").read_text(encoding="utf-8")
     shop = (root / "merch" / "cultivated" / "index.html").read_text(encoding="utf-8")
     errors = check_local_refs_and_cname(root, home)
-    if not all(fragment in home for fragment in ("location.replace('/merch/cultivated/' + location.search + location.hash)", 'href="/merch/cultivated/"')):
-        errors.append("Homepage must send shoppers to the existing storefront, with a fallback link")
+    if '<link rel="canonical" href="https://cultivatedco.ca/">' not in home:
+        errors.append("Cultivated landing page canonical must point to the site root")
+    for destination in ("/merch/cultivated/", "/merch/cultivated/?view=all", "/terms/", "/privacy/", "/accessibility/"):
+        if f'href="{destination}"' not in home:
+            errors.append(f"Cultivated landing page is missing the {destination} link")
+    if re.search(r'<meta\b[^>]*http-equiv=["\x27]refresh|location\s*\.\s*replace\s*\(', home, re.I):
+        errors.append("Cultivated landing page must not auto-forward shoppers")
     for entry in (home, shop, (root / "shop" / "index.html").read_text(encoding="utf-8")):
         if re.search(r'href=["\x27](?:https://cultivatedco\.ca)?/portfolio(?:/|["\x27])', entry, re.I):
             errors.append("Shop pages must not link to the portfolio")
