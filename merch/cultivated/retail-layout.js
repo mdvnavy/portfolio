@@ -683,7 +683,47 @@
   if(e.key!=='Escape'||e.defaultPrevented||!mobileCart.matches||page.dataset.retailRoute!=='cart'||document.querySelector('dialog[open]'))return;
   e.preventDefault();closeMobileCart();
  });
+ let blindReveal=null;
+ function openBlindProduct(a){
+  const open=()=>{history.pushState({},'',a.href);show(true);};
+  const frame=a.querySelector('.retail-strip-image:not(.retail-tote-strip)'),image=frame?.querySelector('img');
+  if(!image||!image.complete||!image.naturalWidth||matchMedia('(prefers-reduced-motion: reduce)').matches){open();return}
+  const box=frame.getBoundingClientRect(),art=image.getBoundingClientRect();
+  if(!box.width||!box.height){open();return}
+  blindReveal?.remove();
+  const effect=el('div','','retail-blind-reveal');effect.setAttribute('aria-hidden','true');
+  Object.assign(effect.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px'});
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
+  const defs=document.createElementNS(ns,'defs');
+  const tones=['#ee4034','#16bdd0','#b2df47'];
+  tones.forEach((tone,i)=>{
+   const f=document.createElementNS(ns,'filter');f.id='retail-blind-chroma-'+i;
+   const flood=document.createElementNS(ns,'feFlood');flood.setAttribute('flood-color',tone);
+   const mask=document.createElementNS(ns,'feComposite');mask.setAttribute('in2','SourceAlpha');mask.setAttribute('operator','in');
+   f.append(flood,mask);defs.append(f);
+  });
+  svg.append(defs);effect.append(svg);
+  function copy(){
+   const img=el('img');img.src=image.currentSrc||image.src;img.alt='';
+   Object.assign(img.style,{left:art.left-box.left+'px',top:art.top-box.top+'px',width:art.width+'px',height:art.height+'px'});
+   return img;
+  }
+  const original=el('span','','retail-blind-original');original.append(copy());effect.append(original);
+  tones.forEach((_,i)=>{
+   const band=el('span','','retail-blind-chroma');band.dataset.band=String(i);
+   const img=copy();img.style.filter='url(#retail-blind-chroma-'+i+')';band.append(img);effect.append(band);
+  });
+  blindReveal=effect;document.body.append(effect);
+  const remove=()=>{effect.remove();if(blindReveal===effect)blindReveal=null;};
+  effect.addEventListener('animationend',e=>{if(e.target===effect)remove()});
+  setTimeout(remove,240);
+  // Open the product in the same activation; the detached crop animates over the new page.
+  open();
+ }
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const next=new URL(a.href);
+  if(page.dataset.retailRoute==='all'&&a.closest('.retail-strip')&&a.querySelector('.retail-strip-image:not(.retail-tote-strip)')&&next.origin===location.origin&&(next.pathname===location.pathname||bySku.has(pilot?.skuAt(next.pathname)))){e.preventDefault();openBlindProduct(a);return;}
   if(a===cartTrigger&&mobileCart.matches&&page.dataset.retailRoute!=='cart'){
    e.preventDefault();mobileCartReturn={href:location.href,y:page.scrollTop};history.pushState({cultivatedMobileCart:true},'',a.href);show(true);return;
   }
