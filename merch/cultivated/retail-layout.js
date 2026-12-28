@@ -22,7 +22,7 @@
   {sku:'cultivated-tote',card:'cultivated-tote',cents:3500,choice:''},
   {sku:'high-altitude',card:'high-altitude',graphic:'12 × 10.9',cents:8000,choice:'Made to order.'}
  ];
- launch.push(...(window.cultivatedQ1||[]));
+ launch.unshift(...(window.cultivatedQ1||[]));
  const bySku=new Map(launch.map(x=>[x.sku,x]));
  const snowman=[
   {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',catalogWave:true},
@@ -668,7 +668,7 @@
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
   const h=item?detail(item):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
-  document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
+  document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }
  function scrollShopTo(y){

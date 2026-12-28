@@ -3,7 +3,7 @@ const items=[{"sku":"cultivated-q1-cultivated-wordmark","name":"CULTIVATED\u00ae
 const grid=document.querySelector('[data-standard-grid] .grid');
 if(!grid||!window.merchCollection?.products)return;
 window.cultivatedQ1=items;
-const catalog=window.merchCollection.products;
+const catalog=window.merchCollection.products, newest=document.createDocumentFragment();
 for(const d of items){
  catalog[d.sku]={name:d.name,sized:true,description:d.description,q1:d};
  const opt=d.options[d.default], article=document.createElement('article'), media=document.createElement('div'), caption=document.createElement('div');
@@ -13,6 +13,7 @@ for(const d of items){
  const cover=link('','retail-media-link');cover.setAttribute('aria-label','View '+d.name);
  img.src=opt.src;img.alt=d.name+' — '+opt.label;img.loading='lazy';img.width=1128;img.height=1128;
  title.append(link(d.name,'retail-product-link'));price.className='product-meta';price.textContent='CAD $75';
- caption.append(title,price);media.append(cover,img);article.append(media,caption);grid.append(article);
+ caption.append(title,price);media.append(cover,img);article.append(media,caption);newest.append(article);
 }
+grid.prepend(newest);
 })();
