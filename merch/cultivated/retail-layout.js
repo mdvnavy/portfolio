@@ -243,7 +243,7 @@
   page.style.removeProperty('--retail-category-top');
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
- if('ResizeObserver' in window)new ResizeObserver(closeCartToColumns).observe(index);
+ if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(mini);}
  function syncCart(){
   try {
    // Preserve group lines until coordinated readiness is known; they aren't counted
