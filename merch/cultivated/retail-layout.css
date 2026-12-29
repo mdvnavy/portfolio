@@ -607,3 +607,9 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 
 [data-retail-route="product"] .retail-product-info .retail-detail-title{width:100%;min-width:0}
 [data-retail-route="product"] .retail-product-info h1{font-size:clamp(16px,1.55vw,20px);line-height:1.2;white-space:nowrap}
+
+[data-retail-route="product"] .retail-product-info .retail-payment .retail-buy-actions :is(.retail-order,.retail-keep){min-height:34px;padding:0 5px}
+[data-retail-route="product"] .retail-product-info .retail-product-shipping{margin:0}
+@media(max-width:740px){
+ [data-retail-route="product"] .retail-product-info .retail-payment .retail-buy-actions :is(.retail-order,.retail-keep){min-height:44px;padding:5px 0;background-clip:content-box}
+}

@@ -587,7 +587,9 @@
   if(size)summary.append(size);
   summary.append(neighbors);
   actions.append(pay,remove,keep);
-  payment.append(price,summary,actions);
+  const productShipping=shippingNote.cloneNode(true);
+  productShipping.classList.add('retail-product-shipping');
+  payment.append(price,summary,actions,productShipping);
   if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);
@@ -604,9 +606,7 @@
    description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
   }
   describe(copy);
-  const productShipping=shippingNote.cloneNode(true);
-  productShipping.classList.add('retail-product-shipping');
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message,productShipping);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);
   row.append(media,details);panel.replaceChildren(row);
   const fitTitle=()=>{
    h.style.removeProperty('font-size');
