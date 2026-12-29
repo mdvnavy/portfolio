@@ -57,11 +57,15 @@
   return m==='CA'&&Array.isArray(excluded)&&excluded.every(r=>canadianRegions.includes(r))&&canadianRegions.some(r=>r!=='ON'&&!excluded.includes(r)&&(r!=='QC'||cfg.carrierQuebecEnabled===true));
  });
  const carrierItemEligible=(cfg,sku)=>cfg?.shipping===true&&hasCarrierMarket(cfg)&&Number.isSafeInteger(cfg.carrierMaxItems)&&cfg.carrierMaxItems>0&&Array.isArray(cfg.carrierSkus)&&cfg.carrierSkus.includes(sku);
- const optionList=(d,p)=>d.q1?d.options:d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.catalogWave?snowmanOptions(d):p.designVariants
+ const regularOptions=(d,p)=>d.q1?d.options:d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.catalogWave?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
     ?p.colorMockups.filter(v=>v.orderable===true).map(v=>({...v,cents:d.cents,src:'../'+v.image+'.'+(v.extension||'jpg')}))
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
+ const flashStart=Date.parse('2026-12-29T05:12:00Z'),flashEnd=flashStart+45*3600000;
+ const flashActive=()=>Date.now()>=flashStart&&Date.now()<flashEnd;
+ const saleCents=cents=>flashActive()?Math.round(cents*3/4):cents;
+ const optionList=(d,p)=>regularOptions(d,p).map(o=>({...o,regularCents:o.cents,cents:saleCents(o.cents)}));
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  function keepTeeTogether(node){
   const parts=node.textContent.split(/(T-Shirt)/g);
@@ -140,6 +144,15 @@
   return block;
  }
  const priceLabel=cents=>formatCents(cents)+' CAD';
+ const priceLabelNodes=(regular,sale,prefix='')=>flashActive()
+   ?[el('del',prefix+priceLabel(regular)),document.createTextNode(' '),el('strong',priceLabel(sale))]
+   :[document.createTextNode(prefix+priceLabel(regular))];
+ if(flashActive()){
+  const strip=el('p','FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
+  strip.style.cssText='text-align:center;margin:0;padding:.55rem 1rem;font:600 .8rem/1.4 monospace;background:#111;color:white';
+  nav.after(strip);
+  setTimeout(()=>location.reload(),flashEnd-Date.now()+150);
+ }
  // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
  // Tote: Ecorite 2024 Showcase, style B9510. Product copy uses the approved catalog, not supplier copy.
  const productDescription=(item,colour)=>{
@@ -156,7 +169,7 @@
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
   caption.querySelectorAll('.retail-help').forEach(node=>node.remove());
-  meta.replaceChildren(el('span',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents)));
+  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));meta.replaceChildren(saleCaption);
  }
 
  function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
@@ -236,6 +249,7 @@
   if(!visible.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
   const items=()=>visible.map(entry=>{const d=bySku.get(entry.sku), option=optionList(d,products[entry.sku])[entry.opt];return {sku:d.sku,option:option.label,size:entry.size||null,quantity:units(entry)};});
   const subtotal=()=>visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
+  const regularSubtotal=()=>visible.reduce((sum,x)=>sum+regularOptions(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
   const quantityRows=[];
   let active=true, checkoutBusy=false, syncCheckout=()=>{};cleanup=()=>{active=false;};
   const updateQuantities=()=>quantityRows.forEach(update=>update());
@@ -283,13 +297,13 @@
   if(visible.some(needsColourConfirm)){
    const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;
    checkoutBlock.append(el('p','Confirm the updated colour above to continue.','retail-help'),blocked);
-  }else syncCheckout=mountCartCheckout(checkoutBlock,items,subtotal,()=>active,setCheckoutBusy);
+  }else syncCheckout=mountCartCheckout(checkoutBlock,items,subtotal,regularSubtotal,()=>active,setCheckoutBusy);
   return h;
  }
- function mountCartCheckout(container,items,subtotal,active,setCheckoutBusy){
+ function mountCartCheckout(container,items,subtotal,regularSubtotal,active,setCheckoutBusy){
    const endpoint=orderEndpoint;
   const form=el('form','','retail-checkout'), method=el('select'), group=el('label','Delivery method');
-  const pickup=el('option','Free Pickup'), ship=el('option',subtotal()>35000?'Ontario Shipping (free)':'Ontario Shipping (CA$30)');
+  const pickup=el('option','Free Pickup'), ship=el('option',regularSubtotal()>35000?'Ontario Shipping (free)':'Ontario Shipping (CA$30)');
   pickup.value='pickup';ship.value='ship';pickup.disabled=true;ship.disabled=true;
   method.name='fulfillment';method.append(pickup,ship);group.append(method);
   const pickupNote=el('p','4260 Weston Rd, North York, ON M9L 1W9. Wait for your pickup confirmation.','retail-help retail-pickup-note');
@@ -336,7 +350,7 @@
   const destination=()=>({...Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value.trim()])),province:expanded()?region.value:'ON',country:expanded()?country.value:'CA'});
   const outsideOntario=()=>expanded()&&(country.value!=='CA'||region.value!=='ON');
   const ontarioCartRequiresQuote=()=>{
-   if(!ontarioQuoteRequired()||subtotal()>35000)return false;
+   if(!ontarioQuoteRequired()||regularSubtotal()>35000)return false;
    const skus=config?.carrierOntarioQuoteSkus, maxItems=config?.carrierOntarioQuoteMaxItems;
    // Unknown sticky policy must not silently fall back to the Ontario flat rate.
    if(!Array.isArray(skus)||skus.length===0||!skus.every(sku=>typeof sku==='string'&&sku.length>0)||maxItems!==1)return true;
@@ -381,7 +395,7 @@
   let busy=false, ready=false, config=null;
   const deliverySelected=()=> (method.value==='pickup'&&!pickup.disabled)||(method.value==='ship'&&!ship.disabled);
   function refresh(){
-   const shipping=method.value==='ship', goods=subtotal(), shippingFee=goods>35000?0:3000;
+   const shipping=method.value==='ship', goods=subtotal(), shippingFee=regularSubtotal()>35000?0:3000;
    ship.textContent=requiresQuote()?'Tracked shipping':shippingFee?'Ontario Shipping (CA$30)':'Ontario Shipping (free)';
    method.disabled=busy||!ready;
    pickupNote.hidden=!ready||method.value!=='pickup';
@@ -571,7 +585,7 @@
   details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
+   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;if(flashActive())price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
    if(item.q1){blankChooser.value=x.blank;if(inkChooser)inkChooser.value=x.ink;}
    if(description)describe(productDescription(item,x.label));
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -624,7 +638,7 @@
     display.classList.add('retail-tote-strip');
    }else{const image=original.querySelector('.product-media img').cloneNode(false);if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
-   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));article.append(a,el('p',(item.sku==='cultivated-tote'?'From ':'')+priceLabel(item.cents),'retail-index-price'));}
+   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
    strip.append(article);
   }
   index.replaceChildren(h,strip);return h;
