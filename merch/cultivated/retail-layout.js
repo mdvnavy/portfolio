@@ -636,7 +636,7 @@
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
-   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(item.sku==='community-white-tee')image.src=item.options[item.default].src;if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
+   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(image.dataset.shopScaleOriginal){image.src=image.dataset.shopScaleOriginal;delete image.dataset.garmentFramed;delete image.dataset.shopScaleOriginal;}if(item.sku==='community-white-tee')image.src=item.options[item.default].src;if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
    strip.append(article);
@@ -664,6 +664,32 @@
  orderStatus.hidden=true;
  nav.after(orderStatus);
  let shopPaletteSet=false;
+ const garmentFrames={"wave-2/cultivated-dear-santa-letter-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp","wave-2/cultivated-dear-santa-letter-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp","wave-2/cultivated-on-ice-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp","wave-2/cultivated-on-ice-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp","wave-2/cultivated-santa-shush-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp","wave-2/cultivated-santa-shush-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp","wave-2/cultivated-snow-globe-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp","wave-2/cultivated-snow-globe-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp","wave-2/cultivated-snowman-tee-alt-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp","wave-2/cultivated-snowman-tee-alt-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp","wave-2/cultivated-snowman-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp","wave-2/cultivated-snowman-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp","basics/3c-logo-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-black.webp","basics/3c-logo-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-ivory.webp","basics/3c-logo-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp","basics/3c-logo-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black.webp","basics/3c-logo-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-white.webp","basics/wordmark-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-black.webp","basics/wordmark-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-ivory.webp","basics/wordmark-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-black.webp","basics/wordmark-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-ivory.webp","basics/wordmark-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp","basics/wordmark-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black.webp","basics/wordmark-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-white.webp","private-drop/photo-tee-high-guide.webp":"/merch/cultivated/shop-framing/private-drop-photo-tee-high-guide.webp","private-drop/photo-crewneck.png":"/merch/cultivated/shop-framing/private-drop-photo-crewneck.webp","private-drop/photo-hoodie-print-scale.png":"/merch/cultivated/shop-framing/private-drop-photo-hoodie-print-scale.webp","high-guide-transparent.webp":"/merch/cultivated/shop-framing/high-guide-transparent.webp","tis-the-season-shop-frame.webp":"/merch/cultivated/shop-framing/tis-the-season-shop-frame.webp"};
+ const framedSource=value=>{
+  if(!value)return null;
+  const path=new URL(value,new URL('/merch/cultivated/',location.origin)).pathname;
+  const prefix='/merch/cultivated/';
+  return path.startsWith(prefix)?garmentFrames[path.slice(prefix.length)]??null:null;
+ };
+ function frameGarmentMedia(node){
+  if(!node.closest('.grid .product-media'))return;
+  const attr=node.matches('source')?'srcset':'src';
+  const src=node.getAttribute(attr), next=framedSource(src);
+  if(!next)return;
+  if(attr==='src'){node.dataset.shopScaleOriginal=new URL(src,new URL('/merch/cultivated/',location.origin)).href;node.dataset.garmentFramed='';node.width=1128;node.height=1128;}
+  node.setAttribute(attr,next);
+ }
+ const frameObserver=new MutationObserver(entries=>{
+  for(const entry of entries){
+   if(entry.type==='attributes')frameGarmentMedia(entry.target);
+   else for(const node of entry.addedNodes)if(node.nodeType===1){
+    if(node.matches('img,source'))frameGarmentMedia(node);
+    else node.querySelectorAll('img,source').forEach(frameGarmentMedia);
+   }
+  }
+ });
+ frameObserver.observe(grid,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset']});
+ grid.querySelectorAll('.product-media img,.product-media source').forEach(frameGarmentMedia);
  function setShopPalette(){
   // Keep the same mix while navigating or reloading this tab. No user ID or cart state.
   const key='cultivated-shop-palette-v1';

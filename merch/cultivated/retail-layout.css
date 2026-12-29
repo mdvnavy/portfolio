@@ -522,3 +522,8 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 
 .retail-blind-reveal canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 .retail-blind-original{background:repeating-linear-gradient(0deg,#17171725 0 3px,transparent 3px 6px)}
+
+/* Square transparent store-card exports match the approved Q1 framing. */
+.cultivated-collection[data-retail-route="shop"] .grid .product-media img[data-garment-framed]{
+ position:absolute!important;inset:0!important;transform:none!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;mix-blend-mode:normal;
+}
