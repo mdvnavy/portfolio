@@ -225,8 +225,16 @@
   cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
   cartTarget.querySelector('[data-count]').textContent=count;
   mini.hidden=!count||page.dataset.retailRoute==='cart';
-  if(mini.hidden)return;
   const subtotal=visible.reduce((sum,x)=>sum+optionList(bySku.get(x.sku),products[x.sku])[x.opt].cents*units(x),0);
+  // The side cart on help and landing pages reads this display snapshot only.
+  // Prices are still calculated and validated by the shop and checkout.
+  try{
+   const raw=localStorage.getItem(storage);
+   const validUntil=flashActive()?flashEnd:Date.now()+24*3600000;
+   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil}));
+   else localStorage.removeItem('cultivated-cart-summary-v1');
+  }catch{}
+  if(mini.hidden)return;
   const miniSubtotal=el('div','','retail-mini-subtotal');
   miniSubtotal.append('subtotal ',el('span',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
