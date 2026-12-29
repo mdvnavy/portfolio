@@ -590,12 +590,12 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 [data-retail-route="product"] .retail-product-info .retail-thumbs{justify-content:flex-start;margin-block:0 13px}
 [data-retail-route="product"] .retail-product-info .q1-option-controls label{text-align:left}
 [data-retail-route="product"] .retail-product-info .retail-payment{gap:9px;margin-top:6px}
-[data-retail-route="product"] .retail-product-info .retail-payment .retail-price{margin:0 0 5px;font:400 clamp(17px,2vw,21px)/1.2 var(--retail-mono)}
-[data-retail-route="product"] .retail-product-info .retail-payment>select{width:min(100%,12rem);min-width:0;margin:0;min-height:40px}
+[data-retail-route="product"] .retail-product-info .retail-payment .retail-price{margin:0 0 5px;font:400 14px/1.25 var(--retail-mono)}
+[data-retail-route="product"] .retail-product-info .retail-payment>select{width:min(100%,12rem);min-width:0;margin:0;min-height:40px;padding:0}
 [data-retail-route="product"] .retail-product-info .retail-payment>.retail-product-neighbors{
- margin:0;justify-content:flex-start;flex-wrap:wrap;gap:2px 16px
+ margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
 }
-[data-retail-route="product"] .retail-product-info .retail-payment>.retail-product-neighbors a{min-height:32px}
+[data-retail-route="product"] .retail-product-info .retail-payment>.retail-product-neighbors a{min-height:32px;min-width:0;justify-content:center;text-align:center}
 [data-retail-route="product"] .retail-product-info .retail-product-shipping{
  color:#142747;font:12px/1.45 var(--retail-mono);margin:9px 0 0;text-align:left
 }
