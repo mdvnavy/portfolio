@@ -27,9 +27,8 @@
    cover.className='retail-media-link';cover.setAttribute('aria-label','View '+d.name);
    title.className='retail-product-link';title.textContent=d.name;
    price.className='product-meta';price.textContent='CAD $'+(d.cents/100);
-   Object.assign(image,{src:d.sku==='community-white-tee'?'q1-community/Community-White-Tee-shop.webp':option.src,alt:d.name+' — '+option.label,loading:'lazy',decoding:'async'});
-   if(d.community&&d.sku!=='community-white-tee'){image.width=2508;image.height=2508;}
-   else{image.width=1128;image.height=1128;}
+   Object.assign(image,{src:d.sku==='community-white-tee'?'q1-community/Community-White-Tee-shop.webp':d.sku==='community-black-hoodie'?'q1-community/Community-Black-Hoodie-shop.webp':option.src,alt:d.name+' — '+option.label,loading:'lazy',decoding:'async'});
+   image.width=1128;image.height=1128;
    media.append(cover,image);h.append(title);caption.append(h,price);article.append(media,caption);fragment.append(article);
    catalog[d.sku]={name:d.name,sized:true,description:d.description,q1:d};
   }

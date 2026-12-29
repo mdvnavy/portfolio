@@ -9,10 +9,6 @@
  const pilotPage=()=>pilot?.skuAt(location.pathname);
  const cartTrigger=nav.querySelector('[data-retail-cart]');
  const mobileCart=matchMedia('(max-width:740px)');
- // The cart remains independent of both the product controls and the scroll-away header.
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
-  page.toggleAttribute('data-retail-nav-offscreen',!entries[0].isIntersecting);
- },{threshold:0}).observe(nav);
  let mobileCartReturn=null;
  const launch=[
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
@@ -634,7 +630,7 @@
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
     }
     display.classList.add('retail-tote-strip');
-   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(image.dataset.shopScaleOriginal){image.src=image.dataset.shopScaleOriginal;delete image.dataset.garmentFramed;delete image.dataset.shopScaleOriginal;}if(item.sku==='community-white-tee')image.src=item.options[item.default].src;if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
+   }else{const image=original.querySelector('.product-media img').cloneNode(false);if(image.dataset.shopScaleOriginal){image.src=image.dataset.shopScaleOriginal;delete image.dataset.garmentFramed;delete image.dataset.shopScaleOriginal;}if(item.community)image.src=item.options[item.default].src;if(!future&&snowman.includes(item))showSnowmanArtWhenReady(image,item);image.loading='lazy';image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
    strip.append(article);
