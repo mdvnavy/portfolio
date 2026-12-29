@@ -63,6 +63,22 @@
   return m==='CA'&&Array.isArray(excluded)&&excluded.every(r=>canadianRegions.includes(r))&&canadianRegions.some(r=>r!=='ON'&&!excluded.includes(r)&&(r!=='QC'||cfg.carrierQuebecEnabled===true));
  });
  const carrierItemEligible=(cfg,sku)=>cfg?.shipping===true&&hasCarrierMarket(cfg)&&Number.isSafeInteger(cfg.carrierMaxItems)&&cfg.carrierMaxItems>0&&Array.isArray(cfg.carrierSkus)&&cfg.carrierSkus.includes(sku);
+ // Exact server-approved variant/quantity combinations, never extrapolate weights or sizes.
+ const measuredCartKey=rows=>{
+  if(!Array.isArray(rows)||!rows.length||rows.length>20)return null;
+  let count=0;const variants=new Map();
+  for(const x of rows){
+   if(typeof x?.sku!=='string'||!x.sku||typeof x.option!=='string'||!x.option||!(typeof x.size==='string'&&x.size||x.size===null)||!Number.isSafeInteger(x.quantity)||x.quantity<1||x.quantity>20)return null;
+   const key=JSON.stringify([x.sku,x.option,x.size]);count+=x.quantity;variants.set(key,(variants.get(key)||0)+x.quantity);
+  }
+  return count>=2&&count<=20?JSON.stringify([...variants].sort(([a],[b])=>a<b?-1:a>b?1:0)):null;
+ };
+ const measuredCartMatches=(rows,lists,sticky=false)=>{
+  if(lists===undefined)return false;
+  if(!Array.isArray(lists)||lists.length>100)return sticky;
+  const keys=lists.map(measuredCartKey);if(keys.includes(null)||new Set(keys).size!==keys.length)return sticky;
+  const key=measuredCartKey(rows);return key!==null&&keys.includes(key);
+ };
  const regularOptions=(d,p)=>d.q1?d.options:d.basics?p.basicsOptions.map(v=>({label:v.label,cents:d.cents,src:v.asset})):d.photoDrop?[{label:'Black',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}]:d.catalogWave?snowmanOptions(d):p.designVariants
    ?p.designVariants.map(v=>({...v,src:'tote-images/'+(v.checkoutDesign||'plain')+'.webp'+'?v=3'}))
    :p.colorMockups
@@ -430,7 +446,7 @@
    const skus=config?.carrierOntarioQuoteSkus, maxItems=config?.carrierOntarioQuoteMaxItems;
    // Unknown sticky policy must not silently fall back to the Ontario flat rate.
    if(!Array.isArray(skus)||skus.length===0||!skus.every(sku=>typeof sku==='string'&&sku.length>0)||maxItems!==1)return true;
-   return supportsCart(skus,maxItems);
+   return supportsCart(skus,maxItems)||measuredCartMatches(items(),config?.carrierOntarioQuoteCarts,true);
   };
   const requiresQuote=()=>outsideOntario()||ontarioCartRequiresQuote();
   const quotePaused=()=>!outsideOntario()&&ontarioCartRequiresQuote()&&!ontarioLive();
@@ -440,8 +456,8 @@
   const blockedByMinimum=()=>country.value==='GB'&&(!gbMinimum()||gbShortfall()>0);
   const approvedDestination=()=>marketRegionAllowed(country.value,region.value);
   const supportsCart=(skus,cap)=>{const rows=items();return Array.isArray(skus)&&Number.isSafeInteger(cap)&&cap>0&&rows.length>0&&rows.reduce((sum,x)=>sum+x.quantity,0)<=cap&&rows.every(x=>skus.includes(x.sku));};
-  const carrierCartSupported=()=>supportsCart(config?.carrierSkus,config?.carrierMaxItems);
-  const legacyCartSupported=()=>supportsCart(config?.skus,config?.maxItems);
+  const carrierCartSupported=()=>supportsCart(config?.carrierSkus,config?.carrierMaxItems)||(country.value==='CA'&&config?.carrierRates===true&&measuredCartMatches(items(),config?.carrierMeasuredCarts));
+  const legacyCartSupported=()=>supportsCart(config?.skus,!outsideOntario()&&regularSubtotal()>35000?(config?.freeOntarioMaxItems??config?.maxItems):config?.maxItems);
   const currentQuote=()=>carrierCartSupported()&&!quotePaused()&&approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
   function invalidate(){quote=null;pending=false;pendingKey=null;++sequence;clearTimeout(expiryTimer);quoteNote.textContent='';}
   country.onchange=()=>{updateRegions();invalidate();refresh();};
