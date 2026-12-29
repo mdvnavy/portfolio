@@ -556,12 +556,24 @@
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
+  function describe(text){
+   if(!description)return;
+   const label='heart-R',at=item.sku==='community-white-tee'?text.indexOf(label):-1;
+   if(at<0){description.textContent=text;return;}
+   const mark=el('img');
+   mark.src='/merch/cultivated/q1-community/community-heart-registration-navy.png';
+   mark.alt='heart-shaped registered mark';
+   mark.width=142;mark.height=170;
+   Object.assign(mark.style,{height:'1.05em',width:'auto',verticalAlign:'-0.13em'});
+   description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
+  }
+  describe(copy);
   details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
    if(item.q1){blankChooser.value=x.blank;if(inkChooser)inkChooser.value=x.ink;}
-   if(description)description.textContent=productDescription(item,x.label);
+   if(description)describe(productDescription(item,x.label));
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
    if(item.q1&&(item.held||x.tonal||!validHost())){
