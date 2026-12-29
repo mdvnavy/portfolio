@@ -582,14 +582,12 @@
   // Keep native link semantics and the visual tab order on browsers that skip plain links.
   for(const action of [previousLink,nextLink,keep])action.tabIndex=0;
   const specs=garmentSpecs(item);
-  const summary=el('div','','retail-product-purchase-summary'), neighbors=el('nav','','retail-product-neighbors');
+  const neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
-  if(size)summary.append(size);
-  summary.append(neighbors);
   actions.append(pay,remove,keep);
   const productShipping=shippingNote.cloneNode(true);
   productShipping.classList.add('retail-product-shipping');
-  payment.append(price,summary,actions,productShipping);
+  payment.append(price,...(size?[size]:[]),actions,neighbors,productShipping,message);
   if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);
@@ -606,7 +604,7 @@
    description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
   }
   describe(copy);
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment);
   row.append(media,details);panel.replaceChildren(row);
   const fitTitle=()=>{
    h.style.removeProperty('font-size');
