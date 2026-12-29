@@ -584,8 +584,11 @@
   const specs=garmentSpecs(item);
   const summary=el('div','','retail-product-purchase-summary'), neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
-  summary.append(price,neighbors);
-  actions.append(pay,remove,keep);if(size)payment.append(size);if(specs)payment.append(specs);payment.append(summary,actions);
+  if(size)summary.append(size);
+  summary.append(neighbors);
+  actions.append(pay,remove,keep);
+  payment.append(price,summary,actions);
+  if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);
   const description=copy?el('p',copy,'retail-description'):null;
@@ -601,7 +604,24 @@
    description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
   }
   describe(copy);
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message);row.append(media,details);panel.replaceChildren(row);
+  const productShipping=shippingNote.cloneNode(true);
+  productShipping.classList.add('retail-product-shipping');
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment,message,productShipping);
+  row.append(media,details);panel.replaceChildren(row);
+  const fitTitle=()=>{
+   h.style.removeProperty('font-size');
+   const available=titleBlock.clientWidth;
+   const full=h.scrollWidth;
+   if(available&&full>available){
+    const start=parseFloat(getComputedStyle(h).fontSize);
+    h.style.fontSize=Math.floor(start*(available-1)/full*10)/10+'px';
+   }
+  };
+  fitTitle();
+  if('ResizeObserver' in window){
+   const titleSizer=new ResizeObserver(fitTitle);titleSizer.observe(titleBlock);
+   cleanup=()=>titleSizer.disconnect();
+  }
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;if(flashActive())price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';

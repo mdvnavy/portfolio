@@ -577,3 +577,33 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  .cultivated-collection[data-retail-route]:has(.retail-mini:not([hidden])) .retail-nav [data-retail-cart],
  .cultivated-collection[data-retail-route="faq"][data-cult-cart-side] .retail-nav [data-retail-cart]{display:none}
 }
+
+/* Product info follows the purchase sequence in the approved hierarchy. */
+[data-retail-route="product"] .retail-product-info{
+ text-align:left;margin-inline:0;min-width:0;
+}
+[data-retail-route="product"] .retail-product-info .retail-detail-title,
+[data-retail-route="product"] .retail-product-info :is(h1,.retail-option,.retail-description,.retail-price){text-align:left;margin-inline:0}
+[data-retail-route="product"] .retail-product-info h1{margin-bottom:2px}
+[data-retail-route="product"] .retail-product-info .retail-option{font-weight:700;margin-block:0 15px}
+[data-retail-route="product"] .retail-product-info .retail-description{margin-block:0 18px}
+[data-retail-route="product"] .retail-product-info .retail-thumbs{justify-content:flex-start;margin-block:0 13px}
+[data-retail-route="product"] .retail-product-info .q1-option-controls label{text-align:left}
+[data-retail-route="product"] .retail-product-info .retail-payment{gap:9px;margin-top:6px}
+[data-retail-route="product"] .retail-product-info .retail-payment .retail-price{margin:0 0 5px;font:400 clamp(17px,2vw,21px)/1.2 var(--retail-mono)}
+[data-retail-route="product"] .retail-product-info .retail-product-purchase-summary{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px
+}
+[data-retail-route="product"] .retail-product-info .retail-product-purchase-summary>select{width:100%;min-width:0;margin:0;min-height:40px}
+[data-retail-route="product"] .retail-product-info .retail-product-purchase-summary .retail-product-neighbors{
+ margin:0;justify-content:flex-start;flex-wrap:wrap;gap:2px 8px
+}
+[data-retail-route="product"] .retail-product-info .retail-product-neighbors a{min-height:22px}
+[data-retail-route="product"] .retail-product-info .retail-product-shipping{
+ color:#142747;font:12px/1.45 var(--retail-mono);margin:9px 0 0;text-align:left
+}
+[data-retail-route="product"] .shop-foot>.retail-shipping-note,
+[data-retail-route="product"]>.retail-shipping-note{display:none}
+
+[data-retail-route="product"] .retail-product-info .retail-detail-title{width:100%;min-width:0}
+[data-retail-route="product"] .retail-product-info h1{font-size:clamp(16px,1.55vw,20px);line-height:1.2;white-space:nowrap}
