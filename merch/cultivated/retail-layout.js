@@ -227,15 +227,19 @@
   return current.promise;
  }
  const closeCartToColumns=()=>{
-  const cats=index.querySelector('.retail-category-nav');
-  if(page.dataset.retailRoute==='all'&&innerWidth>740&&cats){
-   const columns=index.querySelector('.retail-strip');
+  const routeName=page.dataset.retailRoute;
+  const cats=grid.querySelector('.retail-category-nav');
+  if(innerWidth>740&&(routeName==='all'&&!mini.hidden||routeName==='shop'&&cats)){
+   const columns=routeName==='all'?index.querySelector('.retail-strip'):grid.querySelector('.cultivated-featured-grid');
    if(columns){
-    const col=columns.getBoundingClientRect(),width=cats.getBoundingClientRect().width;
+    const col=columns.getBoundingClientRect();
+    const width=routeName==='all'?mini.getBoundingClientRect().width:cats.getBoundingClientRect().width;
     const left=Math.round(col.left-width-12);
     page.style.setProperty('--retail-cart-columns-left',Math.max(8,left)+'px');
-    const cartBottom=mini.getBoundingClientRect().bottom;
-    page.style.setProperty('--retail-category-top',(mini.hidden?Math.max(104,col.top+window.scrollY):Math.round(cartBottom+10))+'px');
+    if(routeName==='shop'){
+     const cartBottom=mini.getBoundingClientRect().bottom;
+     page.style.setProperty('--retail-category-top',(mini.hidden?Math.max(104,col.top+window.scrollY):Math.round(cartBottom+10))+'px');
+    }else page.style.removeProperty('--retail-category-top');
     return;
    }
   }
@@ -243,7 +247,7 @@
   page.style.removeProperty('--retail-category-top');
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
- if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(mini);}
+ if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);}
  function syncCart(){
   try {
    // Preserve group lines until coordinated readiness is known; they aren't counted
@@ -682,7 +686,7 @@
  }
  let selectedIndexCategory='all';
  document.addEventListener('pointerdown',event=>{
-  const open=index.querySelector('.retail-category-nav[data-open]');
+  const open=grid.querySelector('.retail-category-nav[data-open]');
   if(open&&!open.contains(event.target))open.querySelector('.retail-category-toggle').click();
  });
  const indexCategories=[
@@ -696,7 +700,7 @@
   /tote|bag/i.test(name)?'bags':'accessories';
  const indexIsNew=item=>item.q1===true||item.community===true;
  function visualIndex(){
-  const h=el('h1','All Products','sr-only');h.tabIndex=-1;
+  const h=el('h1','Shop','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
   let idle;strip.addEventListener('scroll',()=>{strip.dataset.scrolling='';clearTimeout(idle);idle=setTimeout(()=>delete strip.dataset.scrolling,550);},{passive:true});
   const items=[...launch.filter(indexIsNew),...launch.filter(item=>!indexIsNew(item)),...grid.querySelectorAll('.cultivated-teaser')];
@@ -705,8 +709,6 @@
    const original=future?item:grid.querySelector('#'+item.card);
    const article=el('article');article.dataset.row=original.id;
    const name=future?original.querySelector('h3').textContent:products[item.sku].name;
-   article.dataset.category=indexProductType(name);
-   article.toggleAttribute('data-new-product',!future&&indexIsNew(item));
    const display=el('div','','retail-strip-image');
    if(!future&&item.sku==='cultivated-tote'){
     for(const o of optionList(item,products[item.sku])){
@@ -719,6 +721,22 @@
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
    strip.append(article);
   }
+  index.replaceChildren(h,strip);return h;
+ }
+ function attachProductCategories(){
+  const cards=[];
+  for(const item of launch){
+   const card=grid.querySelector('#'+item.card);
+   if(!card)continue;
+   card.dataset.category=indexProductType(products[item.sku].name);
+   card.toggleAttribute('data-new-product',indexIsNew(item));cards.push(card);
+  }
+  for(const card of grid.querySelectorAll('.cultivated-teaser')){
+   card.dataset.category=indexProductType(card.querySelector('h3').textContent);
+   card.removeAttribute('data-new-product');cards.push(card);
+  }
+  const more=grid.querySelector('.cultivated-teasers');
+  const features=grid.querySelector('.cultivated-featured-grid');
   const activeButton=document.activeElement?.closest('.retail-category-nav button')?.dataset.categoryFilter;
   const categories=el('div','','retail-category-nav');categories.setAttribute('role','group');categories.setAttribute('aria-label','Product categories');
   const toggle=el('button','','retail-category-toggle');toggle.type='button';
@@ -731,11 +749,11 @@
   });
   categories.append(toggle,options);
   const summary=el('p','','sr-only');summary.setAttribute('role','status');
-  const available=indexCategories.filter(([id])=>id==='all'||[...strip.children].some(item=>id==='new'?item.hasAttribute('data-new-product'):item.dataset.category===id));
+  const available=indexCategories.filter(([id])=>id==='all'||cards.some(item=>id==='new'?item.hasAttribute('data-new-product'):item.dataset.category===id));
   if(!available.some(([id])=>id===selectedIndexCategory))selectedIndexCategory='all';
   const apply=()=>{
    let count=0;
-   for(const item of strip.children){
+   for(const item of cards){
     const visible=selectedIndexCategory==='all'||(selectedIndexCategory==='new'?item.hasAttribute('data-new-product'):item.dataset.category===selectedIndexCategory);
     item.hidden=!visible;if(visible)count++;
    }
@@ -744,7 +762,8 @@
    toggle.textContent=label;
    toggle.setAttribute('aria-label','Product categories: '+label);
    summary.textContent=count+(count===1?' product':' products');
-   strip.scrollTop=0;
+   if(features)features.hidden=!Array.from(features.children).some(card=>!card.hidden);
+   if(more)more.hidden=!cards.some(card=>more.contains(card)&&!card.hidden);
    closeCartToColumns();
   };
   for(const [id,label] of available){
@@ -755,10 +774,12 @@
    });
    options.append(b);
   }
-  index.replaceChildren(h,categories,summary,strip);
+  grid.querySelector('.retail-category-nav')?.remove();
+  grid.querySelector('.retail-category-summary')?.remove();
+  summary.classList.add('retail-category-summary');
+  grid.prepend(categories,summary);
   apply();
   if(activeButton)categories.querySelector('[data-category-filter="'+activeButton+'"]')?.focus({preventScroll:true});
-  return h;
  }
  for(const item of launch){
   const card=grid.querySelector('#'+item.card);
@@ -869,11 +890,12 @@
      if(bySku.has(d.sku)&&image)showSnowmanArtWhenReady(image,d);
     }
    }
+   attachProductCategories();
   }
   for(const a of foot.querySelectorAll('[data-foot-shop],[data-foot-all]'))a.removeAttribute('aria-current');
   if(!item&&!cartView&&!isHeld)foot.querySelector(all?'[data-foot-shop]':'[data-foot-all]')?.setAttribute('aria-current','page');
   const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
-  document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
+  document.title=item?products[item.sku].name+' | Cultivated Shop':all?'Shop | CULTIVATED':cartView?'Your Cart | Cultivated Shop':'All Products | CULTIVATED';
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }
  function scrollShopTo(y){
