@@ -563,3 +563,7 @@ body.cultivated-collection{--paper:#fff;background:#fff}
   max-width:calc(100% - 156px);margin-left:max(140px,calc((100% - 670px)/2));margin-right:auto;
  }
 }
+
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route="all"] .retail-mini:not([hidden]){left:var(--retail-cart-columns-left,12px)}
+}

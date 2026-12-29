@@ -143,7 +143,7 @@
  if(flashActive()){
   const strip=el('p','FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
   strip.style.cssText='text-align:center;margin:0;padding:.55rem 1rem;font:600 .8rem/1.4 monospace;background:#111;color:white';
-  nav.after(strip);
+  strip.className='retail-flash-footer';(page.querySelector('.shop-foot')||page.querySelector('main')).after(strip);
   setTimeout(()=>location.reload(),flashEnd-Date.now()+150);
  }
  // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
@@ -212,6 +212,19 @@
    }).catch(()=>{if(readiness===current)readiness=undefined;return undefined;});
   return current.promise;
  }
+ const closeCartToColumns=()=>{
+  if(page.dataset.retailRoute==='all'&&innerWidth>740&&!mini.hidden){
+   const columns=index.querySelector('.retail-strip');
+   if(columns){
+    const left=Math.round(columns.getBoundingClientRect().left-mini.getBoundingClientRect().width-12);
+    page.style.setProperty('--retail-cart-columns-left',Math.max(8,left)+'px');
+    return;
+   }
+  }
+  page.style.removeProperty('--retail-cart-columns-left');
+ };
+ window.addEventListener('resize',closeCartToColumns,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(closeCartToColumns).observe(index);
  function syncCart(){
   try {
    // Preserve group lines until coordinated readiness is known; they aren't counted
@@ -234,12 +247,12 @@
    if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil}));
    else localStorage.removeItem('cultivated-cart-summary-v1');
   }catch{}
-  if(mini.hidden)return;
+  if(mini.hidden){closeCartToColumns();return;}
   const miniSubtotal=el('div','','retail-mini-subtotal');
   miniSubtotal.append('subtotal ',el('span',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View cart',{cartView:true});view.className='retail-mini-pay';
-  mini.append(view);
+  mini.append(view);closeCartToColumns();
  }
  function savedCart(){
   const h=el('h1','ORDER SUMMARY');
@@ -645,8 +658,8 @@
   }
   index.replaceChildren(h,strip);return h;
  }
- nav.querySelector('[data-retail-shop]').href=route({all:true});nav.querySelector('[data-retail-shop]').dataset.retailLink='';
- nav.querySelector('[data-retail-all]').href=route();nav.querySelector('[data-retail-all]').dataset.retailLink='';
+ const shopWordmark=nav.querySelector('[data-retail-home]');
+ if(shopWordmark){shopWordmark.href=route({all:true});shopWordmark.dataset.retailLink='';}
  for(const item of launch){
   const card=grid.querySelector('#'+item.card);
   if(item.sku==='cultivated-tote')card.querySelector('.product-media img').src=optionList(item,products[item.sku])[0].src;
@@ -759,8 +772,8 @@
    if(shippingNote.nextElementSibling===foot)foot.after(shippingNote);
   }
   else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
-  for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
-  if(!item&&!cartView)nav.querySelector(all?'[data-retail-shop]':'[data-retail-all]').setAttribute('aria-current','page');
+  for(const a of foot.querySelectorAll('[data-foot-shop],[data-foot-all]'))a.removeAttribute('aria-current');
+  if(!item&&!cartView&&!isHeld)foot.querySelector(all?'[data-foot-shop]':'[data-foot-all]')?.setAttribute('aria-current','page');
   const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
