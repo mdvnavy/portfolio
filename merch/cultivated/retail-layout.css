@@ -865,3 +865,6 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .cultivated-collection .retail-foot-nav a[aria-current="page"]{text-decoration:none}
 .cultivated-collection .retail-foot-nav a[aria-current="page"]::before{content:"[" / ""}
 .cultivated-collection .retail-foot-nav a[aria-current="page"]::after{content:"]" / ""}
+
+/* The current-page brackets are the footer cue, not an underline. */
+.cultivated-collection .shop-foot .retail-foot-nav a{text-decoration:none!important}

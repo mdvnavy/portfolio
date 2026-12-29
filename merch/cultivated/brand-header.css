@@ -34,3 +34,7 @@
 }
 .cult-policy-header.retail-nav .cult-brand-marks{color:#121212}
 .cult-policy-header [data-retail-home]{grid-column:2}
+
+/* Cultivated keeps native scrolling without showing the tracks or thumbs. */
+html,body,body *{scrollbar-width:none!important;scrollbar-gutter:auto!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,body *::-webkit-scrollbar{display:none!important}
