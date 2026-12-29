@@ -645,8 +645,8 @@
   }
   index.replaceChildren(h,strip);return h;
  }
- nav.querySelector('[data-retail-shop]').href=route();nav.querySelector('[data-retail-shop]').dataset.retailLink='';
- nav.querySelector('[data-retail-all]').href=route({all:true});nav.querySelector('[data-retail-all]').dataset.retailLink='';
+ nav.querySelector('[data-retail-shop]').href=route({all:true});nav.querySelector('[data-retail-shop]').dataset.retailLink='';
+ nav.querySelector('[data-retail-all]').href=route();nav.querySelector('[data-retail-all]').dataset.retailLink='';
  for(const item of launch){
   const card=grid.querySelector('#'+item.card);
   if(item.sku==='cultivated-tote')card.querySelector('.product-media img').src=optionList(item,products[item.sku])[0].src;
@@ -657,7 +657,7 @@
   formatCaption(card,item);
  }
  const foot=page.querySelector('.retail-foot-nav'), shippingNote=page.querySelector('.retail-shipping-note');foot.hidden=false;
- for(const [sel,options] of [['[data-foot-shop]',{}],['[data-foot-all]',{all:true}]]){
+ for(const [sel,options] of [['[data-foot-shop]',{all:true}],['[data-foot-all]',{}]]){
   const a=foot.querySelector(sel);a.href=route(options);a.dataset.retailLink='';
  }
  const title= document.title;
@@ -760,7 +760,7 @@
   }
   else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
-  if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
+  if(!item&&!cartView)nav.querySelector(all?'[data-retail-shop]':'[data-retail-all]').setAttribute('aria-current','page');
   const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
