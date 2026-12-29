@@ -962,36 +962,9 @@
   if(e.key!=='Escape'||e.defaultPrevented||!mobileCart.matches||page.dataset.retailRoute!=='cart'||document.querySelector('dialog[open]'))return;
   e.preventDefault();closeMobileCart();
  });
- let signal=null;
  function openWithSignal(a){
-  const open=()=>{history.pushState({},'',a.href);show(true);};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.documentElement.animate){open();return;}
-  signal?.remove();
-  const stage=el('div','','retail-signal-wipe');
-  stage.setAttribute('aria-hidden','true');
-  const pixels=el('canvas',null,'retail-signal-raster');
-  pixels.width=240;pixels.height=23;
-  const ctx=pixels.getContext('2d');
-  if(!ctx){open();return;}
-  const ink=['#c13d3570','#277a916b','#13131363','#beaf4f4b','#13131332'];
-  // Render fine, broken scanlines in a single pass. Their staggered ends
-  // taper the colour into the page instead of presenting rectangular bars.
-  for(let y=0;y<pixels.height;y++){
-   if(y%5===1||y%7===4)continue;
-   const offset=(y*47)%98, count=2+y%3;
-   for(let i=0;i<count;i++){
-    const x=(offset+i*53+(y%4)*9)%185, span=22+(y*13+i*11)%48;
-    ctx.fillStyle=ink[(y+i*2)%ink.length];
-    ctx.fillRect(x,y,Math.min(span,240-x),1);
-    ctx.fillStyle=ink[(y+i*2+2)%ink.length];
-    ctx.fillRect(Math.min(239,x+span+3),y,Math.min(14,240-x-span-3),1);
-   }
-  }
-  stage.append(pixels);document.body.append(stage);signal=stage;
-  open();
-  const remove=()=>{stage.remove();if(signal===stage)signal=null;};
-  stage.addEventListener('animationend',e=>{if(e.target===stage)remove();});
-  setTimeout(remove,520);
+  window.cultivatedSignalWipe?.();
+  history.pushState({},'',a.href);show(true);
  }
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const next=new URL(a.href);
