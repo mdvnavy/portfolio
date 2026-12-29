@@ -572,3 +572,8 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .retail-mini :is(.retail-mini-edit,.retail-mini-pay){min-height:32px}
 #cultivated-checkout{scroll-margin-block-start:20px}
 .retail-mini-count{font-weight:700}
+
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route]:has(.retail-mini:not([hidden])) .retail-nav [data-retail-cart],
+ .cultivated-collection[data-retail-route="faq"][data-cult-cart-side] .retail-nav [data-retail-cart]{display:none}
+}
