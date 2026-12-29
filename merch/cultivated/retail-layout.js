@@ -441,7 +441,7 @@
   const approvedDestination=()=>marketRegionAllowed(country.value,region.value);
   const supportsCart=(skus,cap)=>{const rows=items();return Array.isArray(skus)&&Number.isSafeInteger(cap)&&cap>0&&rows.length>0&&rows.reduce((sum,x)=>sum+x.quantity,0)<=cap&&rows.every(x=>skus.includes(x.sku));};
   const carrierCartSupported=()=>supportsCart(config?.carrierSkus,config?.carrierMaxItems);
-  const legacyCartSupported=()=>supportsCart(config?.skus,config?.maxItems);
+  const legacyCartSupported=()=>supportsCart(config?.skus,!outsideOntario()&&regularSubtotal()>35000?(config?.freeOntarioMaxItems??config?.maxItems):config?.maxItems);
   const currentQuote=()=>carrierCartSupported()&&!quotePaused()&&approvedDestination()&&!blockedByMinimum()&&quote&&quote.key===fingerprint()&&quote.expiresAt>Date.now()?quote:null;
   function invalidate(){quote=null;pending=false;pendingKey=null;++sequence;clearTimeout(expiryTimer);quoteNote.textContent='';}
   country.onchange=()=>{updateRegions();invalidate();refresh();};
