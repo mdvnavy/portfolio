@@ -587,7 +587,9 @@
   actions.append(pay,remove,keep);
   const productShipping=shippingNote.cloneNode(true);
   productShipping.classList.add('retail-product-shipping');
-  payment.append(price,...(size?[size]:[]),actions,neighbors,productShipping,message);
+  const priceSize=el('div','','retail-price-size');
+  if(size)priceSize.append(price,size);else{priceSize.classList.add('retail-price-only');priceSize.append(price);}
+  payment.append(priceSize,actions,neighbors,productShipping,message);
   if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
   const copy=productDescription(item);

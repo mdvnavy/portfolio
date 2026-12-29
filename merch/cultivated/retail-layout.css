@@ -591,7 +591,6 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 [data-retail-route="product"] .retail-product-info .q1-option-controls label{text-align:left}
 [data-retail-route="product"] .retail-product-info .retail-payment{gap:9px;margin-top:6px}
 [data-retail-route="product"] .retail-product-info .retail-payment .retail-price{margin:0 0 5px;font:400 14px/1.25 var(--retail-mono)}
-[data-retail-route="product"] .retail-product-info .retail-payment>select{width:min(100%,12rem);min-width:0;margin:0;min-height:40px;padding:0}
 [data-retail-route="product"] .retail-product-info .retail-payment>.retail-product-neighbors{
  margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
 }
@@ -609,4 +608,24 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 [data-retail-route="product"] .retail-product-info .retail-product-shipping{margin:0}
 @media(max-width:740px){
  [data-retail-route="product"] .retail-product-info .retail-payment .retail-buy-actions :is(.retail-order,.retail-keep){min-height:44px;padding:5px 0;background-clip:content-box}
+}
+
+[data-retail-route="product"] .retail-product-info .retail-payment{--product-control-row:34px}
+[data-retail-route="product"] .retail-product-info .retail-price-size{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch
+}
+[data-retail-route="product"] .retail-product-info .retail-price-size.retail-price-only>*{grid-column:1/-1}
+[data-retail-route="product"] .retail-product-info .retail-price-size>.retail-price{
+ align-content:center;margin:0;min-height:var(--product-control-row);font-size:clamp(11px,3.25vw,14px)
+}
+[data-retail-route="product"] .retail-product-info .retail-price-size>select{
+ width:100%;min-width:0;margin:0;padding:0;min-height:var(--product-control-row)
+}
+[data-retail-route="product"] .retail-product-info .retail-payment :is(.retail-buy-actions,.retail-product-neighbors)>:is(.retail-order,.retail-keep,a){
+ min-height:var(--product-control-row)
+}
+@media(max-width:740px){[data-retail-route="product"] .retail-product-info .retail-payment{--product-control-row:44px}}
+
+[data-retail-route="product"] .retail-product-info :is(.retail-detail-title,h1,.retail-option,.retail-description){
+ text-align:center;margin-inline:auto
 }
