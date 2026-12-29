@@ -776,64 +776,44 @@
   if(e.key!=='Escape'||e.defaultPrevented||!mobileCart.matches||page.dataset.retailRoute!=='cart'||document.querySelector('dialog[open]'))return;
   e.preventDefault();closeMobileCart();
  });
- let blindReveal=null;
- function openBlindProduct(a){
+ let signal=null;
+ function openWithSignal(a){
   const open=()=>{history.pushState({},'',a.href);show(true);};
-  const frame=a.querySelector('.retail-strip-image:not(.retail-tote-strip)')||a.closest('article')?.querySelector('.product-media'),image=frame?.querySelector('img');
-  if(!image||matchMedia('(prefers-reduced-motion: reduce)').matches){open();return}
-  const box=frame.getBoundingClientRect(),art=image.getBoundingClientRect();
-  if(!box.width||!box.height){open();return}
-  blindReveal?.remove();
-  const effect=el('div','','retail-blind-reveal');effect.setAttribute('aria-hidden','true');
-  const signalWidth=Math.min(innerWidth*.80,520),signalHeight=Math.min(innerHeight*.21,150);
-  Object.assign(effect.style,{left:'50%',top:'50%',translate:'-50% -50%',width:signalWidth+'px',height:signalHeight+'px'});
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
-  const defs=document.createElementNS(ns,'defs');
-  const tones=['#ee4034','#16bdd0','#b2df47'];
-  tones.forEach((tone,i)=>{
-   const f=document.createElementNS(ns,'filter');f.id='retail-blind-chroma-'+i;
-   const flood=document.createElementNS(ns,'feFlood');flood.setAttribute('flood-color',tone);
-   const mask=document.createElementNS(ns,'feComposite');mask.setAttribute('in2','SourceAlpha');mask.setAttribute('operator','in');
-   f.append(flood,mask);defs.append(f);
-  });
-  svg.append(defs);effect.append(svg);
-  function copy(){
-   const pixels=el('canvas');pixels.width=72;pixels.height=Math.max(12,Math.round(72*signalHeight/signalWidth));
-   const ctx=pixels.getContext('2d');
-   if(ctx){
-    const visibleW=Math.min(art.width,box.width), visibleH=Math.min(art.height,box.height);
-    const sourceX=Math.max(0,box.left-art.left)*image.naturalWidth/art.width;
-    const sourceY=Math.max(0,box.top-art.top)*image.naturalHeight/art.height;
-    const sourceW=visibleW*image.naturalWidth/art.width,sourceH=visibleH*image.naturalHeight/art.height;
-    if(image.complete&&sourceW&&sourceH)ctx.drawImage(image,sourceX,sourceY,sourceW,sourceH,0,0,pixels.width,pixels.height);
-    else for(let row=0;row<pixels.height;row+=2){
-     const start=(row*17)%23;
-     ctx.fillStyle=row%4?'#232323':'#707070';
-     ctx.fillRect(start,row,Math.max(15,61-start),1+(row%3));
-    }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.documentElement.animate){open();return;}
+  signal?.remove();
+  const stage=el('div','','retail-signal-wipe');
+  stage.setAttribute('aria-hidden','true');
+  const pixels=el('canvas',null,'retail-signal-raster');
+  pixels.width=240;pixels.height=23;
+  const ctx=pixels.getContext('2d');
+  if(!ctx){open();return;}
+  const ink=['#c13d3570','#277a916b','#13131363','#beaf4f4b','#13131332'];
+  // Render fine, broken scanlines in a single pass. Their staggered ends
+  // taper the colour into the page instead of presenting rectangular bars.
+  for(let y=0;y<pixels.height;y++){
+   if(y%5===1||y%7===4)continue;
+   const offset=(y*47)%98, count=2+y%3;
+   for(let i=0;i<count;i++){
+    const x=(offset+i*53+(y%4)*9)%185, span=22+(y*13+i*11)%48;
+    ctx.fillStyle=ink[(y+i*2)%ink.length];
+    ctx.fillRect(x,y,Math.min(span,240-x),1);
+    ctx.fillStyle=ink[(y+i*2+2)%ink.length];
+    ctx.fillRect(Math.min(239,x+span+3),y,Math.min(14,240-x-span-3),1);
    }
-   return pixels;
   }
-  const original=el('span','','retail-blind-original');original.append(copy());effect.append(original);
-  tones.forEach((_,i)=>{
-   const band=el('span','','retail-blind-chroma');band.dataset.band=String(i);
-   const img=copy();img.style.filter='url(#retail-blind-chroma-'+i+')';band.append(img);effect.append(band);
-  });
-  const tear=el('span','','retail-blind-page-tear');tear.setAttribute('aria-hidden','true');
-  blindReveal=effect;document.body.append(tear,effect);
-  const remove=()=>{effect.remove();tear.remove();if(blindReveal===effect)blindReveal=null;};
-  effect.addEventListener('animationend',e=>{if(e.target===effect)remove()});
-  setTimeout(remove,460);
-  // Open the product in the same activation; the detached crop animates over the new page.
+  stage.append(pixels);document.body.append(stage);signal=stage;
   open();
+  const remove=()=>{stage.remove();if(signal===stage)signal=null;};
+  stage.addEventListener('animationend',e=>{if(e.target===stage)remove();});
+  setTimeout(remove,520);
  }
  document.addEventListener('click',e=>{const a=e.target.closest?.('[data-retail-link]');if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const next=new URL(a.href);
   const navSku=pilot?.skuAt(next.pathname)||next.searchParams.get('product');
-  const imageLink=(page.dataset.retailRoute==='all'&&a.closest('.retail-strip')&&a.querySelector('.retail-strip-image:not(.retail-tote-strip)'))||
-    (page.dataset.retailRoute==='shop'&&a.closest('.grid article')&&a.matches('.retail-media-link,.retail-product-link'));
-  if(imageLink&&next.origin===location.origin&&bySku.has(navSku)){e.preventDefault();openBlindProduct(a);return;}
+  const storeHome=next.pathname==='/merch/cultivated/'&&!navSku&&
+    (!next.searchParams.has('view')||next.searchParams.get('view')==='all');
+  const navigatesStore=next.origin===location.origin&&next.href!==location.href&&(storeHome||bySku.has(navSku));
+  if(navigatesStore){e.preventDefault();openWithSignal(a);return;}
   if(a===cartTrigger&&mobileCart.matches&&page.dataset.retailRoute!=='cart'){
    e.preventDefault();mobileCartReturn={href:location.href,y:page.scrollTop};history.pushState({cultivatedMobileCart:true},'',a.href);show(true);return;
   }

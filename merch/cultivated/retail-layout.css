@@ -510,18 +510,29 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .cultivated-collection[data-retail-route="held"] [data-immersive-product]{text-align:center;padding:clamp(48px,14vh,160px) 18px;}
 .cultivated-collection[data-retail-route="held"] [data-immersive-product] h1{margin:0 0 1rem;}
 
-/* One short synthetic signal break, then the product is stable. */
-.retail-blind-reveal{animation:retail-blind-reveal .36s steps(1,end) both}
-.retail-blind-chroma{animation:retail-blind-shear .36s steps(1,end) both;opacity:.9}
-.retail-blind-chroma[data-band="0"]{--blind-x1:-21px;--blind-x2:11px}
-.retail-blind-chroma[data-band="1"]{--blind-x1:25px;--blind-x2:-14px}
-.retail-blind-chroma[data-band="2"]{--blind-x1:-17px;--blind-x2:13px}
-.retail-blind-page-tear{position:fixed;inset:0;z-index:29;pointer-events:none;background:linear-gradient(90deg,#9f202b40,#14141472 11%,#14141472 89%,#187a8b45);animation:retail-page-tear .34s steps(3,end) both}
-@keyframes retail-page-tear{0%{clip-path:inset(14% 0 60% 0);transform:translateX(-14px)}42%{clip-path:inset(50% 0 39% 0);transform:translateX(12px)}78%,100%{clip-path:inset(90% 0 10% 0);opacity:0}}
-@media(prefers-reduced-motion:reduce){.retail-blind-page-tear{display:none}}
-
-.retail-blind-reveal canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-.retail-blind-original{background:repeating-linear-gradient(0deg,#17171725 0 3px,transparent 3px 6px)}
+/* The incoming page is uncovered by one continuous top-to-bottom signal wipe. */
+.retail-signal-wipe{
+ position:fixed;inset:0;z-index:32;pointer-events:none;
+ background:linear-gradient(to bottom,#fafafa00 0,#fafafa28 12%,#fafafa 30%,#fafafa 100%);
+ animation:retail-signal-wipe .44s cubic-bezier(.36,.02,.25,1) both;
+}
+.retail-signal-raster{
+ position:absolute;display:block;pointer-events:none;image-rendering:pixelated;
+ width:min(96vw,1150px);height:clamp(46px,8.5vh,88px);left:50%;top:0;
+ transform:translate(-50%,-36%);opacity:.9;
+ animation:retail-signal-edges .44s ease-out both;
+}
+@keyframes retail-signal-wipe{
+ from{transform:translateY(-7%);opacity:.96}
+ to{transform:translateY(112%);opacity:.72}
+}
+@keyframes retail-signal-edges{
+ 0%{opacity:.22;transform:translate(-50%,-36%)}
+ 22%{opacity:.9;transform:translate(-49%,-36%)}
+ 78%{opacity:.72;transform:translate(-50.4%,-36%)}
+ 100%{opacity:0;transform:translate(-50%,-36%)}
+}
+@media(prefers-reduced-motion:reduce){.retail-signal-wipe{display:none}}
 
 /* Square transparent store-card exports match the approved Q1 framing. */
 .cultivated-collection[data-retail-route="shop"] .grid .product-media img[data-garment-framed]{
