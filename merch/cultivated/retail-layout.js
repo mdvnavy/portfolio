@@ -558,7 +558,7 @@
   const description=copy?el('p',copy,'retail-description'):null;
   function describe(text){
    if(!description)return;
-   const label='heart-R',at=item.sku==='community-white-tee'?text.indexOf(label):-1;
+   const label=text.includes('navy heart-R')?'navy heart-R':'heart-R',at=item.sku==='community-white-tee'?text.indexOf(label):-1;
    if(at<0){description.textContent=text;return;}
    const mark=el('img');
    mark.src='/merch/cultivated/q1-community/community-heart-registration-navy.png';
