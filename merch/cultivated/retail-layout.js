@@ -227,15 +227,20 @@
   return current.promise;
  }
  const closeCartToColumns=()=>{
-  if(page.dataset.retailRoute==='all'&&innerWidth>740&&!mini.hidden){
+  const cats=index.querySelector('.retail-category-nav');
+  if(page.dataset.retailRoute==='all'&&innerWidth>740&&cats){
    const columns=index.querySelector('.retail-strip');
    if(columns){
-    const left=Math.round(columns.getBoundingClientRect().left-mini.getBoundingClientRect().width-12);
+    const col=columns.getBoundingClientRect(),width=cats.getBoundingClientRect().width;
+    const left=Math.round(col.left-width-12);
     page.style.setProperty('--retail-cart-columns-left',Math.max(8,left)+'px');
+    const cartBottom=mini.getBoundingClientRect().bottom;
+    page.style.setProperty('--retail-category-top',(mini.hidden?Math.max(104,col.top+window.scrollY):Math.round(cartBottom+10))+'px');
     return;
    }
   }
   page.style.removeProperty('--retail-cart-columns-left');
+  page.style.removeProperty('--retail-category-top');
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
  if('ResizeObserver' in window)new ResizeObserver(closeCartToColumns).observe(index);
@@ -675,16 +680,33 @@
   if(image.getAttribute('src')!==src) image.src=src;
   reveal();
  }
+ let selectedIndexCategory='all';
+ document.addEventListener('pointerdown',event=>{
+  const open=index.querySelector('.retail-category-nav[data-open]');
+  if(open&&!open.contains(event.target))open.querySelector('.retail-category-toggle').click();
+ });
+ const indexCategories=[
+  ['all','All Products'],['new','New'],['tees','T-shirts'],['hoodies','Hoodies'],
+  ['sweats','Sweatshirts'],['bags','Bags'],['accessories','Accessories']
+ ];
+ const indexProductType=name=>
+  /hoodie|hooded/i.test(name)?'hoodies':
+  /crewneck|sweatshirt|sweater/i.test(name)?'sweats':
+  /t[- ]?shirt|tee/i.test(name)?'tees':
+  /tote|bag/i.test(name)?'bags':'accessories';
+ const indexIsNew=item=>item.q1===true||item.community===true;
  function visualIndex(){
   const h=el('h1','All Products','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
   let idle;strip.addEventListener('scroll',()=>{strip.dataset.scrolling='';clearTimeout(idle);idle=setTimeout(()=>delete strip.dataset.scrolling,550);},{passive:true});
-  const items=[...launch,...grid.querySelectorAll('.cultivated-teaser')];
+  const items=[...launch.filter(indexIsNew),...launch.filter(item=>!indexIsNew(item)),...grid.querySelectorAll('.cultivated-teaser')];
   for(const item of items){
    const future=item instanceof HTMLElement;
    const original=future?item:grid.querySelector('#'+item.card);
    const article=el('article');article.dataset.row=original.id;
    const name=future?original.querySelector('h3').textContent:products[item.sku].name;
+   article.dataset.category=indexProductType(name);
+   article.toggleAttribute('data-new-product',!future&&indexIsNew(item));
    const display=el('div','','retail-strip-image');
    if(!future&&item.sku==='cultivated-tote'){
     for(const o of optionList(item,products[item.sku])){
@@ -697,7 +719,46 @@
    else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
    strip.append(article);
   }
-  index.replaceChildren(h,strip);return h;
+  const activeButton=document.activeElement?.closest('.retail-category-nav button')?.dataset.categoryFilter;
+  const categories=el('div','','retail-category-nav');categories.setAttribute('role','group');categories.setAttribute('aria-label','Product categories');
+  const toggle=el('button','','retail-category-toggle');toggle.type='button';
+  toggle.setAttribute('aria-controls','cultivated-category-options');toggle.setAttribute('aria-expanded','false');
+  const options=el('div','','retail-category-options');options.id='cultivated-category-options';
+  const setOpen=open=>{categories.toggleAttribute('data-open',open);toggle.setAttribute('aria-expanded',String(open));};
+  toggle.addEventListener('click',()=>setOpen(!categories.hasAttribute('data-open')));
+  categories.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&categories.hasAttribute('data-open')){setOpen(false);toggle.focus();}
+  });
+  categories.append(toggle,options);
+  const summary=el('p','','sr-only');summary.setAttribute('role','status');
+  const available=indexCategories.filter(([id])=>id==='all'||[...strip.children].some(item=>id==='new'?item.hasAttribute('data-new-product'):item.dataset.category===id));
+  if(!available.some(([id])=>id===selectedIndexCategory))selectedIndexCategory='all';
+  const apply=()=>{
+   let count=0;
+   for(const item of strip.children){
+    const visible=selectedIndexCategory==='all'||(selectedIndexCategory==='new'?item.hasAttribute('data-new-product'):item.dataset.category===selectedIndexCategory);
+    item.hidden=!visible;if(visible)count++;
+   }
+   for(const b of options.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.categoryFilter===selectedIndexCategory));
+   const label=available.find(([id])=>id===selectedIndexCategory)?.[1]||'All Products';
+   toggle.textContent=label;
+   toggle.setAttribute('aria-label','Product categories: '+label);
+   summary.textContent=count+(count===1?' product':' products');
+   strip.scrollTop=0;
+   closeCartToColumns();
+  };
+  for(const [id,label] of available){
+   const b=el('button',label);b.type='button';b.dataset.categoryFilter=id;
+   b.addEventListener('click',()=>{
+    selectedIndexCategory=id;apply();
+    if(categories.hasAttribute('data-open')){setOpen(false);toggle.focus();}
+   });
+   options.append(b);
+  }
+  index.replaceChildren(h,categories,summary,strip);
+  apply();
+  if(activeButton)categories.querySelector('[data-category-filter="'+activeButton+'"]')?.focus({preventScroll:true});
+  return h;
  }
  for(const item of launch){
   const card=grid.querySelector('#'+item.card);
