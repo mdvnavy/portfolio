@@ -629,3 +629,17 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 [data-retail-route="product"] .retail-product-info :is(.retail-detail-title,h1,.retail-option,.retail-description){
  text-align:center;margin-inline:auto
 }
+
+/* Size measurement content opens out of flow, without moving the garment. */
+.retail-size-chart-trigger,.retail-size-chart-close{
+ font:inherit;min-height:38px;padding:0 5px;background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer
+}
+.retail-size-dialog{
+ box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);
+ margin:auto;padding:16px;border:0;overflow:auto;background:#fff;color:#151515;text-align:left
+}
+.retail-size-dialog::backdrop{background:rgb(18 26 21 / .4)}
+.retail-size-dialog-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.retail-size-dialog h2{margin:0;font:700 16px/1.3 var(--retail-mono)}
+.retail-size-dialog .retail-size-table{margin-block:12px}
+.retail-size-dialog :is(td,th){overflow-wrap:anywhere}

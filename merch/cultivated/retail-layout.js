@@ -134,6 +134,21 @@
    }
    block.append(table,el('p','Chest is measured around the garment. Back length runs from the high shoulder point to the back hem; sleeve length starts at the centre back neck and runs over the shoulder.'));
   }
+  if(typeof globalThis.HTMLDialogElement?.prototype?.showModal==='function'){
+   const widget=el('div','','retail-size-guide');
+   const trigger=el('button',summary.textContent,'retail-size-chart-trigger');trigger.type='button';
+   trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','cultivated-size-chart');
+   const dialog=el('dialog','','retail-size-dialog');dialog.id='cultivated-size-chart';
+   dialog.setAttribute('aria-labelledby','cultivated-size-chart-title');
+   const heading=el('h2',summary.textContent);heading.id='cultivated-size-chart-title';
+   const close=el('button','Close','retail-size-chart-close');close.type='button';
+   const top=el('header','','retail-size-dialog-title');top.append(heading,close);
+   dialog.append(top,...Array.from(block.children).slice(1));
+   trigger.onclick=()=>{if(!dialog.open){dialog.showModal();close.focus({preventScroll:true});}};
+   close.onclick=()=>dialog.close();
+   dialog.addEventListener('close',()=>{if(trigger.isConnected)trigger.focus({preventScroll:true});});
+   widget.append(trigger,dialog);return widget;
+  }
   return block;
  }
  const priceLabel=cents=>formatCents(cents)+' CAD';
