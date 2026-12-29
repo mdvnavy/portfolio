@@ -305,13 +305,13 @@
 /* Leave the Snowman card/link intact when its approved image is not yet decoded. */
 img[data-snowman-art]:not([data-snowman-art="ready"]){visibility:hidden}
 
-.retail-subscribe{box-sizing:border-box;width:min(100% - 2rem,24rem);padding:1.5rem;border:0;background:var(--retail-paper,#fff);color:var(--retail-ink,#19251d);text-align:center}
+.retail-subscribe{font:400 15px/1.45 var(--retail-mono);text-transform:uppercase;box-sizing:border-box;width:min(100% - 2rem,24rem);padding:1.5rem;border:0;background:var(--retail-paper,#fff);color:var(--retail-ink,#19251d);text-align:center}
 .retail-subscribe[open]{display:grid;gap:14px}
 .retail-subscribe::backdrop{background:rgb(18 26 21 / .5)}
-.retail-subscribe h2{margin:0;font:650 1.5rem/1.2 system-ui,sans-serif}
+.retail-subscribe h2{margin:0;font:650 1.5rem/1.2 var(--retail-mono)}
 .retail-subscribe p{margin:0}
 .retail-subscribe .retail-order,.retail-subscribe button{min-height:44px}
-.retail-subscribe .retail-order{display:flex;align-items:center;justify-content:center}
+.retail-subscribe .retail-order{display:flex;align-items:center;justify-content:center;font:700 12px/1.4 var(--retail-mono)}
 .retail-subscribe button{display:block;margin:0 auto;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .retail-subscribe :focus-visible{outline:2px solid var(--retail-accent,#224532);outline-offset:3px}
 
