@@ -1,7 +1,8 @@
+@font-face{font-family:CultivatedCommit;src:url('/merch/cultivated/fonts/CommitMonoV143-VF.woff2') format('woff2');font-weight:100 900;font-display:swap}
 /* Brand and help pages keep the same desktop cart as the store. */
 .cult-side-cart{display:none}
 @media(min-width:741px){
- .cult-side-cart:not([hidden]){position:fixed;inset:50% auto auto max(12px,calc(50% - 510px));transform:translateY(-50%);z-index:8;width:138px;display:grid;gap:4px;text-align:center;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+ .cult-side-cart:not([hidden]){position:fixed;inset:50% auto auto max(12px,calc(50% - 510px));transform:translateY(-50%);z-index:8;width:138px;display:grid;gap:4px;text-align:center;font:12px/1.45 CultivatedCommit,monospace}
  .cult-side-cart>div{background:#eeeee8;padding:4px 5px}
  .cult-side-cart>a{display:grid;place-items:center;min-height:28px;padding:3px 5px;background:#264734;color:#fff;text-decoration:none;font-weight:700}
  .cult-side-cart>a:focus-visible{outline:2px solid #264734;outline-offset:3px}

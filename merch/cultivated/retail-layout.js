@@ -157,8 +157,7 @@
    :[document.createTextNode(prefix+priceLabel(regular))];
  if(flashActive()){
   const strip=el('p','FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
-  strip.style.cssText='text-align:center;margin:0;padding:.55rem 1rem;font:600 .8rem/1.4 monospace;background:#111;color:white';
-  strip.className='retail-flash-footer';(page.querySelector('.shop-foot')||page.querySelector('main')).after(strip);
+  strip.className='retail-flash-footer';page.append(strip);
   setTimeout(()=>location.reload(),flashEnd-Date.now()+150);
  }
  // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
@@ -600,8 +599,7 @@
   const neighbors=el('nav','','retail-product-neighbors');
   neighbors.setAttribute('aria-label','Browse products');neighbors.append(previousLink,nextLink);
   actions.append(pay,remove,keep);
-  const productShipping=shippingNote.cloneNode(true);
-  productShipping.classList.add('retail-product-shipping');
+  const productShipping=el('p','* Free Ontario shipping on eligible orders over CA$350.','retail-product-shipping');
   const priceSize=el('div','','retail-price-size');
   if(size)priceSize.append(price,size);else{priceSize.classList.add('retail-price-only');priceSize.append(price);}
   payment.append(priceSize,actions,neighbors,productShipping,message);
@@ -740,7 +738,7 @@
   if(pilot?.path(item.sku))for(const a of card.querySelectorAll('.retail-media-link,.retail-product-link'))a.href=route({sku:item.sku});
   formatCaption(card,item);
  }
- const foot=page.querySelector('.retail-foot-nav'), shippingNote=page.querySelector('.retail-shipping-note');foot.hidden=false;
+ const foot=page.querySelector('.retail-foot-nav');foot.hidden=false;
  for(const [sel,options] of [['[data-foot-shop]',{all:true}],['[data-foot-all]',{}]]){
   const a=foot.querySelector(sel);a.href=route(options);a.dataset.retailLink='';
  }
@@ -840,9 +838,7 @@
      if(bySku.has(d.sku)&&image)showSnowmanArtWhenReady(image,d);
     }
    }
-   if(shippingNote.nextElementSibling===foot)foot.after(shippingNote);
   }
-  else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of foot.querySelectorAll('[data-foot-shop],[data-foot-all]'))a.removeAttribute('aria-current');
   if(!item&&!cartView&&!isHeld)foot.querySelector(all?'[data-foot-shop]':'[data-foot-all]')?.setAttribute('aria-current','page');
   const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
