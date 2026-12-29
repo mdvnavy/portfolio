@@ -737,6 +737,23 @@
   }
   const more=grid.querySelector('.cultivated-teasers');
   const features=grid.querySelector('.cultivated-featured-grid');
+  let viewport=grid.querySelector('.retail-catalog-viewport');
+  if(!viewport&&features){
+   viewport=el('div','','retail-catalog-viewport');
+   viewport.tabIndex=0;viewport.id='cultivated-catalog';
+   viewport.setAttribute('role','region');viewport.setAttribute('aria-label','All Products grid');
+   features.before(viewport);viewport.append(features);if(more)viewport.append(more);
+   viewport.addEventListener('keydown',event=>{
+    if(event.target!==viewport||!['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(event.key))return;
+    event.preventDefault();
+    const row=parseFloat(getComputedStyle(features).gridAutoRows)||0;
+    const gap=parseFloat(getComputedStyle(features).rowGap)||0;
+    const step=row+gap;if(!step)return;
+    const position=Math.round(viewport.scrollTop/step);
+    const top=event.key==='Home'?0:event.key==='End'?viewport.scrollHeight:(position+(['ArrowDown','PageDown'].includes(event.key)?1:-1))*step;
+    viewport.scrollTo({top,behavior:'instant'});
+   });
+  }
   const activeButton=document.activeElement?.closest('.retail-category-nav button')?.dataset.categoryFilter;
   const categories=el('div','','retail-category-nav');categories.setAttribute('role','group');categories.setAttribute('aria-label','Product categories');
   const toggle=el('button','','retail-category-toggle');toggle.type='button';
@@ -769,7 +786,7 @@
   for(const [id,label] of available){
    const b=el('button',label);b.type='button';b.dataset.categoryFilter=id;
    b.addEventListener('click',()=>{
-    selectedIndexCategory=id;apply();
+    selectedIndexCategory=id;apply();if(viewport)viewport.scrollTop=0;
     if(categories.hasAttribute('data-open')){setOpen(false);toggle.focus();}
    });
    options.append(b);
