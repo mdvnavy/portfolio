@@ -8,6 +8,19 @@
  let combinedMounted=false, combinedReadiness="pending";
  const pilotPage=()=>pilot?.skuAt(location.pathname);
  const cartTrigger=nav.querySelector('[data-retail-cart]');
+ const shopStage=document.createElement('div');shopStage.className='retail-shop-stage';
+ const navHome=document.createComment('store navigation home');
+ const catalogHomes=new Map([[grid,document.createComment('All Products content home')],[index,document.createComment('Shop grid home')]]);
+ nav.before(navHome);
+ for(const [target,marker] of catalogHomes)target.before(marker);
+ let stageContent=null;
+ function mountShopStage(target){
+  if(target===stageContent)return;
+  if(stageContent)catalogHomes.get(stageContent).after(stageContent);
+  if(target){catalogHomes.get(target).after(shopStage);shopStage.append(nav,target);}
+  else{navHome.after(nav);shopStage.remove();}
+  stageContent=target;
+ }
  const mobileCart=matchMedia('(max-width:740px)');
  let mobileCartReturn=null;
  const launch=[
@@ -251,6 +264,10 @@
      const cartBottom=mini.getBoundingClientRect().bottom;
      page.style.setProperty('--retail-category-top',(mini.hidden?top:Math.round(cartBottom+10))+'px');
     }else{
+     const half=mini.getBoundingClientRect().height/2;
+     const cap=innerHeight-half-(parseFloat(page.style.getPropertyValue('--retail-sale-height'))||0)-8;
+     const midpoint=col.top+col.height/2;
+     page.style.setProperty('--retail-shop-cart-center',Math.round(Math.max(half+8,Math.min(cap,midpoint)))+'px');
      page.style.removeProperty('--retail-catalog-cart-top');
      page.style.removeProperty('--retail-category-top');
     }
@@ -260,9 +277,10 @@
   page.style.removeProperty('--retail-cart-columns-left');
   page.style.removeProperty('--retail-category-top');
   page.style.removeProperty('--retail-catalog-cart-top');
+  page.style.removeProperty('--retail-shop-cart-center');
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
- window.addEventListener('scroll',()=>{if(page.dataset.retailRoute==='shop'&&innerWidth>740)closeCartToColumns();},{passive:true});
+ window.addEventListener('scroll',()=>{if(['shop','all'].includes(page.dataset.retailRoute)&&innerWidth>740)closeCartToColumns();},{passive:true});
  if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);positionRails.observe(nav);positionRails.observe(cartTrigger);}
  function syncCart(){
   try {
@@ -912,6 +930,7 @@
    }
   }
   page.dataset.retailRoute=item?'product':isHeld?'held':all?'all':cartView?'cart':'shop';
+  mountShopStage(all?index:page.dataset.retailRoute==='shop'?grid:null);
   if(page.dataset.retailRoute==='shop'){
    if(!shopPaletteSet){
     shopPaletteSet=true;
