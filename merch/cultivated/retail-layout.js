@@ -9,13 +9,10 @@
  const pilotPage=()=>pilot?.skuAt(location.pathname);
  const cartTrigger=nav.querySelector('[data-retail-cart]');
  const mobileCart=matchMedia('(max-width:740px)');
- const cartHome=document.createComment('shop cart placement');cartTrigger.before(cartHome);
- function placeCart(){
-  const actions=mobileCart.matches&&page.dataset.retailRoute==='product'?panel.querySelector('.retail-buy-actions'):null;
-  if(actions){if(cartTrigger.parentElement!==actions)actions.append(cartTrigger);}
-  else if(cartHome.nextSibling!==cartTrigger)cartHome.after(cartTrigger);
- }
- mobileCart.addEventListener('change',placeCart);
+ // The cart remains independent of both the product controls and the scroll-away header.
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+  page.toggleAttribute('data-retail-nav-offscreen',!entries[0].isIntersecting);
+ },{threshold:0}).observe(nav);
  let mobileCartReturn=null;
  const launch=[
   {sku:'cultivated-uzi-jt-t-shirt',card:'photo-tee',graphic:'5 × 6.24',cents:8500,photoDrop:true,choice:'Made to order.'},
@@ -227,6 +224,7 @@
    localStorage.setItem(storage,JSON.stringify([...cart,...held]));
   }catch{}
   const visible=visibleCart(),count=countUnits(visible);
+  page.toggleAttribute('data-retail-cart-filled',count>0);
   const cartTarget=cartTrigger;
   cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
   cartTarget.querySelector('[data-count]').textContent=count;
@@ -664,7 +662,7 @@
  orderStatus.hidden=true;
  nav.after(orderStatus);
  let shopPaletteSet=false;
- const garmentFrames={"wave-2/cultivated-dear-santa-letter-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp","wave-2/cultivated-dear-santa-letter-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp","wave-2/cultivated-on-ice-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp","wave-2/cultivated-on-ice-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp","wave-2/cultivated-santa-shush-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp","wave-2/cultivated-santa-shush-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp","wave-2/cultivated-snow-globe-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp","wave-2/cultivated-snow-globe-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp","wave-2/cultivated-snowman-tee-alt-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp","wave-2/cultivated-snowman-tee-alt-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp","wave-2/cultivated-snowman-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp","wave-2/cultivated-snowman-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp","basics/3c-logo-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-black.webp","basics/3c-logo-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-ivory.webp","basics/3c-logo-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp","basics/3c-logo-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black.webp","basics/3c-logo-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-white.webp","basics/wordmark-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-black.webp","basics/wordmark-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-ivory.webp","basics/wordmark-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-black.webp","basics/wordmark-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-ivory.webp","basics/wordmark-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp","basics/wordmark-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black.webp","basics/wordmark-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-white.webp","private-drop/photo-tee-high-guide.webp":"/merch/cultivated/shop-framing/private-drop-photo-tee-high-guide.webp","private-drop/photo-crewneck.png":"/merch/cultivated/shop-framing/private-drop-photo-crewneck.webp","private-drop/photo-hoodie-print-scale.png":"/merch/cultivated/shop-framing/private-drop-photo-hoodie-print-scale.webp","high-guide-transparent.webp":"/merch/cultivated/shop-framing/high-guide-transparent.webp","tis-the-season-shop-frame.webp":"/merch/cultivated/shop-framing/tis-the-season-shop-frame.webp"};
+ const garmentFrames={"wave-2/cultivated-dear-santa-letter-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp","wave-2/cultivated-dear-santa-letter-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp","wave-2/cultivated-on-ice-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp","wave-2/cultivated-on-ice-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp","wave-2/cultivated-santa-shush-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp","wave-2/cultivated-santa-shush-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp","wave-2/cultivated-snow-globe-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp","wave-2/cultivated-snow-globe-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp","wave-2/cultivated-snowman-tee-alt-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp","wave-2/cultivated-snowman-tee-alt-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp","wave-2/cultivated-snowman-tee-black-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp","wave-2/cultivated-snowman-tee-white-approved.webp":"/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp","basics/3c-logo-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-black-v2.webp","basics/3c-logo-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-ivory-v2.webp","basics/3c-logo-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp","basics/3c-logo-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black.webp","basics/3c-logo-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-white.webp","basics/wordmark-hooded-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-black-v2.webp","basics/wordmark-hooded-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-ivory-v2.webp","basics/wordmark-sweater-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-black.webp","basics/wordmark-sweater-ivory.webp":"/merch/cultivated/shop-framing/basics-wordmark-sweater-ivory.webp","basics/wordmark-t-shirt-black-high-guide.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp","basics/wordmark-t-shirt-black.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black.webp","basics/wordmark-t-shirt-white.webp":"/merch/cultivated/shop-framing/basics-wordmark-t-shirt-white.webp","private-drop/photo-tee-high-guide.webp":"/merch/cultivated/shop-framing/private-drop-photo-tee-high-guide.webp","private-drop/photo-crewneck.png":"/merch/cultivated/shop-framing/private-drop-photo-crewneck.webp","private-drop/photo-hoodie-print-scale.png":"/merch/cultivated/shop-framing/private-drop-photo-hoodie-print-scale-v2.webp","high-guide-transparent.webp":"/merch/cultivated/shop-framing/high-guide-transparent.webp","tis-the-season-shop-frame.webp":"/merch/cultivated/shop-framing/tis-the-season-shop-frame.webp"};
  const framedSource=value=>{
   if(!value)return null;
   const path=new URL(value,new URL('/merch/cultivated/',location.origin)).pathname;
@@ -724,7 +722,6 @@
   }
  }
  function show(focus){
-  if(cartHome.nextSibling!==cartTrigger)cartHome.after(cartTrigger);
   cleanup();cleanup=()=>{};const q=new URL(location.href).searchParams;
   const returned=q.get('checkout')||q.get('shipping');
   orderStatus.hidden=returned!=='complete'&&returned!=='cancelled';
@@ -760,7 +757,7 @@
   else if(foot.nextElementSibling===shippingNote)foot.before(shippingNote);
   for(const a of nav.querySelectorAll('a'))a.removeAttribute('aria-current');
   if(!item&&!cartView)nav.querySelector(all?'[data-retail-all]':'[data-retail-shop]').setAttribute('aria-current','page');
-  const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');placeCart();syncCart();
+  const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'All Products | 2027 Q1 | Cultivated Shop':cartView?'Your Cart | Cultivated Shop':title;
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }
@@ -931,7 +928,10 @@
   const q=new URL(location.href).searchParams;
   // Don't replace an active checkout form or disturb its values. A held group cart
   // may initially show the empty state, but re-render only before an active form.
-  if(q.get('view')==='cart'&&panel.querySelector('.retail-checkout')){return;}
+  if(q.get('view')==='cart'&&panel.querySelector('.retail-checkout')){syncCart();return;}
+  // A late catalog response must not replace an already usable product
+  // form and discard a size, colour or the shopper's current focus.
+  if(page.dataset.retailRoute==='product'&&panel.querySelector('.retail-product')){syncCart();return;}
   show(false);
  }).catch(()=>{});
 

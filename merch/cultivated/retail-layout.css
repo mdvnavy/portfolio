@@ -538,3 +538,18 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .cultivated-collection[data-retail-route="shop"] .grid .product-media img[data-garment-framed]{
  position:absolute!important;inset:0!important;transform:none!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;mix-blend-mode:normal;
 }
+
+/* Navigation stays in document flow, including when a cart subtotal is present. */
+.cultivated-collection[data-retail-route] .rail,
+.cultivated-collection[data-retail-route] .retail-nav{position:relative;top:auto;z-index:auto}
+.cultivated-collection[data-retail-route] .retail-mini:not([hidden]){position:static;inset:auto;z-index:auto;margin:0 auto 10px}
+@media(max-width:740px){
+ .cultivated-collection[data-retail-route]:not([data-retail-route="cart"]){scroll-padding-block-start:8px}
+}
+
+@media(min-width:741px){
+ .cultivated-collection[data-retail-nav-offscreen][data-retail-cart-filled]:not([data-retail-route="cart"]) .retail-nav .retail-cart-icon{
+  position:fixed;inset:auto max(20px,calc(env(safe-area-inset-right,0px) + 12px)) max(20px,calc(env(safe-area-inset-bottom,0px) + 12px)) auto;
+  z-index:7;margin:0;min-inline-size:44px;min-block-size:44px;justify-content:center;padding:4px 8px;border:0;background:var(--retail-paper,#fff);
+ }
+}
