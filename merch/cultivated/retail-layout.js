@@ -158,6 +158,10 @@
  if(flashActive()){
   const strip=el('p','FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
   strip.className='retail-flash-footer';page.append(strip);
+  const reserveBanner=()=>page.style.setProperty('--retail-sale-height',Math.ceil(strip.getBoundingClientRect().height)+'px');
+  reserveBanner();
+  if('ResizeObserver' in window)new ResizeObserver(reserveBanner).observe(strip);
+  else window.addEventListener('resize',reserveBanner,{passive:true});
   setTimeout(()=>location.reload(),flashEnd-Date.now()+150);
  }
  // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
@@ -228,6 +232,10 @@
  }
  const closeCartToColumns=()=>{
   const routeName=page.dataset.retailRoute;
+  if(routeName==='shop'&&innerWidth<=740){
+   const cartWidth=cartTrigger.getBoundingClientRect().width;
+   if(cartWidth>0)page.style.setProperty('--retail-mobile-cart-width',Math.ceil(cartWidth)+'px');
+  }
   const cats=grid.querySelector('.retail-category-nav');
   if(innerWidth>740&&(routeName==='all'&&!mini.hidden||routeName==='shop'&&cats)){
    const columns=routeName==='all'?index.querySelector('.retail-strip'):grid.querySelector('.cultivated-featured-grid');
@@ -255,7 +263,7 @@
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
  window.addEventListener('scroll',()=>{if(page.dataset.retailRoute==='shop'&&innerWidth>740)closeCartToColumns();},{passive:true});
- if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);positionRails.observe(nav);}
+ if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);positionRails.observe(nav);positionRails.observe(cartTrigger);}
  function syncCart(){
   try {
    // Preserve group lines until coordinated readiness is known; they aren't counted

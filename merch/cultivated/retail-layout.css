@@ -735,7 +735,8 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 @media(max-width:740px){
  .cultivated-collection[data-retail-route="shop"] .retail-category-nav{
   position:fixed;inset:auto auto calc(12px + env(safe-area-inset-bottom,0px)) max(12px,calc(env(safe-area-inset-left,0px) + 8px));
-  display:block;width:min(172px,calc(100vw - 86px));margin:0;z-index:8
+  left:auto;right:calc(max(12px,calc(env(safe-area-inset-right,0px) + 8px)) + var(--retail-mobile-cart-width,44px) + 8px);
+  display:block;width:min(172px,calc(100vw - 98px));margin:0;z-index:8
  }
  .retail-category-nav .retail-category-toggle{
   display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--retail-wash,#f1f1ed);color:#121212;text-align:left
@@ -788,5 +789,29 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  [data-standard-grid] .retail-catalog-viewport{
   --catalog-row:clamp(100px,calc((100dvh - 230px)/3),180px);--catalog-gap:8px;
   max-block-size:calc(3 * var(--catalog-row) + 2 * var(--catalog-gap));
+ }
+}
+
+/* Keep the live sale beneath the cart rather than covering any storefront controls. */
+.cultivated-collection:has(>.retail-flash-footer){
+ --sale-rail-space:var(--retail-sale-height,36px);padding-bottom:var(--sale-rail-space)
+}
+.cultivated-collection>.retail-flash-footer{
+ position:fixed;inset:auto 0 0;z-index:9;min-height:32px;
+ padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+ font-size:clamp(10px,3.2vw,12.8px);align-content:center
+}
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
+  max-height:calc(100dvh - var(--retail-category-top,142px) - var(--sale-rail-space) - 10px)
+ }
+}
+@media(max-width:740px){
+ .cultivated-collection[data-retail-route]:not([data-retail-route="cart"]):has(>.retail-flash-footer){
+  block-size:calc(100dvh - 64px - var(--sale-rail-space));padding-bottom:0
+ }
+ .cultivated-collection[data-retail-route]:has(>.retail-flash-footer) .retail-nav .retail-cart-icon,
+ .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
+  bottom:calc(var(--sale-rail-space) + 8px)
  }
 }
