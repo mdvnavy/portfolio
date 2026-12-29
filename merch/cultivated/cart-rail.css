@@ -11,3 +11,5 @@
  body[data-cult-cart-side][data-retail-route="faq"] .faq-main{width:min(700px,calc(100% - 156px));margin-left:max(140px,calc((100% - 700px)/2));margin-right:auto}
 }
 @media(min-width:741px){body[data-cult-cart-side]:not([data-retail-route="faq"]) main{max-width:min(710px,calc(100% - 268px))}}
+@media(min-width:741px){.cult-side-cart>a{min-height:32px}.cult-side-cart>a.cult-side-edit{background:#151515}}
+.cult-side-count{font-weight:700}

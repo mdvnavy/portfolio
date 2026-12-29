@@ -567,3 +567,8 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 @media(min-width:741px){
  .cultivated-collection[data-retail-route="all"] .retail-mini:not([hidden]){left:var(--retail-cart-columns-left,12px)}
 }
+
+.retail-mini-edit{background:#151515}
+.retail-mini :is(.retail-mini-edit,.retail-mini-pay){min-height:32px}
+#cultivated-checkout{scroll-margin-block-start:20px}
+.retail-mini-count{font-weight:700}

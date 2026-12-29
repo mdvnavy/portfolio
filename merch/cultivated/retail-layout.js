@@ -249,10 +249,11 @@
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  miniSubtotal.append('subtotal ',el('span',formatCents(subtotal),'retail-mini-amount'));
+  miniSubtotal.append('subtotal ',el('em',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
-  const view=link('View cart',{cartView:true});view.className='retail-mini-pay';
-  mini.append(view);closeCartToColumns();
+  const view=link('View/edit cart',{cartView:true});view.className='retail-mini-edit';
+  const checkout=el('a','Checkout now','retail-mini-pay');checkout.href=route({cartView:true})+'#cultivated-checkout';
+  mini.append(view,checkout);closeCartToColumns();
  }
  function savedCart(){
   const h=el('h1','ORDER SUMMARY');
@@ -306,13 +307,16 @@
    stepper.append(minus,value,plus);quantityRows.push(refreshLine);
    tools.append(linePrice,stepper,remove);row.append(image,info,tools);body.append(row);
   }
-  const checkoutBlock=el('div','','retail-checkout-wrap');
+  const checkoutBlock=el('div','','retail-checkout-wrap');checkoutBlock.id='cultivated-checkout';checkoutBlock.tabIndex=-1;checkoutBlock.setAttribute('aria-label','Checkout options');
   updateQuantities();
   body.append(checkoutBlock,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;
   if(visible.some(needsColourConfirm)){
    const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;
    checkoutBlock.append(el('p','Confirm the updated colour above to continue.','retail-help'),blocked);
   }else syncCheckout=mountCartCheckout(checkoutBlock,items,subtotal,regularSubtotal,()=>active,setCheckoutBusy);
+  if(location.hash==='#cultivated-checkout')requestAnimationFrame(()=>{
+   if(checkoutBlock.isConnected){checkoutBlock.scrollIntoView({block:'start'});checkoutBlock.focus({preventScroll:true});}
+  });
   return h;
  }
  function mountCartCheckout(container,items,subtotal,regularSubtotal,active,setCheckoutBusy){
