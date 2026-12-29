@@ -654,7 +654,8 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .retail-nav .cult-brand-marks img{display:block;height:auto;max-width:100%}
 .cult-brand-marks .cult-brand-didone{width:var(--store-didone,136px);transform:translateX(2.7231%)}
 .cult-brand-marks .cult-brand-cabrio{width:var(--store-cabrio,178px);transform:translateX(2.729%)}
-.cult-brand-stack time{margin-top:2px}
+@font-face{font-family:CultivatedCommit;src:url('/merch/cultivated/fonts/CommitMonoV143-VF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.cult-brand-stack time{margin-top:2px;font-family:CultivatedCommit,monospace}
 .retail-nav:not([hidden]):has(.cult-brand-stack) .retail-cart-icon{align-self:start;margin-top:8px}
 .cult-brand-stack .flag-trigger{margin:0 auto 10px}
 [data-home]>.cult-brand-stack .flag-trigger .flag{height:var(--row);overflow:visible}
