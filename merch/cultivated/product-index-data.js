@@ -9,7 +9,11 @@
  const path=sku=>records[sku]?base+'products/'+records[sku].slug+'/':null;
  function facts(sku,p,colour){
   const record=records[sku]; if(!record)return null;
-  if(record.q1)return {path:path(sku),options:record.q1.options,description:record.q1.description};
+  if(record.q1){
+   const ink=typeof colour==='object'?colour?.ink:null;
+   const graphic='Centre chest graphic'+(ink?' in '+ink.toLowerCase():'')+'.';
+   return {path:path(sku),options:record.q1.options,description:record.q1.description.replace('Centre chest graphic.',graphic)};
+  }
   const tote=sku==='cultivated-tote';
   const options=tote?p.designVariants.map(v=>({label:v.label,cents:v.cents,asset:'tote-images/'+(v.checkoutDesign||'plain')+'.webp?v=3'})):p.basicsOptions.map(v=>({...v,cents:record.cents}));
   const ink=colour?(colour==='Black'?'White ':'Black '):'';

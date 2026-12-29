@@ -169,7 +169,7 @@
   const dimensions=(item.printArea||item.graphic)?.replace(' x ',' × ');
   const ink=colour?(colour==='Black'?'White ':'Black '):'';
   const size=dimensions?' ('+dimensions+' in)':'';
-  const artwork=item.photoDrop?'Photo print and white wordmark on the centre chest'+size+'.':item.frontMark?((item.frontMark==='3C logo'?'':ink)+item.frontMark+' on the centre chest.'):item.sku==='high-altitude'?'Reindeer graphic printed on the front'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Holiday scene printed on the front'+size+'.':dimensions?'Printed graphic measures '+dimensions+' inches.':'';
+  const artwork=item.photoDrop?'Photo graphic and white wordmark on the centre chest'+size+'.':item.frontMark?((item.frontMark==='3C logo'?'':ink)+item.frontMark+' on the centre chest.'):item.sku==='high-altitude'?'Reindeer graphic on the front'+size+'.':item.sku==='cultivated-tis-the-season-tee'?'Holiday scene graphic on the front'+size+'.':dimensions?'Graphic measures '+dimensions+' inches.':'';
   return [material,artwork].filter(Boolean).join(' ');
  };
  function formatCaption(card,item){
@@ -565,7 +565,7 @@
    thumbs.classList.add('q1-option-controls');
    const make=(title,options)=>{const label=el('label',title), input=el('select','','retail-size');input.setAttribute('aria-label',title);for(const v of options){const op=el('option',v);op.value=v;input.append(op);}label.append(input);thumbs.append(label);return input;};
    blankChooser=make('Shirt colour',[...new Set(opts.map(o=>o.blank))]);
-   if(opts[0].ink)inkChooser=make('Print colour',[...new Set(opts.map(o=>o.ink))]);
+   if(opts[0].ink)inkChooser=make('Graphic colour',[...new Set(opts.map(o=>o.ink))]);
    function updatePreview(){const index=opts.findIndex(o=>o.blank===blankChooser.value&&o.ink===(inkChooser?.value||null));if(index!==-1)select(index);}
    blankChooser.addEventListener('change',updatePreview);
    inkChooser?.addEventListener('change',updatePreview);
@@ -602,6 +602,7 @@
   const productShipping=el('p','* Free Ontario shipping on eligible orders over CA$350.','retail-product-shipping');
   const priceSize=el('div','','retail-price-size');
   if(size)priceSize.append(price,size);else{priceSize.classList.add('retail-price-only');priceSize.append(price);}
+  if(item.q1)payment.append(thumbs);
   payment.append(priceSize,actions,neighbors,productShipping,message);
   if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
@@ -619,7 +620,7 @@
    description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
   }
   describe(copy);
-  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment);
+  details.append(titleBlock,choice,...(description?[description]:[]),...(item.q1?[]:[thumbs]),payment);
   row.append(media,details);panel.replaceChildren(row);
   const fitTitle=()=>{
    h.style.removeProperty('font-size');
@@ -637,14 +638,14 @@
   }
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.label;if(flashActive())price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
+   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.blank||x.label;if(flashActive())price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
    if(item.q1){blankChooser.value=x.blank;if(inkChooser)inkChooser.value=x.ink;}
-   if(description)describe(productDescription(item,x.label));
+   if(description)describe(productDescription(item,item.q1?x:x.label));
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
    if(item.q1&&(item.held||x.tonal||!validHost())){
     if(item.held){message.hidden=true;return;}
-    message.textContent=x.tonal?'Tonal print preview. Ordering is not open.':'Private review. No payment is taken.';
+    message.textContent=x.tonal?'Tonal graphic preview. Ordering is not open.':'Private review. No payment is taken.';
     return;
    }
    const cfg=await orderAvailability();
@@ -913,7 +914,7 @@
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
   snowman.forEach((d,i)=>{
-   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Graphic: "+d.graphic+" in (W × H), front print."};
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Front graphic: "+d.graphic+" in (W × H)."};
    bySku.set(d.sku,d);launch.push(d);
    const im=card.querySelector('img');im.alt=d.name+' in Black';
    const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
@@ -929,7 +930,7 @@
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
   dec06.forEach((d,i)=>{
-   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Graphic: "+d.graphic+" in (W × H), front print."};
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Front graphic: "+d.graphic+" in (W × H)."};
    bySku.set(d.sku,d);launch.push(d);
    const im=card.querySelector('img');im.alt=d.name+' in Black';
    const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
@@ -962,7 +963,7 @@
   const liveGrid=grid.querySelector('.grid:not(.cultivated-teaser-grid)');
   if(!liveGrid||cards.some(c=>!c?.querySelector('.product-media img')||!c?.querySelector('.caption h3')||!c?.querySelector('.product-meta')))return;
   dec08.forEach((d,i)=>{
-   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Graphic: "+d.graphic+" in (W × H), front print."};
+   const card=cards[i];products[d.sku]={name:d.name,description:"Holiday '26 graphic tee. Front graphic: "+d.graphic+" in (W × H)."};
    bySku.set(d.sku,d);launch.push(d);
    const im=card.querySelector('img');im.alt=d.name+' in Black';
    const a=link('',{sku:d.sku});a.className='retail-media-link';a.setAttribute('aria-label','View '+d.name);im.before(a);
