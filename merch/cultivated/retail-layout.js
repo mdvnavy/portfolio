@@ -558,18 +558,23 @@
   if(item.community&&p.name.endsWith(' T-shirt'))h.replaceChildren(document.createTextNode(p.name.slice(0,-7)),el('span','T-shirt','retail-unbroken'));
   const choice=el('p','','retail-option');choice.dataset.fashionOption='';choice.setAttribute('aria-live','polite');
   const thumbs=el('div','','retail-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label',item.sku==='cultivated-tote'?'Tote designs':'Colours');thumbs.hidden=opts.length<2;
-  const buttons=item.q1?[]:opts.map((o,i)=>{const b=el('button','','retail-thumb');b.type='button';b.setAttribute('aria-label',o.label);b.title=o.label;
-    const im=el('img');im.src=item.sku==='cultivated-tis-the-season-tee'?(o.label==='Black'?'tis-the-season-transparent.webp':o.label==='White'?'tis-the-season-white-thumbnail.png':o.src):o.src;im.alt='';b.append(im);b.addEventListener('click',()=>select(i));thumbs.append(b);return b;});
-  let blankChooser, inkChooser;
-  if(item.q1){
-   thumbs.classList.add('q1-option-controls');
-   const make=(title,options)=>{const label=el('label',title), input=el('select','','retail-size');input.setAttribute('aria-label',title);for(const v of options){const op=el('option',v);op.value=v;input.append(op);}label.append(input);thumbs.append(label);return input;};
-   blankChooser=make('Shirt colour',[...new Set(opts.map(o=>o.blank))]);
-   if(opts[0].ink)inkChooser=make('Graphic colour',[...new Set(opts.map(o=>o.ink))]);
-   function updatePreview(){const index=opts.findIndex(o=>o.blank===blankChooser.value&&o.ink===(inkChooser?.value||null));if(index!==-1)select(index);}
-   blankChooser.addEventListener('change',updatePreview);
-   inkChooser?.addEventListener('change',updatePreview);
-  }
+  if(item.q1||p.colorMockups||item.basics||item.catalogWave)thumbs.classList.add('retail-variant-gallery');
+  const buttons=opts.map((o,i)=>{
+   const b=el('button','','retail-thumb');b.type='button';
+   b.setAttribute('aria-label',o.label+(o.tonal?' (preview only)':''));
+   b.title=b.getAttribute('aria-label');
+   const im=el('img');im.alt='';im.decoding='async';
+   const source=new URL(o.src);
+   const visual=item.q1&&source.pathname.match(/\/q1-2027\/(.+)\.webp$/);
+   if(visual){
+    const name='/merch/cultivated/variant-thumbs/'+visual[1];
+    im.src=name+'-shirt.webp';im.width=192;im.height=192;b.append(im);
+   }else{
+    im.src=item.sku==='cultivated-tis-the-season-tee'?(o.label==='Black'?'tis-the-season-transparent.webp':o.label==='White'?'tis-the-season-white-thumbnail.png':o.src):o.src;
+    b.append(im);
+   }
+   b.addEventListener('click',()=>select(i));thumbs.append(b);return b;
+  });
   const price=el('p','','retail-price');price.dataset.fashionPrice='';price.setAttribute('aria-live','polite');
   const sized=item.sku!=='cultivated-tote';
   const size=sized?el('select','','retail-size'):null;
@@ -602,7 +607,6 @@
   const productShipping=el('p','* Free Ontario shipping on eligible orders over CA$350.','retail-product-shipping');
   const priceSize=el('div','','retail-price-size');
   if(size)priceSize.append(price,size);else{priceSize.classList.add('retail-price-only');priceSize.append(price);}
-  if(item.q1)payment.append(thumbs);
   payment.append(priceSize,actions,neighbors,productShipping,message);
   if(specs)payment.append(specs);
   const titleBlock=el('div','','retail-detail-title');titleBlock.append(h);if(item.limited||item.held&&!item.community)titleBlock.append(el('p','LIMITED EDITION','retail-edition'));
@@ -620,7 +624,7 @@
    description.replaceChildren(text.slice(0,at),mark,text.slice(at+label.length));
   }
   describe(copy);
-  details.append(titleBlock,choice,...(description?[description]:[]),...(item.q1?[]:[thumbs]),payment);
+  details.append(titleBlock,choice,...(description?[description]:[]),thumbs,payment);
   row.append(media,details);panel.replaceChildren(row);
   const fitTitle=()=>{
    h.style.removeProperty('font-size');
@@ -639,7 +643,6 @@
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
    hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.blank||x.label;if(flashActive())price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
-   if(item.q1){blankChooser.value=x.blank;if(inkChooser)inkChooser.value=x.ink;}
    if(description)describe(productDescription(item,item.q1?x:x.label));
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
