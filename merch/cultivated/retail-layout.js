@@ -237,17 +237,25 @@
     const left=Math.round(col.left-width-12);
     page.style.setProperty('--retail-cart-columns-left',Math.max(8,left)+'px');
     if(routeName==='shop'){
+     const stage=grid.querySelector('.retail-catalog-viewport')?.getBoundingClientRect()||col;
+     const top=Math.max(8,Math.round(stage.top));
+     page.style.setProperty('--retail-catalog-cart-top',top+'px');
      const cartBottom=mini.getBoundingClientRect().bottom;
-     page.style.setProperty('--retail-category-top',(mini.hidden?Math.max(104,col.top+window.scrollY):Math.round(cartBottom+10))+'px');
-    }else page.style.removeProperty('--retail-category-top');
+     page.style.setProperty('--retail-category-top',(mini.hidden?top:Math.round(cartBottom+10))+'px');
+    }else{
+     page.style.removeProperty('--retail-catalog-cart-top');
+     page.style.removeProperty('--retail-category-top');
+    }
     return;
    }
   }
   page.style.removeProperty('--retail-cart-columns-left');
   page.style.removeProperty('--retail-category-top');
+  page.style.removeProperty('--retail-catalog-cart-top');
  };
  window.addEventListener('resize',closeCartToColumns,{passive:true});
- if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);}
+ window.addEventListener('scroll',()=>{if(page.dataset.retailRoute==='shop'&&innerWidth>740)closeCartToColumns();},{passive:true});
+ if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);positionRails.observe(nav);}
  function syncCart(){
   try {
    // Preserve group lines until coordinated readiness is known; they aren't counted
