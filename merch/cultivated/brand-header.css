@@ -1,0 +1,36 @@
+/* Reuse the landing page's exact four-part brand stack. */
+.retail-nav:not([hidden]):has(.cult-brand-stack){grid-template-rows:auto;align-items:start}
+.retail-nav .cult-brand-stack{
+ grid-area:1/2;min-width:0;display:grid;justify-items:center;gap:4px;padding-block:7px 5px;
+ font:12px/1.4 CultivatedCommit,monospace;white-space:nowrap;color:#121212;--row:24px
+}
+.retail-nav .cult-brand-marks{display:grid;justify-items:center;gap:4px;text-decoration:none}
+.retail-nav .cult-brand-marks img{display:block;height:auto;max-width:100%}
+.cult-brand-marks .cult-brand-didone{width:var(--store-didone,136px);transform:translateX(2.7231%)}
+.cult-brand-marks .cult-brand-cabrio{width:var(--store-cabrio,178px);transform:translateX(2.729%)}
+.cult-brand-stack time{margin-top:2px;font-family:CultivatedCommit,monospace}
+.retail-nav:not([hidden]):has(.cult-brand-stack) .retail-cart-icon{align-self:start;margin-top:8px}
+.cult-brand-stack .flag-trigger{margin:0 auto 2px}
+.cult-brand-stack .flag-trigger{display:grid;place-items:center;padding:0;width:44px;height:var(--row);border:0;background:none;color:inherit;cursor:pointer}
+.cult-brand-stack .flag-trigger:focus-visible{outline:2px solid #161616;outline-offset:3px}
+@media (hover:hover){.cult-brand-stack .flag-trigger:hover{color:#b21c2b}}
+.cult-brand-stack .flag-trigger:focus-visible,.cult-brand-stack .flag-trigger.glitch{color:#b21c2b}
+.cult-brand-stack .flag{width:26px;height:22px;overflow:visible}
+.flag-slices{visibility:hidden}
+.flag-slice{clip-path:inset(var(--start) -20px var(--end) -20px)}
+@media(prefers-reduced-motion:no-preference){
+.cult-brand-stack .flag-trigger.glitch .flag-crisp{animation:flag-normal 420ms steps(1,end)}
+.cult-brand-stack .flag-trigger.glitch .flag-slices{animation:flag-slices 420ms steps(1,end)}
+.cult-brand-stack .flag-trigger.glitch .flag-slice use{animation:flag-shear 420ms steps(1,end)}
+@keyframes flag-normal{0%,84%,100%{visibility:visible}12%{visibility:hidden}}
+@keyframes flag-slices{0%,84%,100%{visibility:hidden}12%{visibility:visible}}
+@keyframes flag-shear{0%,84%,100%{transform:translateX(0)}12%{transform:translateX(var(--x1))}35%{transform:translateX(var(--x2))}58%{transform:translateX(var(--x3))}}
+}
+
+
+.cult-policy-header.retail-nav{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ justify-content:center;width:min(650px,calc(100% - 24px));margin-inline:auto;text-align:center
+}
+.cult-policy-header.retail-nav .cult-brand-marks{color:#121212}
+.cult-policy-header [data-retail-home]{grid-column:2}

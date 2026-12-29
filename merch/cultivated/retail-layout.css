@@ -635,43 +635,7 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 .retail-size-dialog .retail-size-table{margin-block:12px}
 .retail-size-dialog :is(td,th){overflow-wrap:anywhere}
 
-/* Reuse the landing page's exact four-part brand stack. */
-.retail-nav:not([hidden]):has(.cult-brand-stack){grid-template-rows:auto;align-items:start}
-.retail-nav .cult-brand-stack{
- grid-area:1/2;min-width:0;display:grid;justify-items:center;gap:7px;padding-block:10px 8px;
- font:12px/1.4 var(--retail-mono);white-space:nowrap;color:#121212;--row:24px
-}
-.retail-nav .cult-brand-marks{display:grid;justify-items:center;gap:6px;text-decoration:none}
-.retail-nav .cult-brand-marks img{display:block;height:auto;max-width:100%}
-.cult-brand-marks .cult-brand-didone{width:var(--store-didone,136px);transform:translateX(2.7231%)}
-.cult-brand-marks .cult-brand-cabrio{width:var(--store-cabrio,178px);transform:translateX(2.729%)}
 @font-face{font-family:CultivatedCommit;src:url('/merch/cultivated/fonts/CommitMonoV143-VF.woff2') format('woff2');font-weight:100 900;font-display:swap}
-.cult-brand-stack time{margin-top:2px;font-family:CultivatedCommit,monospace}
-.retail-nav:not([hidden]):has(.cult-brand-stack) .retail-cart-icon{align-self:start;margin-top:8px}
-.cult-brand-stack .flag-trigger{margin:0 auto 10px}
-[data-home]>.cult-brand-stack .flag-trigger .flag{height:var(--row);overflow:visible}
-main nav{margin-top:var(--row)}
-main nav a,main nav a.lucky{min-height:var(--row);line-height:var(--row)}
-main nav a.lucky{display:grid;grid-auto-rows:var(--row);justify-items:center;align-items:center}
-main nav .lucky .dice{position:static;translate:0 -6px}
-.instagram{margin-top:calc(var(--row) * .6)}
-@media(max-width:560px){main{--row:24px}}
-
-.cult-brand-stack .flag-trigger{display:grid;place-items:center;padding:0;width:44px;height:var(--row);border:0;background:none;color:inherit;cursor:pointer}
-.cult-brand-stack .flag-trigger:focus-visible{outline:2px solid #161616;outline-offset:3px}
-@media (hover:hover){.cult-brand-stack .flag-trigger:hover{color:#b21c2b}}
-.cult-brand-stack .flag-trigger:focus-visible,.cult-brand-stack .flag-trigger.glitch{color:#b21c2b}
-.cult-brand-stack .flag{width:26px;height:22px;overflow:visible}
-.flag-slices{visibility:hidden}
-.flag-slice{clip-path:inset(var(--start) -20px var(--end) -20px)}
-@media(prefers-reduced-motion:no-preference){
-.cult-brand-stack .flag-trigger.glitch .flag-crisp{animation:flag-normal 420ms steps(1,end)}
-.cult-brand-stack .flag-trigger.glitch .flag-slices{animation:flag-slices 420ms steps(1,end)}
-.cult-brand-stack .flag-trigger.glitch .flag-slice use{animation:flag-shear 420ms steps(1,end)}
-@keyframes flag-normal{0%,84%,100%{visibility:visible}12%{visibility:hidden}}
-@keyframes flag-slices{0%,84%,100%{visibility:hidden}12%{visibility:visible}}
-@keyframes flag-shear{0%,84%,100%{transform:translateX(0)}12%{transform:translateX(var(--x1))}35%{transform:translateX(var(--x2))}58%{transform:translateX(var(--x3))}}
-}
 
 .cultivated-collection .retail-flash-footer{box-sizing:border-box;inline-size:100%;margin:0;padding:.55rem 1rem;text-align:center;font:600 .8rem/1.4 CultivatedCommit,monospace;background:#111;color:#fff}
 
@@ -688,3 +652,53 @@ main nav .lucky .dice{position:static;translate:0 -6px}
 .retail-variant-gallery .retail-thumb>img{aspect-ratio:1;object-fit:contain;height:auto}
 .retail-variant-gallery .retail-thumb[aria-pressed=true]{background:#ecece8;box-shadow:none;padding:2px}
 .retail-variant-gallery .retail-thumb:hover>img{translate:none}
+
+/* Compact storefront stack and a wider, uncropped product stage. */
+.cultivated-collection[data-retail-route="product"] [data-immersive-product]{padding-top:clamp(14px,6vh,56px)}
+.cultivated-collection[data-retail-route="product"] .retail-product{margin-block-end:25px}
+[data-retail-route="product"] .retail-product-info .retail-option{margin-bottom:8px}
+[data-retail-route="product"] .retail-product-info .retail-description{margin-bottom:9px}
+[data-retail-route="product"] .retail-product-info .retail-thumbs{margin-bottom:7px}
+[data-retail-route="product"] .retail-product-info .retail-payment{gap:6px;margin-top:4px}
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route="product"] main{
+  --product-stage:max(510px,min(880px,calc(100vw - 36px)));width:var(--product-stage)
+ }
+ .cultivated-collection[data-retail-route="product"][data-retail-cart-filled] main{
+  --product-stage:min(880px,calc(100vw - 172px));width:var(--product-stage);max-width:none;
+  margin-inline:max(140px,calc((100% - var(--product-stage))/2)) auto
+ }
+ .cultivated-collection[data-retail-route="product"] .retail-product{
+  grid-template-columns:minmax(0,1fr) minmax(218px,min(36%,320px));column-gap:clamp(12px,2.8vw,38px);align-items:start
+ }
+ .cultivated-collection[data-retail-route="product"] .retail-hero{height:clamp(345px,38vw,530px)}
+ .cultivated-collection[data-retail-route="product"] .retail-product-info{padding-top:8px}
+ .cultivated-collection[data-retail-route="product"] .retail-hero img{translate:none}
+}
+@media(min-width:1021px){
+ .cultivated-collection[data-retail-route="product"][data-retail-cart-filled] main{
+  --product-stage:min(880px,calc(100vw - 340px));margin-inline:auto
+ }
+ .cultivated-collection[data-retail-route="product"] .retail-mini:not([hidden]){
+  left:max(12px,calc(50% - min(440px, (100vw - 340px)/2) - 152px))
+ }
+}
+@media(max-width:740px){
+ .cultivated-collection[data-retail-route="product"] .retail-product{gap:6px}
+ .cultivated-collection[data-retail-route="product"] .retail-hero{height:clamp(220px,calc(100vw - 48px),480px)}
+}
+
+.cultivated-collection[data-retail-route="shop"] [data-standard-grid]{padding-top:8px}
+.cultivated-collection[data-retail-route="shop"] .mast{padding-bottom:8px}
+.cultivated-collection[data-retail-route="all"] [data-immersive-index]{padding-top:3px}
+@media(max-width:740px){
+ .cultivated-collection[data-retail-route="product"] [data-immersive-product]{padding-top:7px}
+}
+
+/* Pull the two-column Shop list up and line the product rail up with the garment. */
+.cultivated-collection[data-retail-route="all"] .retail-strip{margin-top:5px}
+@media(min-width:741px){
+ .cultivated-collection[data-retail-route="product"] .retail-mini:not([hidden]){
+  top:clamp(150px,22vh,205px);transform:none
+ }
+}
