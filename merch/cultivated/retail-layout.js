@@ -457,6 +457,7 @@
   };
   const ontarioCartRequiresQuote=()=>{
    if(!ontarioQuoteRequired()||regularSubtotal()>35000)return false;
+   if(config?.carrierOntarioFlatDisabled===true)return true;
    const skus=config?.carrierOntarioQuoteSkus, maxItems=config?.carrierOntarioQuoteMaxItems;
    // Unknown sticky policy must not silently fall back to the Ontario flat rate.
    if(!Array.isArray(skus)||skus.length===0||!skus.every(sku=>typeof sku==='string'&&sku.length>0)||maxItems!==1)return true;
