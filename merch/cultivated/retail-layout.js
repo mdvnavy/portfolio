@@ -212,7 +212,7 @@
   const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.cents),item.sku==='cultivated-tote'?'From ':''));meta.replaceChildren(saleCaption);
  }
 
- function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.hash='';
+ function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.searchParams.delete('variant');url.searchParams.delete('size');url.hash='';
   const path=pilot?.path(sku); if(pilotPage()||path||combined?.isPath(location.pathname))url.pathname=path||pilot.base;
   if(sku&&!path)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
@@ -735,7 +735,20 @@
    }
   }
   cleanup=()=>{serial++;if(productPhoto?.dialog.open)productPhoto.dialog.close();};
-  select(item.default??0);
+  // Owned catalogue deep links are initial choices only. Never add to cart,
+  // bypass order availability, accept preview-only ink, or reuse across products.
+  const request=new URL(location.href).searchParams;
+  const variantTokens=request.getAll('variant'), sizeTokens=request.getAll('size');
+  const skuTokens=request.getAll('product');
+  const consistentSku=skuTokens.length===0||(skuTokens.length===1&&skuTokens[0]===item.sku);
+  let initial=item.default??0;
+  const exactIndex=variantTokens.length===1?opts.findIndex(o=>o.label===variantTokens[0]&&!o.tonal):-1;
+  const allowedTote=item.sku!=='cultivated-tote'||p.designVariants?.some(o=>o.label===variantTokens[0]&&o.orderable===true);
+  const exactSize=size?sizeTokens.length===1&&sizesFor(item.sku).includes(sizeTokens[0]):sizeTokens.length===0;
+  if(consistentSku&&!item.held&&!item.limited&&exactIndex>=0&&allowedTote&&exactSize){
+   initial=exactIndex;if(size)size.value=sizeTokens[0];
+  }
+  select(initial);
   return h;
  }
  // Hide an undecoded or failed listing image, not its link or reserved space.
