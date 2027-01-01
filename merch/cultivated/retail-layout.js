@@ -86,12 +86,12 @@
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const flashStart=Date.parse('2026-12-29T05:12:00Z'),flashEnd=flashStart+45*3600000;
  const flashActive=()=>Date.now()>=flashStart&&Date.now()<flashEnd;
- const christmasStart=Date.parse('2027-01-01T15:54:00Z');
+ const christmasStart=Date.parse('2027-01-01T16:13:07Z');
  const christmasSkus=new Set(["cultivated-tis-the-season-tee","high-altitude","cultivated-snowman-tee","cultivated-snowman-tee-alt","cultivated-on-ice-tee","cultivated-snow-globe-tee","cultivated-santa-shush-tee","cultivated-dear-santa-letter-tee"]);
  const christmasActive=()=>Date.now()>=christmasStart;
- const christmasReady=cfg=>{const s=cfg?.christmasSale;return s?.percent===30&&s.startsAt===christmasStart&&Array.isArray(s.skus)&&s.skus.length===christmasSkus.size&&new Set(s.skus).size===christmasSkus.size&&s.skus.every(sku=>christmasSkus.has(sku));};
+ const christmasReady=cfg=>{const s=cfg?.christmasSale;return s?.percent===45&&s.startsAt===christmasStart&&Array.isArray(s.skus)&&s.skus.length===christmasSkus.size&&new Set(s.skus).size===christmasSkus.size&&s.skus.every(sku=>christmasSkus.has(sku));};
  const checkoutPricingReady=(cfg,rows)=>!christmasActive()||!rows.some(row=>christmasSkus.has(row.sku))||christmasReady(cfg);
- const saleCents=(sku,cents)=>christmasActive()?(christmasSkus.has(sku)?Math.round(cents*7/10):cents):flashActive()?Math.round(cents*3/4):cents;
+ const saleCents=(sku,cents)=>christmasActive()?(christmasSkus.has(sku)?Math.round(cents*55/100):cents):flashActive()?Math.round(cents*3/4):cents;
  const optionList=(d,p)=>regularOptions(d,p).map(o=>({...o,src:new URL(o.src,new URL('/merch/cultivated/',location.origin)).href,regularCents:o.cents,cents:saleCents(d.sku,o.cents)}));
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  function keepTeeTogether(node){
@@ -190,7 +190,7 @@
    ?[el('del',prefix+priceLabel(regular)),document.createTextNode(' '),el('strong',priceLabel(sale))]
    :[document.createTextNode(prefix+priceLabel(regular))];
  if(christmasActive()||flashActive()){
-  const strip=el('p',christmasActive()?'CHRISTMAS APPAREL · 30% OFF':'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
+  const strip=el('p',christmasActive()?'CHRISTMAS APPAREL · 45% OFF':'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
   strip.className='retail-flash-footer';page.append(strip);
   const reserveBanner=()=>page.style.setProperty('--retail-sale-height',Math.ceil(strip.getBoundingClientRect().height)+'px');
   reserveBanner();
@@ -322,7 +322,7 @@
   try{
    const raw=localStorage.getItem(storage);
    const validUntil=flashActive()?flashEnd:Date.now()+24*3600000;
-   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas30-v1'}));
+   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas45-v1'}));
    else localStorage.removeItem('cultivated-cart-summary-v1');
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
