@@ -18,7 +18,7 @@
   const line=el('div',fr?count+' article'+(count===1?'':'s')+' dans le panier':count+' item'+(count===1?'':'s')+' in cart','cult-side-count');
   const link=el('a',fr?'Voir/modifier le panier':'View/edit cart','cult-side-edit');link.href=cartURL;
   const checkout=el('a',fr?'Passer à la caisse':'Checkout now');checkout.href=cartURL+'#cultivated-checkout';
-  const fresh=record?.raw===raw&&Number.isSafeInteger(record.subtotal)&&record.subtotal>=0&&
+  const fresh=record?.pricingVersion==='christmas30-v1'&&record?.raw===raw&&Number.isSafeInteger(record.subtotal)&&record.subtotal>=0&&
    Number.isFinite(record.validUntil)&&Date.now()<record.validUntil;
   const amount=el('div');if(fresh)amount.append(fr?'Sous-total ':'subtotal ',el('em',money.format(record.subtotal/100)));
   rail.replaceChildren(line,...(fresh?[amount]:[]),link,checkout);
