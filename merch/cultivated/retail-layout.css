@@ -881,6 +881,8 @@ img[data-card-image-unavailable]{visibility:hidden!important}
    page scroll area; its explicit contentinfo landmark remains in markup. */
 .cultivated-collection[data-retail-footer-layout]{display:flex;flex-direction:column;min-height:100dvh}
 .cultivated-collection[data-retail-footer-layout] main{flex:1 0 auto;min-height:0;margin-block:0}
+/* A direct PDP/cart header must retain its intrinsic brand-stack height. */
+.cultivated-collection[data-retail-footer-layout]>.retail-nav{flex-shrink:0}
 .cultivated-collection[data-retail-footer-layout]>.shop-foot{display:contents}
 .cultivated-collection[data-retail-footer-layout]>.shop-foot>.retail-foot-nav{flex:none;align-self:center;max-width:100%;padding:0 12px 8px}
 .cultivated-collection[data-retail-footer-layout]>.shop-foot>.retail-flash-footer{flex:none;align-self:stretch;width:100%;margin:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));}

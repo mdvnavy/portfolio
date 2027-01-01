@@ -50,7 +50,14 @@ async function capture(page,side,name,viewport){
       assert(Math.abs(bounds.left)<=1&&Math.abs(bounds.right-bounds.width)<=1&&Math.abs(bounds.bottom-bounds.bodyBottom)<=1&&Math.max(bounds.dockBottom,bounds.toggleBottom,bounds.cartBottom)<=bounds.top+1,`Mobile footer not full width at document end below controls: ${JSON.stringify(bounds)}`);
     }
   }
-  await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:true,animations:'disabled'});
+  if(footerFollowup&&side==='after'&&['cultivated-high','cultivated-tis','cultivated-community-cart-top','cultivated-community-footer-end'].includes(name)){
+    const b=await page.evaluate(()=>{const nav=document.querySelector('.retail-nav').getBoundingClientRect(),stack=document.querySelector('.cult-brand-stack').getBoundingClientRect(),hero=document.querySelector('.retail-hero').getBoundingClientRect();return {navBottom:nav.bottom,stackBottom:stack.bottom,heroTop:hero.top};});
+    assert(b.navBottom>=b.stackBottom-1&&b.heroTop>=b.stackBottom,`PDP brand stack overlaps the hero: ${JSON.stringify(b)}`);
+  }
+  // Internal body scrollers need a real viewport screenshot. Chromium fullPage
+  // expands the hidden body scroll extent and adds a misleading blank tail.
+  const innerScroll=footerFollowup&&viewport==='mobile'&&await page.evaluate(()=>getComputedStyle(document.documentElement).overflowY==='hidden'&&getComputedStyle(document.body).overflowY==='auto');
+  await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:!innerScroll,animations:'disabled'});
   const file=`shots/${side}/${name}-${viewport}.png`;
   assert(statSync(file).size > 1000);
   const png=readFileSync(file);
@@ -120,7 +127,17 @@ async function capture(page,side,name,viewport){
      for(const [sku,label,price] of [[ids[1],'high',expected[side].high],[ids[0],'tis',expected[side].tis],[wordmark,'wordmark','$85 CAD']]){
       await go(shop+'?product='+sku);const amount=page.locator('[data-fashion-price]');await amount.waitFor();
       await page.waitForFunction(({price})=>document.querySelector('[data-fashion-price]').textContent.includes(price),{price});
-      if(label!=='wordmark')await capture(page,side,`cultivated-${label}`,viewport);
+      if(label!=='wordmark'){
+       await capture(page,side,`cultivated-${label}`,viewport);
+       if(footerFollowup&&viewport==='mobile'){
+        await page.evaluate(()=>{document.body.scrollTop=document.body.scrollHeight;});
+        if(side==='after'){
+         const w=await page.locator('.retail-flash-footer').evaluate(x=>{const a=x.getBoundingClientRect();return {left:a.left,right:a.right,bottom:a.bottom,width:innerWidth,height:innerHeight,docHeight:document.documentElement.scrollHeight};});
+         assert(Math.abs(w.left)<=1&&Math.abs(w.right-w.width)<=1&&Math.abs(w.bottom-w.height)<=1.1&&w.docHeight===w.height,`PDP footer not true viewport bottom: ${JSON.stringify(w)}`);
+        }
+        await capture(page,side,`cultivated-${label}-footer-end`,viewport);
+       }
+      }
       const size=page.locator('.retail-size');await size.selectOption('M');
       const add=page.locator('[data-fashion-checkout]');await page.waitForFunction(()=>[...document.querySelectorAll('[data-fashion-checkout]')].some(x=>!x.disabled));await add.click();
      }
@@ -154,7 +171,7 @@ async function capture(page,side,name,viewport){
    }
   }
  }finally{await browser.close();}
- const count=footerFollowup?29:followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
+ const count=footerFollowup?31:followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
  for(const [side] of contexts)assert.equal(readdirSync(`shots/${side}`).filter(x=>x.endsWith('.png')).length,count);
  console.log('All expected desktop/mobile screenshots present; exact local Git checkouts, synthetic readiness, no live checkout or provider traffic.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
