@@ -78,7 +78,13 @@ async function capture(page,side,name,viewport){
      assert((await page.locator('.retail-summary-total').innerText()).includes(expected[side].cart));
      await capture(page,side,'cultivated-cart',viewport);
     }
-   }finally{await ctx.close();}
+   }finally{
+    // End the document before removing the network guard. Lazy images may still be
+    // in flight after the verified captures; dispose those callbacks only at teardown.
+    for(const openPage of ctx.pages())await openPage.goto('about:blank',{waitUntil:'load'});
+    await ctx.unrouteAll({behavior:'ignoreErrors'});
+    await ctx.close();
+   }
   }
  }finally{await browser.close();}
  const count=followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
