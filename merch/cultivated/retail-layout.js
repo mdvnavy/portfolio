@@ -236,7 +236,16 @@
  const entries=(raw)=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>x&&typeof x.sku==='string'&&Number.isInteger(x.opt)&&validCartOption(x)&&(x.size==null||sizesFor(x.sku).includes(x.size))&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i):[];
  const units=x=>Number.isInteger(x.quantity)&&x.quantity>0?Math.min(x.quantity,lineLimit):1;
  const countUnits=lines=>lines.reduce((sum,x)=>sum+units(x),0);
- let cart=[], previous=[];try{previous=JSON.parse(localStorage.getItem(storage));cart=entries(previous);}catch{}
+ // A known coordinated product can be saved before its release is verified. Keep
+ // only locally valid, distinct lines; they are never silently excluded from checkout.
+ const coordinatedItems=new Map((combined?.items||[]).map(item=>[item.sku,item]));
+ const savedCoordinated=raw=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>{
+  const item=coordinatedItems.get(x?.sku),choice=item?.options?.[x?.opt];
+  return !!(item&&!item.held&&Number.isInteger(x.opt)&&choice&&!choice.tonal&&item.sizes.includes(x.size)
+    &&(x.quantity===undefined||Number.isInteger(x.quantity)&&x.quantity>0)
+    &&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i);
+ }):[];
+ let cart=[], heldSaved=[];try{const saved=JSON.parse(localStorage.getItem(storage));cart=entries(saved);heldSaved=savedCoordinated(saved);}catch{}
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const orderEndpoint='https://bashsystems.net/api/cultivated-shipping';
@@ -301,12 +310,11 @@
  if('ResizeObserver' in window){const positionRails=new ResizeObserver(closeCartToColumns);positionRails.observe(index);positionRails.observe(grid);positionRails.observe(mini);positionRails.observe(nav);positionRails.observe(cartTrigger);}
  function syncCart(){
   try {
-   // Preserve group lines until coordinated readiness is known; they aren't counted
-   // or shown while held. A temporary readiness failure is not a cart deletion.
-   const held=combined&&!combinedMounted&&Array.isArray(previous)?previous.filter(x=>combined.isSku(x?.sku)):[];
-   localStorage.setItem(storage,JSON.stringify([...cart,...held]));
+   // Preserve valid group lines until coordinated readiness is known. Count them
+   // in the cart badge, but never expose a partial payable subtotal.
+   localStorage.setItem(storage,JSON.stringify([...cart,...heldSaved]));
   }catch{}
-  const visible=visibleCart(),count=countUnits(visible);
+  const visible=visibleCart(),count=countUnits(visible)+countUnits(heldSaved);
   page.toggleAttribute('data-retail-cart-filled',count>0);
   const cartTarget=cartTrigger;
   cartTarget.href=route({cartView:true});cartTarget.dataset.retailLink='';cartTarget.setAttribute('aria-label','Cart, '+count+' items');
@@ -319,15 +327,16 @@
    const raw=localStorage.getItem(storage);
    const containsHoliday=visible.some(x=>christmasSkus.has(x.sku));
    const validUntil=flashActive()?flashEnd:containsHoliday?Math.min(Date.now()+30000,saleConfig?.christmasSale?.endsAt??Infinity):Date.now()+24*3600000;
-   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas45-v2'}));
+   if(count&&raw&&!heldSaved.length)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas45-v2'}));
    else localStorage.removeItem('cultivated-cart-summary-v1');
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  miniSubtotal.append('subtotal ',el('em',formatCents(subtotal),'retail-mini-amount'));
+  if(heldSaved.length)miniSubtotal.textContent='Saved items awaiting availability';
+  else miniSubtotal.append('subtotal ',el('em',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View/edit cart',{cartView:true});view.className='retail-mini-edit';
-  const checkout=el('a','Checkout now','retail-mini-pay');checkout.href=route({cartView:true})+'#cultivated-checkout';
+  const checkout=el('a',heldSaved.length?'Review saved items':'Checkout now','retail-mini-pay');checkout.href=route({cartView:true})+'#cultivated-checkout';
   mini.append(view,checkout);closeCartToColumns();
  }
  function savedCart(){
@@ -336,6 +345,28 @@
   const close=el('a','Close cart','retail-mobile-cart-close');
   close.href=route();close.addEventListener('click',e=>{if(!mobileCart.matches||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();closeMobileCart();});
   body.append(h,close);
+  // Never mount a payable partial snapshot. The customer can explicitly remove a
+  // held line, or retry availability, without disturbing another checkout form.
+  if(heldSaved.length){
+   const pending=combinedReadiness==='pending'&&validHost();
+   const notice=el('section','','retail-held-cart retail-checkout-wrap');
+   notice.setAttribute('aria-label','Saved items awaiting availability');notice.id='cultivated-checkout';
+   const status=el('p',pending?'Checking availability for your saved items. Please wait.':'Some saved items are not available to order right now.');
+   status.setAttribute('role','status');notice.append(status);
+   for(const entry of heldSaved){
+    const item=coordinatedItems.get(entry.sku),choice=item.options[entry.opt];
+    const line=el('article','','retail-cart-row'),image=el('img'),tools=el('div','','retail-line-actions');
+    image.src=choice.src;image.alt='';image.loading='lazy';image.decoding='async';
+    const info=el('div');info.append(el('span',item.name),el('p',[choice.label,'Size: '+entry.size,'Quantity: '+units(entry)].join(' · '),'retail-line-detail'));
+    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove saved '+item.name+' '+choice.label+' '+entry.size);
+    remove.onclick=()=>{heldSaved=heldSaved.filter(x=>x!==entry);show(false);(panel.querySelector('.retail-held-cart .retail-remove')||panel.querySelector('h1'))?.focus();};
+    tools.append(remove);line.append(image,info,tools);notice.append(line);
+   }
+   if(!pending){const retry=el('button','Check availability again','retail-order');retry.type='button';retry.onclick=()=>location.reload();notice.append(retry);}
+   notice.append(el('p','Your other saved items are kept. Checkout is unavailable until these items are verified or you remove them.','retail-help'));
+   const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;notice.append(blocked);
+   body.append(notice,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;return h;
+  }
   const visible=visibleCart();
   if(!visible.length){body.append(el('p','Your cart is empty.'),link('keep shopping'));panel.replaceChildren(body);return h;}
   const items=()=>visible.map(entry=>{const d=bySku.get(entry.sku), option=optionList(d,products[entry.sku])[entry.opt];return {sku:d.sku,option:option.label,size:entry.size||null,quantity:units(entry)};});
@@ -668,7 +699,7 @@
   let available=false;
   function updateAction(){const exists=!!chosen();pay.textContent=exists?'✓ in cart':'add to cart';pay.disabled=!available||exists;remove.hidden=!exists;}
   size?.addEventListener('change',updateAction);
-  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(countUnits(cart)>=pickupLimit){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined,quantity:1,...(isCharcoal(item.sku,opts[selected])?{confirmedColour:'Charcoal'}:{})});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
+  pay.onclick=()=>{if(pay.disabled)return;if(size&&!size.reportValidity())return;if(countUnits(cart)+countUnits(heldSaved)>=pickupLimit){page.querySelector('[data-retail-announcement]').textContent='Your cart is full.';return;}cart.push({sku:item.sku,opt:selected,size:size?.value||undefined,quantity:1,...(isCharcoal(item.sku,opts[selected])?{confirmedColour:'Charcoal'}:{})});syncCart();updateAction();remove.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' added to cart.';};
   remove.onclick=()=>{const entry=chosen();if(!entry)return;cart=cart.filter(x=>x!==entry);syncCart();updateAction();pay.focus();page.querySelector('[data-retail-announcement]').textContent=p.name+' removed from cart.';};
   const message=el('p','','retail-status');message.dataset.fashionMessage='';message.setAttribute('role','status');
   const payment=el('div','','retail-payment'),actions=el('div','','retail-buy-actions');
@@ -1159,7 +1190,7 @@
   combinedReadiness=cfg?'resolved':'unreachable';
   if(combinedMounted)return;
   if(!combined.approved(cfg)){
-   if(combined.isPath(location.pathname)||combined.isSku(new URL(location.href).searchParams.get('product')))show(false);
+   if(combined.isPath(location.pathname)||combined.isSku(new URL(location.href).searchParams.get('product'))||(heldSaved.length&&page.dataset.retailRoute==='cart'))show(false);
    return;
   }
   combinedMounted=true;
@@ -1171,16 +1202,19 @@
    const combinedCard=grid.querySelector('#'+item.card);
    if(combinedCard)formatCaption(combinedCard,item);
   }
-  const held=Array.isArray(previous)?previous.filter(x=>combined.isSku(x?.sku)):[];
-  cart=entries([...cart,...held]);
+  cart=entries([...cart,...heldSaved]);
+  heldSaved=[];
   const q=new URL(location.href).searchParams;
-  // Don't replace an active checkout form or disturb its values. A held group cart
-  // may initially show the empty state, but re-render only before an active form.
+  // Only carts without unresolved valid group lines can already have a checkout
+  // form. Preserve such a form and its values; held carts are rendered afresh.
   if(q.get('view')==='cart'&&panel.querySelector('.retail-checkout')){syncCart();return;}
   // A late catalog response must not replace an already usable product
   // form and discard a size, colour or the shopper's current focus.
   if(page.dataset.retailRoute==='product'&&panel.querySelector('.retail-product')){syncCart();return;}
   show(false);
- }).catch(()=>{});
+ }).catch(()=>{
+  combinedReadiness='unreachable';
+  if(heldSaved.length&&page.dataset.retailRoute==='cart')show(false);
+ });
 
 })();
