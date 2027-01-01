@@ -868,3 +868,10 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 
 /* The unresolved-cart notice uses the existing checkout action sizing. */
 .retail-held-cart .retail-order{min-height:44px;width:100%;margin-top:8px}
+
+/* A failed card retains its reserved frame and product link, without showing
+   unapproved alternate artwork or a broken image icon. */
+img[data-card-image-unavailable]{visibility:hidden!important}
+.retail-card-image-state{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2px;overflow:hidden;font:12px/1.15 var(--retail-mono);color:var(--retail-muted);pointer-events:none}
+.retail-strip-image .retail-card-image-state{font-size:11px}
+.retail-tote-art .retail-card-image-state{font-size:9px}

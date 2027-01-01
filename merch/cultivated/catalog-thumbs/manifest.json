@@ -1,0 +1,3810 @@
+{
+  "/merch/cultivated/basics/3c-logo-hooded-sweater-black.webp": {
+    "height": 1400,
+    "sourceBytes": 42166,
+    "sourceSha256": "ca050c9bc33fb179c3789db9e007f8cc516234ede9acb5e1912b23b7177055f4",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 6802,
+        "darkMeanAbsRGB": 0.491,
+        "height": 320,
+        "sha256": "9dddb97fc19503dedeee42ba36a8188cf8c6a3e5ebd2a2eb63ae4a0dbb022d6a",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-hooded-sweater-black.webp-ca050c9bc3-320.webp",
+        "whiteMeanAbsRGB": 0.491,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10640,
+        "darkMeanAbsRGB": 0.427,
+        "height": 480,
+        "sha256": "89665b1c567561764b7d4557e1e15b3fdef01929e744bc5ede20a8e01ed60f3b",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-hooded-sweater-black.webp-ca050c9bc3-480.webp",
+        "whiteMeanAbsRGB": 0.428,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/3c-logo-hooded-sweater-ivory.webp": {
+    "height": 1400,
+    "sourceBytes": 59486,
+    "sourceSha256": "e8fd3b5dede8f6b2a670138dcc1c0e18851648fcc92d815e1f79f822d0ab323f",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10486,
+        "darkMeanAbsRGB": 0.624,
+        "height": 320,
+        "sha256": "93c2aa54aded2cc6fc620b93ceefdab9f6e34a62a89fc22af165a6b361df4654",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-hooded-sweater-ivory.webp-e8fd3b5ded-320.webp",
+        "whiteMeanAbsRGB": 0.623,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 15876,
+        "darkMeanAbsRGB": 0.536,
+        "height": 480,
+        "sha256": "79f19d3be4cf39a6a27c9de6741a84773fd9e7ef2d926814c89336fb82ad84b5",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-hooded-sweater-ivory.webp-e8fd3b5ded-480.webp",
+        "whiteMeanAbsRGB": 0.536,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/3c-logo-t-shirt-black-high-guide.webp": {
+    "height": 1313,
+    "sourceBytes": 384602,
+    "sourceSha256": "b51f004ab73c15c5a44539262758f3cd6d8aa41fce5a8428869a14dfbb71a9b9",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12772,
+        "darkMeanAbsRGB": 0.953,
+        "height": 351,
+        "sha256": "2218cb07fce819524cba8c2bb9fcce1d8c9f42c9e1e951520ec89433ee019b0f",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-t-shirt-black-high-guide.webp-b51f004ab7-320.webp",
+        "whiteMeanAbsRGB": 0.951,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22036,
+        "darkMeanAbsRGB": 0.912,
+        "height": 526,
+        "sha256": "40fc5c2b7cf5f32d13835a1c3eda2559842bd4bd8aa54f14d9e64c63852ab2f4",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-t-shirt-black-high-guide.webp-b51f004ab7-480.webp",
+        "whiteMeanAbsRGB": 0.91,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/basics/3c-logo-t-shirt-white.webp": {
+    "height": 1400,
+    "sourceBytes": 96382,
+    "sourceSha256": "06e02bd24d39f5f3373228d81ee1519f07450fa69ceed43a314d96e0cd1076c0",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10074,
+        "darkMeanAbsRGB": 0.551,
+        "height": 320,
+        "sha256": "771d1cab5662408deee7bf69418e940be1fe737daab68795313b113fe4c2397b",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-t-shirt-white.webp-06e02bd24d-320.webp",
+        "whiteMeanAbsRGB": 0.556,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16798,
+        "darkMeanAbsRGB": 0.52,
+        "height": 480,
+        "sha256": "8c602629ef7007459a0593faf207df48298b4703f8dba2a6a625c66dfc6806b2",
+        "src": "/merch/cultivated/catalog-thumbs/basics/3c-logo-t-shirt-white.webp-06e02bd24d-480.webp",
+        "whiteMeanAbsRGB": 0.526,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/wordmark-hooded-sweater-black.webp": {
+    "height": 1400,
+    "sourceBytes": 40864,
+    "sourceSha256": "48c44d729127986769683261dcd03a368da2af8a982dfe978bdba978c5466651",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 6664,
+        "darkMeanAbsRGB": 0.527,
+        "height": 320,
+        "sha256": "0baa7dbe4582ae1111527e034c766f4ee728fcdb7daa3691bfdfe9683af4acf7",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-hooded-sweater-black.webp-48c44d7291-320.webp",
+        "whiteMeanAbsRGB": 0.527,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10328,
+        "darkMeanAbsRGB": 0.446,
+        "height": 480,
+        "sha256": "9553f1208984c519fc091c244124bb519e90c2f4463fe897e2a60371d23b1688",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-hooded-sweater-black.webp-48c44d7291-480.webp",
+        "whiteMeanAbsRGB": 0.446,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/wordmark-hooded-sweater-ivory.webp": {
+    "height": 1400,
+    "sourceBytes": 55586,
+    "sourceSha256": "0fca02d73bbc98702a1a72ea3108c72d2854277ce81cf5d0066f59d6183957f9",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10130,
+        "darkMeanAbsRGB": 0.636,
+        "height": 320,
+        "sha256": "6bfaf2a783fd84bf53a8f2d4bee78edcf2d0e7f4ed391e3cf0602eb7e053c7f2",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-hooded-sweater-ivory.webp-0fca02d73b-320.webp",
+        "whiteMeanAbsRGB": 0.636,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 15734,
+        "darkMeanAbsRGB": 0.526,
+        "height": 480,
+        "sha256": "e2d5b14041f7fc1653aeee51f24a7d86b4716262b073ee34cbdbb1469dafc663",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-hooded-sweater-ivory.webp-0fca02d73b-480.webp",
+        "whiteMeanAbsRGB": 0.526,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/wordmark-sweater-black.webp": {
+    "height": 1400,
+    "sourceBytes": 42732,
+    "sourceSha256": "69d9b89bb1579cd0bce4b10f7150e698d609bfac5e0b165969fa2c3bef034f0d",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 6642,
+        "darkMeanAbsRGB": 0.532,
+        "height": 320,
+        "sha256": "6b1d665c4eb88b110d1aba7f8295b7aa10ead7658cda584a4411af9358b13923",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-sweater-black.webp-69d9b89bb1-320.webp",
+        "whiteMeanAbsRGB": 0.531,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10106,
+        "darkMeanAbsRGB": 0.458,
+        "height": 480,
+        "sha256": "cf54a7f4ab5f4efeca9a893cd8376bc9424eef286f5302518d49a20b71e04862",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-sweater-black.webp-69d9b89bb1-480.webp",
+        "whiteMeanAbsRGB": 0.458,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/wordmark-sweater-ivory.webp": {
+    "height": 1400,
+    "sourceBytes": 53672,
+    "sourceSha256": "19363217bbb2f9474c67ce5c9924b22dfbee33e0c93707ab2473f365946c9b2e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 9816,
+        "darkMeanAbsRGB": 0.597,
+        "height": 320,
+        "sha256": "df160df884c07776b85b4a6a17a96eab66f3b057ad39de87e2a7cbf727e68b40",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-sweater-ivory.webp-19363217bb-320.webp",
+        "whiteMeanAbsRGB": 0.596,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14906,
+        "darkMeanAbsRGB": 0.518,
+        "height": 480,
+        "sha256": "bf88cd885c3619d64362f5b3c370efd3244bf1ebe0b4f19181f9b4118d1435f6",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-sweater-ivory.webp-19363217bb-480.webp",
+        "whiteMeanAbsRGB": 0.517,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/basics/wordmark-t-shirt-black-high-guide.webp": {
+    "height": 1313,
+    "sourceBytes": 377826,
+    "sourceSha256": "241ae54ebc5820fb9d8580feee1f7d032fff35d6aa9b85af79dec2e7b1e083e2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12640,
+        "darkMeanAbsRGB": 0.939,
+        "height": 351,
+        "sha256": "e308f35eb3c97163e4612d9e5f219d288b07243e9b11f9fd23d3815162a50884",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-t-shirt-black-high-guide.webp-241ae54ebc-320.webp",
+        "whiteMeanAbsRGB": 0.938,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 21802,
+        "darkMeanAbsRGB": 0.9,
+        "height": 526,
+        "sha256": "407f03b159bec2c22c08ec090b2ee9ca16b5355c0e0324259cfddfcaa4edd03c",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-t-shirt-black-high-guide.webp-241ae54ebc-480.webp",
+        "whiteMeanAbsRGB": 0.899,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/basics/wordmark-t-shirt-white.webp": {
+    "height": 1400,
+    "sourceBytes": 92304,
+    "sourceSha256": "9d796f7a7c2029c3acce9dbdd7c35e951d18eb8443de05df547142bbb2d63c93",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 9890,
+        "darkMeanAbsRGB": 0.552,
+        "height": 320,
+        "sha256": "1f02ed027b44546d62f84db5ea616c020f729e97ba62464b75bbbfa59b53ce4b",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-t-shirt-white.webp-9d796f7a7c-320.webp",
+        "whiteMeanAbsRGB": 0.558,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16684,
+        "darkMeanAbsRGB": 0.512,
+        "height": 480,
+        "sha256": "d20d8e41f9e7f99678456895b916f2520d72d28cf58019f19ecf963f5e7686f3",
+        "src": "/merch/cultivated/catalog-thumbs/basics/wordmark-t-shirt-white.webp-9d796f7a7c-480.webp",
+        "whiteMeanAbsRGB": 0.518,
+        "width": 480
+      }
+    ],
+    "width": 1400
+  },
+  "/merch/cultivated/high-guide-transparent.webp": {
+    "height": 1313,
+    "sourceBytes": 150232,
+    "sourceSha256": "cca2e906304a10087dca26277c258c9561e106cf4d5679f60b92b4e882e9ed66",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11888,
+        "darkMeanAbsRGB": 1.059,
+        "height": 351,
+        "sha256": "f4b92e4406e27cf44ace0b6fd21fc3f2f9c820f9436074f78bef0d2a0123be43",
+        "src": "/merch/cultivated/catalog-thumbs/high-guide-transparent.webp-cca2e90630-320.webp",
+        "whiteMeanAbsRGB": 1.057,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 20540,
+        "darkMeanAbsRGB": 1.012,
+        "height": 526,
+        "sha256": "51865eaf93bd7eeb4d5c89bf5c98ffafef130d5cefe9469eca67251de369b952",
+        "src": "/merch/cultivated/catalog-thumbs/high-guide-transparent.webp-cca2e90630-480.webp",
+        "whiteMeanAbsRGB": 1.011,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/private-drop/photo-crewneck.png": {
+    "height": 1050,
+    "sourceBytes": 453006,
+    "sourceSha256": "91ff8a2a3bc6980caa9de4a9a05721101eb734e10c2051eabd64a365abfc3177",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 8822,
+        "darkMeanAbsRGB": 0.788,
+        "height": 320,
+        "sha256": "2a6d36fa19e484d8f18f97b70a0b2a955c78a94bf827aefe44752f86f288ce1d",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-crewneck.png-91ff8a2a3b-320.webp",
+        "whiteMeanAbsRGB": 0.788,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14598,
+        "darkMeanAbsRGB": 0.686,
+        "height": 480,
+        "sha256": "41011f157a28961578a62c1e3e9451c532a4c397124f9adf4a9d8badbd4996a0",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-crewneck.png-91ff8a2a3b-480.webp",
+        "whiteMeanAbsRGB": 0.686,
+        "width": 480
+      }
+    ],
+    "width": 1050
+  },
+  "/merch/cultivated/private-drop/photo-hoodie-print-scale.png": {
+    "height": 1050,
+    "sourceBytes": 321516,
+    "sourceSha256": "954f664568ae2faf13c298b42fc4279a3b9e8e7469254eda80313546cb58819a",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 8998,
+        "darkMeanAbsRGB": 0.771,
+        "height": 320,
+        "sha256": "b071f4a829c4eaf9f5b2abe875dec2ec063a19280aef75aa4fc9c07369ef958d",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-hoodie-print-scale.png-954f664568-320.webp",
+        "whiteMeanAbsRGB": 0.771,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14838,
+        "darkMeanAbsRGB": 0.674,
+        "height": 480,
+        "sha256": "8677289f8950ff8c2b6a3577b0456a01070a1d0ff8e5468228fdb7987c54ff18",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-hoodie-print-scale.png-954f664568-480.webp",
+        "whiteMeanAbsRGB": 0.674,
+        "width": 480
+      }
+    ],
+    "width": 1050
+  },
+  "/merch/cultivated/private-drop/photo-tee-high-guide.webp": {
+    "height": 1313,
+    "sourceBytes": 158620,
+    "sourceSha256": "ec0e5cf08022ff8fc40d6599e1e0a1c4ba7ff1c1c9fd8b64d86c5f5393f8c924",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 15342,
+        "darkMeanAbsRGB": 1.252,
+        "height": 351,
+        "sha256": "cdf436a5c286d6e4b22e7f14eeb32c744f86f2124a63c7cd7b1a3b055aa1546f",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-tee-high-guide.webp-ec0e5cf080-320.webp",
+        "whiteMeanAbsRGB": 1.25,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 27078,
+        "darkMeanAbsRGB": 1.184,
+        "height": 526,
+        "sha256": "f15798b2f4c924520a02ccd5de1a637c49249ff74ac156f52bb19da59540f9fc",
+        "src": "/merch/cultivated/catalog-thumbs/private-drop/photo-tee-high-guide.webp-ec0e5cf080-480.webp",
+        "whiteMeanAbsRGB": 1.182,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/q1-2027/capsule-cabrio/black.webp": {
+    "height": 1128,
+    "sourceBytes": 842506,
+    "sourceSha256": "ffd3d6853d381c57374b93f66255967cb4e28f77ac7e71ec00791e4907d21260",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10824,
+        "darkMeanAbsRGB": 0.939,
+        "height": 320,
+        "sha256": "de5687c3bb9abcf010c3164ffe8db9c61c418f12178299dd38a8bbd40191fafe",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-cabrio/black.webp-ffd3d6853d-320.webp",
+        "whiteMeanAbsRGB": 0.937,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18578,
+        "darkMeanAbsRGB": 0.941,
+        "height": 480,
+        "sha256": "473144d542f98dff60e8011835c504d56a3ff41d9c8479c582b518b9be2aadf5",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-cabrio/black.webp-ffd3d6853d-480.webp",
+        "whiteMeanAbsRGB": 0.939,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/capsule-cabrio/white.webp": {
+    "height": 1128,
+    "sourceBytes": 803074,
+    "sourceSha256": "aa6ec797ac2a26128ecbc333f84ac0e6ced69890f5d95c039ca7a558d41162c2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13076,
+        "darkMeanAbsRGB": 0.873,
+        "height": 320,
+        "sha256": "d4e3438a37c38742bcac0ab01c7016b2d2d734fd0f21c024cb9726b0b198d290",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-cabrio/white.webp-aa6ec797ac-320.webp",
+        "whiteMeanAbsRGB": 0.882,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22512,
+        "darkMeanAbsRGB": 0.848,
+        "height": 480,
+        "sha256": "6a97f28f4897f09ef490b282eb94572f3dffb61fbee819ccc5052f056575143f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-cabrio/white.webp-aa6ec797ac-480.webp",
+        "whiteMeanAbsRGB": 0.858,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/capsule-didone/black.webp": {
+    "height": 1128,
+    "sourceBytes": 841862,
+    "sourceSha256": "cf3e6485c21090b3941fe3d017ff0c9af3cbb7ae739ad0bb8f6f0ce7d7f749b7",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10716,
+        "darkMeanAbsRGB": 0.941,
+        "height": 320,
+        "sha256": "009df5c45906e99f77156498b0829da2664b6b94f60b6a5bdf6cddd96f98d50b",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-didone/black.webp-cf3e6485c2-320.webp",
+        "whiteMeanAbsRGB": 0.939,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18460,
+        "darkMeanAbsRGB": 0.943,
+        "height": 480,
+        "sha256": "761ba39083186b126ee38297e6563b77959668afa017ea632295d122902c0020",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-didone/black.webp-cf3e6485c2-480.webp",
+        "whiteMeanAbsRGB": 0.941,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/capsule-didone/white.webp": {
+    "height": 1128,
+    "sourceBytes": 804726,
+    "sourceSha256": "03b1819d970395347f6ada9b6cbe8eb586f798b3d765aff86c4f223973b4993e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13014,
+        "darkMeanAbsRGB": 0.87,
+        "height": 320,
+        "sha256": "69ea57e36391929cd0091e20b870e91dae5d4d4915a010a80ac0abc9ac7b1655",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-didone/white.webp-03b1819d97-320.webp",
+        "whiteMeanAbsRGB": 0.878,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22466,
+        "darkMeanAbsRGB": 0.851,
+        "height": 480,
+        "sha256": "e93aeeda5a4e649924a711213d510433f2f23e2987a3237e05c9e25b1ecafde8",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/capsule-didone/white.webp-03b1819d97-480.webp",
+        "whiteMeanAbsRGB": 0.861,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/black-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 835992,
+    "sourceSha256": "bd527d279ec0779139b07e5b9cf8a0609262ad4c8c27855764595a6557912015",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10340,
+        "darkMeanAbsRGB": 0.933,
+        "height": 320,
+        "sha256": "fc5efd1edcb6d7f9049a2d268e3253f393e44f7da180b37e207fe00a66751ace",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-forest.webp-bd527d279e-320.webp",
+        "whiteMeanAbsRGB": 0.932,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17732,
+        "darkMeanAbsRGB": 0.927,
+        "height": 480,
+        "sha256": "abe0990f82dd6286c3f6adaae1c9a4229a63c668f606ae5444a1c3ece44b01f3",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-forest.webp-bd527d279e-480.webp",
+        "whiteMeanAbsRGB": 0.926,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/black-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 834634,
+    "sourceSha256": "7a54b08a7df7bd481322b712f3a52b1705899a6d98aedf228039374339b2d5bf",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10378,
+        "darkMeanAbsRGB": 0.919,
+        "height": 320,
+        "sha256": "6bae0aedd19320ce203e0e08e524417291d13c77f314031f477aca786f62b33a",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-navy.webp-7a54b08a7d-320.webp",
+        "whiteMeanAbsRGB": 0.917,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17704,
+        "darkMeanAbsRGB": 0.925,
+        "height": 480,
+        "sha256": "7a8c1a8712a922d1b125dd3a16f87b3a2ab6cb122f35789a4c60f26ef1ae5ce2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-navy.webp-7a54b08a7d-480.webp",
+        "whiteMeanAbsRGB": 0.923,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 837364,
+    "sourceSha256": "5f10b28681cfeeae6a6c130903dc2ac87d7cf507c5589745e412a996dd1c59c2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10466,
+        "darkMeanAbsRGB": 0.998,
+        "height": 320,
+        "sha256": "40567f38a400c5732cfdc4b9db06e9c695553204dccc736e00e4fa18ab60f0c6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-purple.webp-5f10b28681-320.webp",
+        "whiteMeanAbsRGB": 0.995,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17914,
+        "darkMeanAbsRGB": 0.975,
+        "height": 480,
+        "sha256": "18f447dce63f73d3e8b86c0e7a2e60b00057f8d0616c4ef26668f8bde8df0bc6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-purple.webp-5f10b28681-480.webp",
+        "whiteMeanAbsRGB": 0.974,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 836296,
+    "sourceSha256": "4b0bbb91c5c62369a5e78677225e55c1a6130b9696364890a66a32f94dee5a5b",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10546,
+        "darkMeanAbsRGB": 1.034,
+        "height": 320,
+        "sha256": "759279978f9186958dc59efd36225b72a7627b2624e1539f56f109d2b6566681",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-red.webp-4b0bbb91c5-320.webp",
+        "whiteMeanAbsRGB": 1.032,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18026,
+        "darkMeanAbsRGB": 1.001,
+        "height": 480,
+        "sha256": "c42daa10fc09d24f2e8f939d3050a46866fed1af3035d56b67edb16106a779e2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-red.webp-4b0bbb91c5-480.webp",
+        "whiteMeanAbsRGB": 1.0,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/black-white.webp": {
+    "height": 1128,
+    "sourceBytes": 835728,
+    "sourceSha256": "9f7446ff03eafd6abbe68534edb46f26ffee2fd3255dce46674544a4e1e9549d",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10534,
+        "darkMeanAbsRGB": 0.912,
+        "height": 320,
+        "sha256": "4454327ca35d18bfb41e73460e32a95ceb75245b92c291948b7634b4064ad0f2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-white.webp-9f7446ff03-320.webp",
+        "whiteMeanAbsRGB": 0.91,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18016,
+        "darkMeanAbsRGB": 0.915,
+        "height": 480,
+        "sha256": "8bf34dc744996bf9b56058f4c9731af9f0999453b03c8a3efe58c1acbbfd49b2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/black-white.webp-9f7446ff03-480.webp",
+        "whiteMeanAbsRGB": 0.913,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/white-black.webp": {
+    "height": 1128,
+    "sourceBytes": 794218,
+    "sourceSha256": "fdd88259f2c63a4c3442a0670fceac5c5725d4da555ea51319043fbeb1abed8a",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12866,
+        "darkMeanAbsRGB": 0.833,
+        "height": 320,
+        "sha256": "ec2b0aef4a8c8c7eaf837944eeeb1bd88de786faed4d2aa7a0081ac060670bda",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-black.webp-fdd88259f2-320.webp",
+        "whiteMeanAbsRGB": 0.841,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22172,
+        "darkMeanAbsRGB": 0.815,
+        "height": 480,
+        "sha256": "85d92107608a55e4fd3e500de8adc709b83e6e0e59a273af5a17ad1d0712cdcf",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-black.webp-fdd88259f2-480.webp",
+        "whiteMeanAbsRGB": 0.825,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/white-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 796282,
+    "sourceSha256": "07cb01ed25bca59a414e7b35b045efae1bb20029593a7f3a4435c70a0b18cce3",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12768,
+        "darkMeanAbsRGB": 0.862,
+        "height": 320,
+        "sha256": "558fb70528dfc48c5bee38da8b53e9aebf61885e5166514787a6032a7265fb77",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-forest.webp-07cb01ed25-320.webp",
+        "whiteMeanAbsRGB": 0.87,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22244,
+        "darkMeanAbsRGB": 0.833,
+        "height": 480,
+        "sha256": "489b1f73c26ac0861762f91b0eb46b57d73e7294a4a89d1e49da7ab9809854ad",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-forest.webp-07cb01ed25-480.webp",
+        "whiteMeanAbsRGB": 0.843,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/white-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 795952,
+    "sourceSha256": "1d8773f8ccd1c9dbaacc6532a66e9f82a9c651c682c9d9652da456f260f2eb67",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12790,
+        "darkMeanAbsRGB": 0.859,
+        "height": 320,
+        "sha256": "aa86f1f552ae1682a2ddc56705a53a047485e394d205d9c795f7292e55b47d29",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-navy.webp-1d8773f8cc-320.webp",
+        "whiteMeanAbsRGB": 0.868,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22268,
+        "darkMeanAbsRGB": 0.83,
+        "height": 480,
+        "sha256": "089fa6a16531613de2cf47db32d4d2dc2c0540b4b6f791d54c024b74714c7bf2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-navy.webp-1d8773f8cc-480.webp",
+        "whiteMeanAbsRGB": 0.84,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 797618,
+    "sourceSha256": "ff3bb50c95a1fa44685ba2bdcbb9fa302a68e5591ce84c749b9184d740c75874",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13020,
+        "darkMeanAbsRGB": 0.907,
+        "height": 320,
+        "sha256": "63474cf993ad6c6f1edbd0e482edf44fa24eeedb132deeb959b92737e6630508",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-purple.webp-ff3bb50c95-320.webp",
+        "whiteMeanAbsRGB": 0.916,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22392,
+        "darkMeanAbsRGB": 0.874,
+        "height": 480,
+        "sha256": "d9fc3c3edc6523c13e892102014722f0f9bbba28265662838e62720c12873364",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-purple.webp-ff3bb50c95-480.webp",
+        "whiteMeanAbsRGB": 0.884,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-upside-down/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 796364,
+    "sourceSha256": "4b97fe1fd27a08c0bb8254ceb900c0fc2763d9b213382adb451ae8df86935a25",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13006,
+        "darkMeanAbsRGB": 0.943,
+        "height": 320,
+        "sha256": "93ca61e663bb2a563a3b8d18807bdbe19eefba70b09c12a7959ff151714eeaba",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-red.webp-4b97fe1fd2-320.webp",
+        "whiteMeanAbsRGB": 0.951,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22422,
+        "darkMeanAbsRGB": 0.897,
+        "height": 480,
+        "sha256": "876e694a471e3b2ee42f6a068c068116cbd95215983c0807700d8e3f8ae8a84d",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-upside-down/white-red.webp-4b97fe1fd2-480.webp",
+        "whiteMeanAbsRGB": 0.907,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/black-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 836296,
+    "sourceSha256": "da2e93581dfa881f38f41fbfc0d0d72e247e0ca8588339f0eeeba96f59194ebc",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10316,
+        "darkMeanAbsRGB": 0.933,
+        "height": 320,
+        "sha256": "d6622936c7476ff125887d6b8c731d55aed52af5334e4518224828e6a68bc0b6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-forest.webp-da2e93581d-320.webp",
+        "whiteMeanAbsRGB": 0.932,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17744,
+        "darkMeanAbsRGB": 0.929,
+        "height": 480,
+        "sha256": "b0da150262cbb4ce70c818e51f7c8eeba7303c9e4874c6678e78f429205978b1",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-forest.webp-da2e93581d-480.webp",
+        "whiteMeanAbsRGB": 0.928,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/black-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 834586,
+    "sourceSha256": "ee79655af0aa0e5a15b82bd6cd4cf316b7edf492e2a7fae7c6e07c58a38c0d06",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10372,
+        "darkMeanAbsRGB": 0.92,
+        "height": 320,
+        "sha256": "ee44a4c6b1b3cd1714dbe4c54b66cb0c198170ffc91400836ece025a0af0cd3e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-navy.webp-ee79655af0-320.webp",
+        "whiteMeanAbsRGB": 0.918,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17694,
+        "darkMeanAbsRGB": 0.923,
+        "height": 480,
+        "sha256": "ee5966ebf59f4b3dcce8b028bad15cca849167cbbfa6ce35f3acace413272bde",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-navy.webp-ee79655af0-480.webp",
+        "whiteMeanAbsRGB": 0.922,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 837410,
+    "sourceSha256": "574f92519565ebc27e27b89df4d182b621a522ff97099de8f420c41d4bee8c66",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10484,
+        "darkMeanAbsRGB": 0.994,
+        "height": 320,
+        "sha256": "3b97423fb2da9613164995242b52f577c837935559e40502ae3a237eec418db6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-purple.webp-574f925195-320.webp",
+        "whiteMeanAbsRGB": 0.992,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17964,
+        "darkMeanAbsRGB": 0.974,
+        "height": 480,
+        "sha256": "ca526c39f20406c79ea54b08e7298bdc6bc3f477a869140cfbc563511bf41094",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-purple.webp-574f925195-480.webp",
+        "whiteMeanAbsRGB": 0.973,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 836646,
+    "sourceSha256": "216f2c62b8f9c8474ef5a5cd892f00c7c015b11b3032269a850b698fe1db9d55",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10506,
+        "darkMeanAbsRGB": 1.035,
+        "height": 320,
+        "sha256": "53e0e5fc0bc7289b757c24adabd6a476606b7b9494a254ad3c3009e4c61aa7ba",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-red.webp-216f2c62b8-320.webp",
+        "whiteMeanAbsRGB": 1.033,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18062,
+        "darkMeanAbsRGB": 1.0,
+        "height": 480,
+        "sha256": "79993be203a49dc803782835f41bab219acfa19b78f712069ec5a1f95461bf8c",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-red.webp-216f2c62b8-480.webp",
+        "whiteMeanAbsRGB": 0.999,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/black-white.webp": {
+    "height": 1128,
+    "sourceBytes": 835750,
+    "sourceSha256": "41c4af8d402e4a9283191cfcd60a2bc1cf6607adf9fd4ba68f0ae601d3508d3e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10542,
+        "darkMeanAbsRGB": 0.912,
+        "height": 320,
+        "sha256": "0dc12e63b2ee3570f6fa4113c035fb1cb1ed484bb23d9f71ad7dcc265e1a58df",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-white.webp-41c4af8d40-320.webp",
+        "whiteMeanAbsRGB": 0.91,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18040,
+        "darkMeanAbsRGB": 0.913,
+        "height": 480,
+        "sha256": "0f5a805adcff82f676f61dfce6a39dd3ebabbe54c484ebd5359542af636e8e9e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/black-white.webp-41c4af8d40-480.webp",
+        "whiteMeanAbsRGB": 0.912,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/white-black.webp": {
+    "height": 1128,
+    "sourceBytes": 794442,
+    "sourceSha256": "6d7a1e7fbfbfbec92b991432b06f3eb042ed8bcb33ba6be5df4e76ae10e02b96",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12902,
+        "darkMeanAbsRGB": 0.835,
+        "height": 320,
+        "sha256": "8bb7ec0a715c5f9202ad24f5a0c1c6cc93d8d115dad52f0e31213b7d56e0a1b0",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-black.webp-6d7a1e7fbf-320.webp",
+        "whiteMeanAbsRGB": 0.843,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22192,
+        "darkMeanAbsRGB": 0.816,
+        "height": 480,
+        "sha256": "b2f0a59878decb5a65ed9dbe35686514e80791d58334c9fe6b193ee938338657",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-black.webp-6d7a1e7fbf-480.webp",
+        "whiteMeanAbsRGB": 0.826,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/white-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 796382,
+    "sourceSha256": "8eba47207387593999c4b00fc3af2dcfbb67bef2a0f167b8e928ab55729f11fe",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12964,
+        "darkMeanAbsRGB": 0.857,
+        "height": 320,
+        "sha256": "e9626f7d8c3365b0f2714de28b23f34e5e8142900f1bede925d5973fb7536830",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-forest.webp-8eba472073-320.webp",
+        "whiteMeanAbsRGB": 0.865,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22312,
+        "darkMeanAbsRGB": 0.832,
+        "height": 480,
+        "sha256": "89856d153b4d68f43297052fbc3e581d6a4715b06a190fd0c73affcc5b3b104f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-forest.webp-8eba472073-480.webp",
+        "whiteMeanAbsRGB": 0.842,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/white-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 795996,
+    "sourceSha256": "776058fb11eccc8e3f62de3ad74ca1441e3d78c3b51493ba79c9c302ac0c4c0e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12960,
+        "darkMeanAbsRGB": 0.85,
+        "height": 320,
+        "sha256": "7e47bc50a29c823bb3d37b40414bd0f9b147bef771bc2e388e0faf5e80ca6e66",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-navy.webp-776058fb11-320.webp",
+        "whiteMeanAbsRGB": 0.859,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22302,
+        "darkMeanAbsRGB": 0.83,
+        "height": 480,
+        "sha256": "da29eb1db97bc86ddd5eee81b384046047bc060f4c0f4a9f8d98b13f969f14c9",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-navy.webp-776058fb11-480.webp",
+        "whiteMeanAbsRGB": 0.84,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 797738,
+    "sourceSha256": "a464c46c3c5fa6daa053df58c2a333f612e1c5d4682d55a7dc23930a0bf13c55",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13048,
+        "darkMeanAbsRGB": 0.905,
+        "height": 320,
+        "sha256": "ef25c3a801698a2f0f6e50e1e20f4fc1b122bc95d146ccd982dbcb06aa0e79b2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-purple.webp-a464c46c3c-320.webp",
+        "whiteMeanAbsRGB": 0.914,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22470,
+        "darkMeanAbsRGB": 0.871,
+        "height": 480,
+        "sha256": "3d52d97d71a773bd494c6c82c5babda7b16022baf67e390f56383896d519ac75",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-purple.webp-a464c46c3c-480.webp",
+        "whiteMeanAbsRGB": 0.881,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cult-wordmark/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 796542,
+    "sourceSha256": "5747dcf2e98da8ec49609db4ce85838388d71dd46753d32a883185631414d588",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13096,
+        "darkMeanAbsRGB": 0.942,
+        "height": 320,
+        "sha256": "5661126d4b19e1d399f38843810e8816596efa89365991580009d8ced91f38a6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-red.webp-5747dcf2e9-320.webp",
+        "whiteMeanAbsRGB": 0.951,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22512,
+        "darkMeanAbsRGB": 0.895,
+        "height": 480,
+        "sha256": "8c3bb84e2685147c3fef5b5728045408e45d73f20499f438817d0e7cd92b2137",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cult-wordmark/white-red.webp-5747dcf2e9-480.webp",
+        "whiteMeanAbsRGB": 0.905,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/black-pink.webp": {
+    "height": 1128,
+    "sourceBytes": 839338,
+    "sourceSha256": "60e0b8a77ca862a18519285d2802350f97e2c4362a5bbeac081073de0eeeb016",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10564,
+        "darkMeanAbsRGB": 0.958,
+        "height": 320,
+        "sha256": "68e8532280b05bd86881dab813e1d9c9f6c4f81653dfeadb6f33f6bc5b13b2ae",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-pink.webp-60e0b8a77c-320.webp",
+        "whiteMeanAbsRGB": 0.956,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18190,
+        "darkMeanAbsRGB": 0.95,
+        "height": 480,
+        "sha256": "c551fc289b41afdadc7d55cffc9cd23181a975f15cd7c1bd546b508879ceecef",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-pink.webp-60e0b8a77c-480.webp",
+        "whiteMeanAbsRGB": 0.949,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 839306,
+    "sourceSha256": "63a42d6d01d09aecb1adfc1fa1c53264a89d3a40a5d9114af05d1c8a3a97b2c8",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10428,
+        "darkMeanAbsRGB": 1.014,
+        "height": 320,
+        "sha256": "e38bc3a03c289a66b45430c38a069d202ec25f4333cd189ea0cd162ff5181a4b",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-purple.webp-63a42d6d01-320.webp",
+        "whiteMeanAbsRGB": 1.012,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17982,
+        "darkMeanAbsRGB": 0.994,
+        "height": 480,
+        "sha256": "47c3df710b4b8395b46d404f6e8ca4fc38a8cc013294e218f6f5ffc3d2ea2752",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-purple.webp-63a42d6d01-480.webp",
+        "whiteMeanAbsRGB": 0.992,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 837878,
+    "sourceSha256": "b93b5278ad2fb8cb43622b3537d36c25e6f85d223ffe9bd30a40e6898b226f88",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10480,
+        "darkMeanAbsRGB": 1.057,
+        "height": 320,
+        "sha256": "42f9587cb156864d046f8d3c04072fbfd4cee1c333cb5be661ba3291bdb0ea44",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-red.webp-b93b5278ad-320.webp",
+        "whiteMeanAbsRGB": 1.055,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18080,
+        "darkMeanAbsRGB": 1.031,
+        "height": 480,
+        "sha256": "d1ecb181fad39eb6cc99fe011379f5fa57704275c8d6b617f9a20b3390d2e659",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/black-red.webp-b93b5278ad-480.webp",
+        "whiteMeanAbsRGB": 1.03,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/white-pink.webp": {
+    "height": 1128,
+    "sourceBytes": 798680,
+    "sourceSha256": "f6be0c07392f0549f035901ee5b3b55f55e01976928a4ed5b3daade50d3e5188",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12828,
+        "darkMeanAbsRGB": 0.875,
+        "height": 320,
+        "sha256": "f7bf23472ac0160f19445c6a31b5bc1d5063b9baa2abd3100d12e88e082efba6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-pink.webp-f6be0c0739-320.webp",
+        "whiteMeanAbsRGB": 0.884,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22258,
+        "darkMeanAbsRGB": 0.851,
+        "height": 480,
+        "sha256": "47789cd156d2210149e872aa3deaa5e761c9d03c9ac975ba9518e18875a5d70a",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-pink.webp-f6be0c0739-480.webp",
+        "whiteMeanAbsRGB": 0.861,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 800384,
+    "sourceSha256": "e92fec6a5bd1e3d747da25478a24d2467ed5228a1ff4e5401150a6f4ff60a75f",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13018,
+        "darkMeanAbsRGB": 0.926,
+        "height": 320,
+        "sha256": "41e699adeabfdf2b6959ce803215dbce1217cbea3d7e0fad8fc050f4d425a81e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-purple.webp-e92fec6a5b-320.webp",
+        "whiteMeanAbsRGB": 0.936,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22668,
+        "darkMeanAbsRGB": 0.886,
+        "height": 480,
+        "sha256": "71462071d875215049b16339c3f98c93bf3c5c53eb2cc53074284ebc26223410",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-purple.webp-e92fec6a5b-480.webp",
+        "whiteMeanAbsRGB": 0.896,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-heart/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 798592,
+    "sourceSha256": "457e142879c32b64de128e476dfa2663181a6e88113f2129068701be8a310449",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13144,
+        "darkMeanAbsRGB": 0.951,
+        "height": 320,
+        "sha256": "a2c2afc0c407c2816e2ad4bd8035862c2e0c231e32116a2e5591ea34cc57ce6a",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-red.webp-457e142879-320.webp",
+        "whiteMeanAbsRGB": 0.959,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22654,
+        "darkMeanAbsRGB": 0.917,
+        "height": 480,
+        "sha256": "df8239b549099e7e61d653da2c7e9b8a2c1d1582ac7d0b13798c27c3e2f4d47c",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-heart/white-red.webp-457e142879-480.webp",
+        "whiteMeanAbsRGB": 0.927,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/black-pink.webp": {
+    "height": 1128,
+    "sourceBytes": 838886,
+    "sourceSha256": "5b89c2bc4e49c29feb271dff718977a1111f350970fb28b3bee0e44ddc23bbc9",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10582,
+        "darkMeanAbsRGB": 0.949,
+        "height": 320,
+        "sha256": "30b286b8012b69e9621d930c01c0c50902c981e753872cd464020ebf61ff4dd5",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-pink.webp-5b89c2bc4e-320.webp",
+        "whiteMeanAbsRGB": 0.948,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18162,
+        "darkMeanAbsRGB": 0.951,
+        "height": 480,
+        "sha256": "e21d708c28ca9763e725d8fab433fb8f937b43c786c33839d2a0005adbb60b37",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-pink.webp-5b89c2bc4e-480.webp",
+        "whiteMeanAbsRGB": 0.949,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 838454,
+    "sourceSha256": "a4313a3cd87ecdc0c85e9a70324f569d02feba35189b2871259340cd7802af03",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10428,
+        "darkMeanAbsRGB": 1.01,
+        "height": 320,
+        "sha256": "a80a0de2b5e6577c4d9e0c2e8c152aeae938494ff89e436a9f3a262cdeef93f3",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-purple.webp-a4313a3cd8-320.webp",
+        "whiteMeanAbsRGB": 1.008,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18022,
+        "darkMeanAbsRGB": 0.989,
+        "height": 480,
+        "sha256": "834a89134ce91a0387a7def0fecd4198265d6170d4db8503daea19584aaa2ee3",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-purple.webp-a4313a3cd8-480.webp",
+        "whiteMeanAbsRGB": 0.987,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 837748,
+    "sourceSha256": "995e3bb737773f73f720e2b7f82f8c26ba2e21abad037949daf5baac118ea395",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10578,
+        "darkMeanAbsRGB": 1.047,
+        "height": 320,
+        "sha256": "7165663af2529c70001c29fa9272a97eeae88051d853c4c22b5df0dcbe0f7412",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-red.webp-995e3bb737-320.webp",
+        "whiteMeanAbsRGB": 1.045,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18088,
+        "darkMeanAbsRGB": 1.024,
+        "height": 480,
+        "sha256": "4f74277fba62822608fcb7a83d7456eb83c07430e0d556551fa226520b2aa171",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/black-red.webp-995e3bb737-480.webp",
+        "whiteMeanAbsRGB": 1.022,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/white-pink.webp": {
+    "height": 1128,
+    "sourceBytes": 797926,
+    "sourceSha256": "11c542cae285228963a9bfb6f372a55f76cfa3faac4a690d9a2055427562d0e8",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12812,
+        "darkMeanAbsRGB": 0.878,
+        "height": 320,
+        "sha256": "2b973489f8bce79426644689f37d917e0a61c0d4f316a81db7820f672afb9a4e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-pink.webp-11c542cae2-320.webp",
+        "whiteMeanAbsRGB": 0.887,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22236,
+        "darkMeanAbsRGB": 0.853,
+        "height": 480,
+        "sha256": "bdcb590070544f0fe2a343d412a898bd2c8b6331f5ff6704503eb079e94cd2e3",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-pink.webp-11c542cae2-480.webp",
+        "whiteMeanAbsRGB": 0.863,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 799498,
+    "sourceSha256": "2774d9d665f336ef44f578796d2607f20e39c4b39c9dcd720d12fd89a2a9b2a4",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13030,
+        "darkMeanAbsRGB": 0.924,
+        "height": 320,
+        "sha256": "ea1c99f1e78fbd67f5f98657b03253521a21da2a10f13f014aa6956251c2f53b",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-purple.webp-2774d9d665-320.webp",
+        "whiteMeanAbsRGB": 0.933,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22286,
+        "darkMeanAbsRGB": 0.894,
+        "height": 480,
+        "sha256": "75ee75a2dd00c50697837ea5cf232ea93f5e77b3e0cf71dc338aae9219f12107",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-purple.webp-2774d9d665-480.webp",
+        "whiteMeanAbsRGB": 0.904,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror-heart/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 797936,
+    "sourceSha256": "e41950e76380ea1b728b86117f7a8c5fd926b372c2ad3af66678e952077e7a24",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12976,
+        "darkMeanAbsRGB": 0.966,
+        "height": 320,
+        "sha256": "eed2699b3ed39f645bcc3cf80841c75dbff05d724d9525f0b68b60177aced658",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-red.webp-e41950e763-320.webp",
+        "whiteMeanAbsRGB": 0.974,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22332,
+        "darkMeanAbsRGB": 0.923,
+        "height": 480,
+        "sha256": "e516cf229e8185546c6cd39a5501e07e1c1c7eda247225fb73d9af0c2b3056dd",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror-heart/white-red.webp-e41950e763-480.webp",
+        "whiteMeanAbsRGB": 0.933,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/black-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 837782,
+    "sourceSha256": "9653bd731d404d56a5087b2837b05e92399112aa0928cedc2ac260fc1f8ec40d",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10338,
+        "darkMeanAbsRGB": 0.935,
+        "height": 320,
+        "sha256": "6183d58efda180531bb184bee2747ff288782e7426cf48f3572431c215fd3445",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-forest.webp-9653bd731d-320.webp",
+        "whiteMeanAbsRGB": 0.934,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17806,
+        "darkMeanAbsRGB": 0.932,
+        "height": 480,
+        "sha256": "d555b370ef4e8e6f317d3a1688fb96960453b9958e44e68eb5f97bb422b7f41f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-forest.webp-9653bd731d-480.webp",
+        "whiteMeanAbsRGB": 0.931,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/black-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 835750,
+    "sourceSha256": "5d86f453ed1801ed06f13636ef5c2228628ea4fd2f308db4293fe21095ae14b3",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10314,
+        "darkMeanAbsRGB": 0.927,
+        "height": 320,
+        "sha256": "e7a83a3a47341c9b6114d93bb6ef7fce8afcae67cecf8005d39c3d7a417f236c",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-navy.webp-5d86f453ed-320.webp",
+        "whiteMeanAbsRGB": 0.926,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17760,
+        "darkMeanAbsRGB": 0.927,
+        "height": 480,
+        "sha256": "a7851fd624f4874acbcb5e06d9c0937b6924a94997df84d56c7a5a7a4944ae21",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-navy.webp-5d86f453ed-480.webp",
+        "whiteMeanAbsRGB": 0.925,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 838994,
+    "sourceSha256": "00d55d27608f6d7125925fecbb241784ef07e4959b7d6c3e3afe426e9d6f4ff5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10434,
+        "darkMeanAbsRGB": 1.012,
+        "height": 320,
+        "sha256": "1766a2afdfb47bfd33260c5f5aec00ab10bad601c149ac49baed1f6615a94dc6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-purple.webp-00d55d2760-320.webp",
+        "whiteMeanAbsRGB": 1.01,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18028,
+        "darkMeanAbsRGB": 0.994,
+        "height": 480,
+        "sha256": "e1360e365404a64873f5e104d8f92b528511459ac89a145c044bf134860d7e4e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-purple.webp-00d55d2760-480.webp",
+        "whiteMeanAbsRGB": 0.992,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 837970,
+    "sourceSha256": "752cf303634c1f4ada920058c28356118e11775aadd763011e28b0ab7c25f750",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10578,
+        "darkMeanAbsRGB": 1.054,
+        "height": 320,
+        "sha256": "f4c9f70ce46e66470701a8b97ab70a4bfaadcc7ed32ed691ffe769d2641859c1",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-red.webp-752cf30363-320.webp",
+        "whiteMeanAbsRGB": 1.052,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18114,
+        "darkMeanAbsRGB": 1.03,
+        "height": 480,
+        "sha256": "68fffa3867bdd7f09e9d2d422ee9e546865bcc79593858fcc466e937fe756e5f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-red.webp-752cf30363-480.webp",
+        "whiteMeanAbsRGB": 1.029,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/black-white.webp": {
+    "height": 1128,
+    "sourceBytes": 836202,
+    "sourceSha256": "176ae6b7717008acf56c630e75df70ad9904d6ecab3fdf8495ac8111ada137db",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10616,
+        "darkMeanAbsRGB": 0.898,
+        "height": 320,
+        "sha256": "da22a35752e994f695f742f00fd9b5c6b5a45b96aedf6ef9009b00bd83cb55ce",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-white.webp-176ae6b771-320.webp",
+        "whiteMeanAbsRGB": 0.896,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18180,
+        "darkMeanAbsRGB": 0.917,
+        "height": 480,
+        "sha256": "2f23273116f463d60b9905a03c275aa352a6fbdb8bac44858765f989cd0bcd94",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/black-white.webp-176ae6b771-480.webp",
+        "whiteMeanAbsRGB": 0.916,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/white-black.webp": {
+    "height": 1128,
+    "sourceBytes": 795132,
+    "sourceSha256": "33addb3841eeca151da2147664e28f6450645c8a5379a3d3d06c24bf1834bc10",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12944,
+        "darkMeanAbsRGB": 0.837,
+        "height": 320,
+        "sha256": "8e7509e0884e1f7a99fe741eb99c0e7c4fbf0e927b2e0607bd3ea06e21066fdf",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-black.webp-33addb3841-320.webp",
+        "whiteMeanAbsRGB": 0.845,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22332,
+        "darkMeanAbsRGB": 0.816,
+        "height": 480,
+        "sha256": "465baf2a202b926bd21588df54a07707e7c5ecd0c33274c0f5a0a10b08a2e119",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-black.webp-33addb3841-480.webp",
+        "whiteMeanAbsRGB": 0.826,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/white-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 798062,
+    "sourceSha256": "273f11d73ee21ea1e8beaa6beeeea0b1ab9a3bb4ac9b5d9e658e529b45657d8a",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12926,
+        "darkMeanAbsRGB": 0.864,
+        "height": 320,
+        "sha256": "6dedaef8a201046f4596aa19fc55a86932774605891daeecf891212211402097",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-forest.webp-273f11d73e-320.webp",
+        "whiteMeanAbsRGB": 0.873,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22456,
+        "darkMeanAbsRGB": 0.836,
+        "height": 480,
+        "sha256": "60f3e4f0bffb447a140c61ffb1fb69a2de6f43085f8c2a39521341638fe950eb",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-forest.webp-273f11d73e-480.webp",
+        "whiteMeanAbsRGB": 0.846,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/white-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 797342,
+    "sourceSha256": "c49e2d2af02eae353e344f7cbf269690da03582e9f05057e590dc13cdbc5a189",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12964,
+        "darkMeanAbsRGB": 0.859,
+        "height": 320,
+        "sha256": "a789e9ab34aeea3f9ad921711fd508219e8c61aa70c205e3f640b2396fc27aa6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-navy.webp-c49e2d2af0-320.webp",
+        "whiteMeanAbsRGB": 0.867,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22456,
+        "darkMeanAbsRGB": 0.832,
+        "height": 480,
+        "sha256": "80a7628e336cfe39fa910794fd73cb8d0894ef544d17396867e3268bec4dfe9b",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-navy.webp-c49e2d2af0-480.webp",
+        "whiteMeanAbsRGB": 0.842,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 800328,
+    "sourceSha256": "96d438f43cf073077e908b38d35d1aab8a4cf3d4d3006ce23c41104bb6700c49",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13048,
+        "darkMeanAbsRGB": 0.933,
+        "height": 320,
+        "sha256": "1b1424e44d8623cfe3bf45f8d4addd76510d1b17a7d32abfdaa01170bc677bf7",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-purple.webp-96d438f43c-320.webp",
+        "whiteMeanAbsRGB": 0.943,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22590,
+        "darkMeanAbsRGB": 0.89,
+        "height": 480,
+        "sha256": "95154cb2b3c60c90ea0a52607f63fb430848202b3bc5fb04493b1a72b84b4de4",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-purple.webp-96d438f43c-480.webp",
+        "whiteMeanAbsRGB": 0.901,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-mirror/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 798504,
+    "sourceSha256": "fbed6df6d97a17fa1778b108143430e8a10d75b8dfb062997a7d587495182e10",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13018,
+        "darkMeanAbsRGB": 0.967,
+        "height": 320,
+        "sha256": "781f88a70bd7d1e435091b84fe4f829a5a6d636c9ae8a326f6e577817fc95ba6",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-red.webp-fbed6df6d9-320.webp",
+        "whiteMeanAbsRGB": 0.976,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22612,
+        "darkMeanAbsRGB": 0.922,
+        "height": 480,
+        "sha256": "4ede2d8b791f4368621d1dbef9401ef415231a3000f8f5b802dc631fe1e9b903",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-mirror/white-red.webp-fbed6df6d9-480.webp",
+        "whiteMeanAbsRGB": 0.932,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/black-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 837842,
+    "sourceSha256": "e7349fbcc641e22a2cb09d960215050bd52c06045d1fad23c3785bbc11e62428",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10476,
+        "darkMeanAbsRGB": 0.931,
+        "height": 320,
+        "sha256": "c7bb6a5ccd94e35a5b04ae987426185ce6b2f13da8c21d5e614e47d47a65dddf",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-forest.webp-e7349fbcc6-320.webp",
+        "whiteMeanAbsRGB": 0.929,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17772,
+        "darkMeanAbsRGB": 0.933,
+        "height": 480,
+        "sha256": "006b416c6f611c30ba9b42640d52cb8f4ef5d2a21ff683afaa1749d16d8d3e06",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-forest.webp-e7349fbcc6-480.webp",
+        "whiteMeanAbsRGB": 0.932,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/black-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 835614,
+    "sourceSha256": "50df68f59a86eadb8c06d8a7975fb797c137b0d5297afad4b726fc5eed6bc580",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10334,
+        "darkMeanAbsRGB": 0.929,
+        "height": 320,
+        "sha256": "459db2445a5ce8e801d4df30b751a4f309ca79040535b14b1ce761ad8a3b8ebc",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-navy.webp-50df68f59a-320.webp",
+        "whiteMeanAbsRGB": 0.927,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17692,
+        "darkMeanAbsRGB": 0.929,
+        "height": 480,
+        "sha256": "78dfe3d4eb238d94874f44bf07e8162b8c0c62055c65e71f7081aa44c390ef67",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-navy.webp-50df68f59a-480.webp",
+        "whiteMeanAbsRGB": 0.928,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 839228,
+    "sourceSha256": "9dd260abefe6822b95d6b7bd714e40ece103fa484bc5efc658fd02b2af609701",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10480,
+        "darkMeanAbsRGB": 1.011,
+        "height": 320,
+        "sha256": "18e2e6a5480475ee06ebc8bc64ed9e3ff0cbd883d79b5808517b627b76c91816",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-purple.webp-9dd260abef-320.webp",
+        "whiteMeanAbsRGB": 1.009,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17994,
+        "darkMeanAbsRGB": 0.995,
+        "height": 480,
+        "sha256": "27c05e431873c158395b4da0c33371da057480990bf573c31f6fe2476ad5b791",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-purple.webp-9dd260abef-480.webp",
+        "whiteMeanAbsRGB": 0.993,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 837796,
+    "sourceSha256": "76acd6255de82b80225c6e211dee0f0f45b630dc885eb1f992f7e66cfa7b700c",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10606,
+        "darkMeanAbsRGB": 1.052,
+        "height": 320,
+        "sha256": "65d6fc621157c2ac7e64896623f81d375b57bed612f1a7d9991b774dbbcc0018",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-red.webp-76acd6255d-320.webp",
+        "whiteMeanAbsRGB": 1.05,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18332,
+        "darkMeanAbsRGB": 1.023,
+        "height": 480,
+        "sha256": "3a590b110c99eb54d1b18b6de478c6b7f532067eca55f8c5a2a5765e6bc58650",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-red.webp-76acd6255d-480.webp",
+        "whiteMeanAbsRGB": 1.022,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/black-white.webp": {
+    "height": 1128,
+    "sourceBytes": 836536,
+    "sourceSha256": "e7fede78c7853f642f08439940f61baf8baa0f84d46199b7f51d513aad54cfd8",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10706,
+        "darkMeanAbsRGB": 0.899,
+        "height": 320,
+        "sha256": "42c2c4f17360a7d788e4c1b17fefac860c6fad8203f2ed488d42c36fef35027f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-white.webp-e7fede78c7-320.webp",
+        "whiteMeanAbsRGB": 0.897,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18412,
+        "darkMeanAbsRGB": 0.905,
+        "height": 480,
+        "sha256": "4a7a5c54b17fd09420cbea8e8693f4d4f362a95faa8705f5004964d425885a89",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/black-white.webp-e7fede78c7-480.webp",
+        "whiteMeanAbsRGB": 0.904,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/white-black.webp": {
+    "height": 1128,
+    "sourceBytes": 795106,
+    "sourceSha256": "1bd2b01211366dbaaca094fe1b0fb455dd0bec250fd914ba2553b6684fbc5a4b",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12922,
+        "darkMeanAbsRGB": 0.837,
+        "height": 320,
+        "sha256": "ce7e42cedc659423107928e7d12e00e049dc5936293bc87bf790b9c1b149e587",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-black.webp-1bd2b01211-320.webp",
+        "whiteMeanAbsRGB": 0.846,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22136,
+        "darkMeanAbsRGB": 0.818,
+        "height": 480,
+        "sha256": "93f43daa8dbc18f07641095340977489632fd7adbc8d46675bece49d60a28b23",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-black.webp-1bd2b01211-480.webp",
+        "whiteMeanAbsRGB": 0.828,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/white-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 797734,
+    "sourceSha256": "a279c2974559a17dfba28d3faacd150a0996eefe06d991ecae36d012d4cd0cc5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12972,
+        "darkMeanAbsRGB": 0.86,
+        "height": 320,
+        "sha256": "c864b197053c4df8641939dca044c9720cd3ae6bc09c09edb9e4b8bf3c47b94c",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-forest.webp-a279c29745-320.webp",
+        "whiteMeanAbsRGB": 0.868,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22138,
+        "darkMeanAbsRGB": 0.847,
+        "height": 480,
+        "sha256": "4ea7803606a3f8813a724f406cd39160e284995bed5a16b0c3e6a504b0f5cdeb",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-forest.webp-a279c29745-480.webp",
+        "whiteMeanAbsRGB": 0.857,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/white-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 797208,
+    "sourceSha256": "30cb08dd7e74d60a154c38c325d63ce18598d1a73cd3ec4925471dc2928ecf73",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12978,
+        "darkMeanAbsRGB": 0.857,
+        "height": 320,
+        "sha256": "7bc707c48fdcb2950c51fb4a04d191a82fa5807c62de09bc40a8e3d5aa8ddd6c",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-navy.webp-30cb08dd7e-320.webp",
+        "whiteMeanAbsRGB": 0.866,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22270,
+        "darkMeanAbsRGB": 0.84,
+        "height": 480,
+        "sha256": "2ebc9195c9c052c6ef47cb47adcde3e5f43bfe56556f71ec7196d9412e614cec",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-navy.webp-30cb08dd7e-480.webp",
+        "whiteMeanAbsRGB": 0.85,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 800098,
+    "sourceSha256": "e40e319f9195d224bce3aec4da079e949225ab7f181104e74d34b096e232792d",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13058,
+        "darkMeanAbsRGB": 0.925,
+        "height": 320,
+        "sha256": "7ef9bece09c03613ddbfdd3c15064bb68e09125e3dcc34bc48577cbf48dea1d9",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-purple.webp-e40e319f91-320.webp",
+        "whiteMeanAbsRGB": 0.934,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22654,
+        "darkMeanAbsRGB": 0.887,
+        "height": 480,
+        "sha256": "f884536dd20a3360387936df0b97a2bf6e4ab3ff2ce84ddeed54ab550140db12",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-purple.webp-e40e319f91-480.webp",
+        "whiteMeanAbsRGB": 0.898,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-upside-down/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 798418,
+    "sourceSha256": "b6ee930a62856f53a297512cabe7847ca09749344cb8252283f34a3943d968c4",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12990,
+        "darkMeanAbsRGB": 0.965,
+        "height": 320,
+        "sha256": "9e25af4e020e0448f6b3f4a5ce037d3a0036707faf0b069070f9c732f22dba12",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-red.webp-b6ee930a62-320.webp",
+        "whiteMeanAbsRGB": 0.973,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22666,
+        "darkMeanAbsRGB": 0.919,
+        "height": 480,
+        "sha256": "af1437d7d09f46974107d96f3752a9d02b814d4598aff20218f357f417cebdfd",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-upside-down/white-red.webp-b6ee930a62-480.webp",
+        "whiteMeanAbsRGB": 0.929,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/black-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 837958,
+    "sourceSha256": "9ec8de34fcc3e5c32ffe5bff7c97240f2a4410704e66950208125a3a72544337",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10424,
+        "darkMeanAbsRGB": 0.93,
+        "height": 320,
+        "sha256": "a0233e0faab205e1005cef2257c0b42e64f91d8f00e9165df6bc362abdbb5694",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-forest.webp-9ec8de34fc-320.webp",
+        "whiteMeanAbsRGB": 0.929,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17810,
+        "darkMeanAbsRGB": 0.932,
+        "height": 480,
+        "sha256": "a695365d2598d499d2281f76041db1b3238b6cb8d62dd19397dbe20189ff4178",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-forest.webp-9ec8de34fc-480.webp",
+        "whiteMeanAbsRGB": 0.93,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/black-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 835520,
+    "sourceSha256": "4177dc2dca5f1bcad1622dd0247d4bb84a613e68033a6e7f78b9f846f6046eb9",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10278,
+        "darkMeanAbsRGB": 0.929,
+        "height": 320,
+        "sha256": "72f54a29af667e7f9131474fd43f8b4b76d992b9a944d9fdd4aa74f166a22f23",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-navy.webp-4177dc2dca-320.webp",
+        "whiteMeanAbsRGB": 0.928,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17728,
+        "darkMeanAbsRGB": 0.927,
+        "height": 480,
+        "sha256": "50ece9ae37e1a857f52b4e6b0de974736c8023ffbcafd89563563466deb9d3ed",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-navy.webp-4177dc2dca-480.webp",
+        "whiteMeanAbsRGB": 0.926,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/black-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 838846,
+    "sourceSha256": "44473dc8878a1ee092abfb67dd9cb179da7934fcbeb12ee1ec9c72d8bf72db6e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10418,
+        "darkMeanAbsRGB": 1.016,
+        "height": 320,
+        "sha256": "9b4a97d5403d7afb380e5447e71f5c75f037fd332b2f2aa7b82848c9140cb5f1",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-purple.webp-44473dc887-320.webp",
+        "whiteMeanAbsRGB": 1.014,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17960,
+        "darkMeanAbsRGB": 0.992,
+        "height": 480,
+        "sha256": "006fe028da54c90a5626aac85bf7ae096a1008cd44a1275a80d0998feef42739",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-purple.webp-44473dc887-480.webp",
+        "whiteMeanAbsRGB": 0.99,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/black-red.webp": {
+    "height": 1128,
+    "sourceBytes": 838000,
+    "sourceSha256": "50b06d66b2dad68bbacd92e3323c46e52a8f4d90fbbfcf111be713f25186b1ff",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10478,
+        "darkMeanAbsRGB": 1.061,
+        "height": 320,
+        "sha256": "1a0b6112e1216c75515671e46dd922495161e9a058814b47e2b2526afb410f42",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-red.webp-50b06d66b2-320.webp",
+        "whiteMeanAbsRGB": 1.058,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18090,
+        "darkMeanAbsRGB": 1.027,
+        "height": 480,
+        "sha256": "e7b5a3cd5db20bcdc1e320ad7969495093d99a000e16a2e88842c4a908455ab4",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-red.webp-50b06d66b2-480.webp",
+        "whiteMeanAbsRGB": 1.025,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/black-white.webp": {
+    "height": 1128,
+    "sourceBytes": 836448,
+    "sourceSha256": "d6c3b3fe1777f138de0504c18466c70901a2160066d92fc8b476bff1b97d9ce6",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10652,
+        "darkMeanAbsRGB": 0.897,
+        "height": 320,
+        "sha256": "df0ed1d001759368cdd533e9ea9844093bb1b284cd4fcd4deeb3cd3c8347c144",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-white.webp-d6c3b3fe17-320.webp",
+        "whiteMeanAbsRGB": 0.895,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18224,
+        "darkMeanAbsRGB": 0.918,
+        "height": 480,
+        "sha256": "7432ef5216801fe554c30530046bad052fd1e46daf544f1c6c6235941ae98205",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/black-white.webp-d6c3b3fe17-480.webp",
+        "whiteMeanAbsRGB": 0.916,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/white-black.webp": {
+    "height": 1128,
+    "sourceBytes": 795190,
+    "sourceSha256": "7cde3c3804efdfb00573893b6602ced38c3be665175347bc07c32ec3acddab31",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12990,
+        "darkMeanAbsRGB": 0.825,
+        "height": 320,
+        "sha256": "4f93a34c3d9b003c52d2fbf3449842e99774a030050c62c0df47218955f3e705",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-black.webp-7cde3c3804-320.webp",
+        "whiteMeanAbsRGB": 0.833,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22306,
+        "darkMeanAbsRGB": 0.816,
+        "height": 480,
+        "sha256": "9a4da613da28360a427e381e5716789fe3f38d2f12331876a00bb13537c320c2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-black.webp-7cde3c3804-480.webp",
+        "whiteMeanAbsRGB": 0.826,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/white-forest.webp": {
+    "height": 1128,
+    "sourceBytes": 798238,
+    "sourceSha256": "bc531fe2dd4593965205800560f6cfb98eff332b942966867a831a6ceef09f64",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12980,
+        "darkMeanAbsRGB": 0.859,
+        "height": 320,
+        "sha256": "2f714a32f196fbece0cabdcac9e4aa6e8a13160f82a3cdeb43fd5994e2c3be00",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-forest.webp-bc531fe2dd-320.webp",
+        "whiteMeanAbsRGB": 0.868,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22412,
+        "darkMeanAbsRGB": 0.836,
+        "height": 480,
+        "sha256": "5c012398fa587ac75110e6f794f5db0d85bab1d511f9f675ff3ff1b9e8551ef8",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-forest.webp-bc531fe2dd-480.webp",
+        "whiteMeanAbsRGB": 0.845,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/white-navy.webp": {
+    "height": 1128,
+    "sourceBytes": 797530,
+    "sourceSha256": "232865983356750a66588d6e11fb998a96952fa6b43e86cf0d4bc21c19c5bca3",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12920,
+        "darkMeanAbsRGB": 0.855,
+        "height": 320,
+        "sha256": "efdd4d35c543d901bce6d9f7623bef31dd45b1115c4efffd8d20fdc1ef3b195a",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-navy.webp-2328659833-320.webp",
+        "whiteMeanAbsRGB": 0.864,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22424,
+        "darkMeanAbsRGB": 0.829,
+        "height": 480,
+        "sha256": "e7573d407f602596812da87ba98d8fa9bb7ffc2c17582c4759ccb4e1839b189f",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-navy.webp-2328659833-480.webp",
+        "whiteMeanAbsRGB": 0.839,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/white-purple.webp": {
+    "height": 1128,
+    "sourceBytes": 800488,
+    "sourceSha256": "a4f8b977b7a8787451f8885d6bfcc298ca922c4986435890556672db96ac726e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12994,
+        "darkMeanAbsRGB": 0.925,
+        "height": 320,
+        "sha256": "e5560f5bebf408af735c40e832d4a70161a1a885e65977cb65eac879e680e8ce",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-purple.webp-a4f8b977b7-320.webp",
+        "whiteMeanAbsRGB": 0.934,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22590,
+        "darkMeanAbsRGB": 0.887,
+        "height": 480,
+        "sha256": "8da71993ee07f4129f76fff3104bdcbf5a4aba2b0fb54f5afe222858127c39a2",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-purple.webp-a4f8b977b7-480.webp",
+        "whiteMeanAbsRGB": 0.898,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-2027/cultivated-wordmark/white-red.webp": {
+    "height": 1128,
+    "sourceBytes": 798700,
+    "sourceSha256": "e6133b77ae3b5b740aa79b79777f4348a69265dfbfc865017024535ecccd77df",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13214,
+        "darkMeanAbsRGB": 0.95,
+        "height": 320,
+        "sha256": "c90ab5d51df17f9ad6bfbd26e81b8bd85066de452bfbd6bf885d1d8611f23013",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-red.webp-e6133b77ae-320.webp",
+        "whiteMeanAbsRGB": 0.958,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22614,
+        "darkMeanAbsRGB": 0.921,
+        "height": 480,
+        "sha256": "70302ec1748290b3ede7c015326ef316d1ef8c928c8e672d9aacd31c799f0cae",
+        "src": "/merch/cultivated/catalog-thumbs/q1-2027/cultivated-wordmark/white-red.webp-e6133b77ae-480.webp",
+        "whiteMeanAbsRGB": 0.931,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-community/Community-Black-Hoodie-shop.webp": {
+    "height": 1128,
+    "sourceBytes": 589386,
+    "sourceSha256": "f1147d5c3f5ea64aeb06cc5836b546143e532bf65ddd96a950e84f2d70b13c59",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12128,
+        "darkMeanAbsRGB": 0.755,
+        "height": 320,
+        "sha256": "cb0d2a7a15b7227eb3c61832786d8a510cd2dacf243d1366ec0204dcef581387",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-Black-Hoodie-shop.webp-f1147d5c3f-320.webp",
+        "whiteMeanAbsRGB": 0.754,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 20108,
+        "darkMeanAbsRGB": 0.732,
+        "height": 480,
+        "sha256": "bde8344197331f9da0b57584c0081f524b7961f8a3f5ba361a2c3e6716aa17bd",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-Black-Hoodie-shop.webp-f1147d5c3f-480.webp",
+        "whiteMeanAbsRGB": 0.731,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-community/Community-Black-Hoodie.webp": {
+    "height": 2508,
+    "sourceBytes": 1557844,
+    "sourceSha256": "fea9017a0e3ae08c0af2d095be1239019662cc31e24bffb15850cbed511e07f5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10188,
+        "darkMeanAbsRGB": 0.589,
+        "height": 320,
+        "sha256": "81f1d5556542670101819474a3e5fc3921e1b8316ecec8036094b0e973e2d6c1",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-Black-Hoodie.webp-fea9017a0e-320.webp",
+        "whiteMeanAbsRGB": 0.588,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16984,
+        "darkMeanAbsRGB": 0.564,
+        "height": 480,
+        "sha256": "23a69a42b5d9edd617bd7e5935a5b5e6384110e36c54a1e976976abaedc2d685",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-Black-Hoodie.webp-fea9017a0e-480.webp",
+        "whiteMeanAbsRGB": 0.564,
+        "width": 480
+      }
+    ],
+    "width": 2508
+  },
+  "/merch/cultivated/q1-community/Community-White-Tee-shop.webp": {
+    "height": 1128,
+    "sourceBytes": 560550,
+    "sourceSha256": "2e70f7865f4cc38f535a0e34e0d032df4c3c31fa450f0cf997545e53954a8578",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13868,
+        "darkMeanAbsRGB": 0.86,
+        "height": 320,
+        "sha256": "b3127b67ee0255e4e9b2448007450e3dc353eae29eb5f31331cd43ba84125e8e",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-White-Tee-shop.webp-2e70f7865f-320.webp",
+        "whiteMeanAbsRGB": 0.866,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 23606,
+        "darkMeanAbsRGB": 0.82,
+        "height": 480,
+        "sha256": "b32917ad0dd3ea6f4bcefd7bd1460e3d77d389b909c0927f0b7c5e30afe85026",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-White-Tee-shop.webp-2e70f7865f-480.webp",
+        "whiteMeanAbsRGB": 0.826,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/q1-community/Community-White-Tee.webp": {
+    "height": 3000,
+    "sourceBytes": 1552434,
+    "sourceSha256": "234112aee8d534eba6d12b7f1230a24daf8a9aba7a7e14d7e69a8be55c5a61e3",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13042,
+        "darkMeanAbsRGB": 0.627,
+        "height": 400,
+        "sha256": "b23fe832a69815b18730084ed97e52015fe69f8b56ef765e1daba6493c5ebad1",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-White-Tee.webp-234112aee8-320.webp",
+        "whiteMeanAbsRGB": 0.633,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 21574,
+        "darkMeanAbsRGB": 0.591,
+        "height": 600,
+        "sha256": "a4406adbe97f374ac8831f07e26d649dd806b9841ffa202d88372ab78a0c3369",
+        "src": "/merch/cultivated/catalog-thumbs/q1-community/Community-White-Tee.webp-234112aee8-480.webp",
+        "whiteMeanAbsRGB": 0.597,
+        "width": 480
+      }
+    ],
+    "width": 2400
+  },
+  "/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-black-v2.webp": {
+    "height": 1128,
+    "sourceBytes": 148394,
+    "sourceSha256": "9dec500c3c6fc0c16a0dd8a17e99ce2c743497b87b50a91ee8689522c052e133",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 8076,
+        "darkMeanAbsRGB": 0.642,
+        "height": 320,
+        "sha256": "c6eb69e6cf47935f0944beea66e298b39a12516f09a539aa01d5830bf1cdee62",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-hooded-sweater-black-v2.webp-9dec500c3c-320.webp",
+        "whiteMeanAbsRGB": 0.641,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12536,
+        "darkMeanAbsRGB": 0.528,
+        "height": 480,
+        "sha256": "1a6b78dd49e5bb3a43f217d0e9d435c730657f69fafb234a325d07bcd7844f2a",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-hooded-sweater-black-v2.webp-9dec500c3c-480.webp",
+        "whiteMeanAbsRGB": 0.528,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-3c-logo-hooded-sweater-ivory-v2.webp": {
+    "height": 1128,
+    "sourceBytes": 261512,
+    "sourceSha256": "cc2cc8b7e69d9f89fecd33f838c658c6b57f758f57fffae7b2fac634e477b6bd",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12230,
+        "darkMeanAbsRGB": 0.774,
+        "height": 320,
+        "sha256": "01cd2728eac44ef49cadb02dbe3139553711d7e60e413ece39ae1fe5efc0c81d",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-hooded-sweater-ivory-v2.webp-cc2cc8b7e6-320.webp",
+        "whiteMeanAbsRGB": 0.773,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18258,
+        "darkMeanAbsRGB": 0.677,
+        "height": 480,
+        "sha256": "d0f8c91f7e36e8d52e78123f3f36e66c7b02cc33757b1a93b10b8e91ade490e5",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-hooded-sweater-ivory-v2.webp-cc2cc8b7e6-480.webp",
+        "whiteMeanAbsRGB": 0.676,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp": {
+    "height": 1128,
+    "sourceBytes": 305772,
+    "sourceSha256": "04aeb9698aee424a6c1eec6f45cc6bae5ca53cea6bb49513f0ccecb1d7827f91",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10316,
+        "darkMeanAbsRGB": 0.817,
+        "height": 320,
+        "sha256": "1028e7c8e7df6ce58b40fc6a548774ca7129d91fefe59f7132a4f78c43128b92",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp-04aeb9698a-320.webp",
+        "whiteMeanAbsRGB": 0.815,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18946,
+        "darkMeanAbsRGB": 0.781,
+        "height": 480,
+        "sha256": "577870e58b035c3679cf7996bedf17a531ee775190c4f439b49d6195e30f6095",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-t-shirt-black-high-guide.webp-04aeb9698a-480.webp",
+        "whiteMeanAbsRGB": 0.78,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-3c-logo-t-shirt-white.webp": {
+    "height": 1128,
+    "sourceBytes": 249876,
+    "sourceSha256": "5afb718ec5f352ede50bdbc61acd3c9fcdc504f80c512b9b3f7ae170bdf7cade",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13162,
+        "darkMeanAbsRGB": 0.807,
+        "height": 320,
+        "sha256": "58d2f8023a3683d965ce7dfce1e73295dde03d61d0cee448da7fbbdc4aeb736a",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-t-shirt-white.webp-5afb718ec5-320.webp",
+        "whiteMeanAbsRGB": 0.813,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22598,
+        "darkMeanAbsRGB": 0.756,
+        "height": 480,
+        "sha256": "98773440d35dea03e29a42e1066947728e19fbc24e5b723e0993b85ddbbd9fc1",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-3c-logo-t-shirt-white.webp-5afb718ec5-480.webp",
+        "whiteMeanAbsRGB": 0.762,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-black-v2.webp": {
+    "height": 1128,
+    "sourceBytes": 139192,
+    "sourceSha256": "e219d143686f4a7a74fa2da8f2aca69e63a2b6de641622c3e819a9f60e4e926c",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 7882,
+        "darkMeanAbsRGB": 0.66,
+        "height": 320,
+        "sha256": "5841e94019f6bda07f28d8b96cd4fde77d796764f5bad5c22220e8c48c1992a4",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-hooded-sweater-black-v2.webp-e219d14368-320.webp",
+        "whiteMeanAbsRGB": 0.66,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12104,
+        "darkMeanAbsRGB": 0.547,
+        "height": 480,
+        "sha256": "7ba883002da565631185cb0d9d9f96cb4ec6c8ac8a5e1fc1aba2477337d25e9e",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-hooded-sweater-black-v2.webp-e219d14368-480.webp",
+        "whiteMeanAbsRGB": 0.547,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-hooded-sweater-ivory-v2.webp": {
+    "height": 1128,
+    "sourceBytes": 255584,
+    "sourceSha256": "1b318838f79549aa7a9353c75a94b05923f74c5d029e01ae8b75e3d8fc498e64",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12008,
+        "darkMeanAbsRGB": 0.78,
+        "height": 320,
+        "sha256": "eb393edd7e94c5440dcf3b820a8c4cbfa365f84434a1fb87b3971ddd59ff78c3",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-hooded-sweater-ivory-v2.webp-1b318838f7-320.webp",
+        "whiteMeanAbsRGB": 0.779,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18022,
+        "darkMeanAbsRGB": 0.663,
+        "height": 480,
+        "sha256": "6b279b71e56b90741da5a29fbc34cf5b54a67ff999a7c41c148076d981df3190",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-hooded-sweater-ivory-v2.webp-1b318838f7-480.webp",
+        "whiteMeanAbsRGB": 0.662,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-sweater-black.webp": {
+    "height": 1128,
+    "sourceBytes": 147818,
+    "sourceSha256": "8c7056b0bbf73763fa4b8ba419bd13ebdd1c2455fba0d957e2e4e26bbb3b4faf",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 7844,
+        "darkMeanAbsRGB": 0.67,
+        "height": 320,
+        "sha256": "e594d6c5b64fffd2c4b3da0a3b7ce10b7158c856277c1e0af14860bba2ce0d45",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-sweater-black.webp-8c7056b0bb-320.webp",
+        "whiteMeanAbsRGB": 0.67,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12224,
+        "darkMeanAbsRGB": 0.567,
+        "height": 480,
+        "sha256": "18627fdb2d777e16959b7d8107dd6ab39191517171fad86a3d2ca3f975a2c195",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-sweater-black.webp-8c7056b0bb-480.webp",
+        "whiteMeanAbsRGB": 0.567,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-sweater-ivory.webp": {
+    "height": 1128,
+    "sourceBytes": 220382,
+    "sourceSha256": "7341000980480d4a3d3e257d01370d7d515b9f7a367e436d5459c94a4e81c5c2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11656,
+        "darkMeanAbsRGB": 0.741,
+        "height": 320,
+        "sha256": "6da80a5b20d81586deb40a23aa456dbc01dc2c38a546b6ee726c5301e50dc6c1",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-sweater-ivory.webp-7341000980-320.webp",
+        "whiteMeanAbsRGB": 0.74,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17612,
+        "darkMeanAbsRGB": 0.64,
+        "height": 480,
+        "sha256": "998ff548ed9113d7194d50c55feb77cbd36d7d08d6abca0db866db79c66b2fe7",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-sweater-ivory.webp-7341000980-480.webp",
+        "whiteMeanAbsRGB": 0.639,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp": {
+    "height": 1128,
+    "sourceBytes": 299422,
+    "sourceSha256": "280a620af239d2b05bd09643db1003e6f76dd48a718a6e41abe5d701ff7668da",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10218,
+        "darkMeanAbsRGB": 0.813,
+        "height": 320,
+        "sha256": "90acfc0a5e1bfe55920bb0aed3467942feee834c6ae8b3d21e9518e06450eb21",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp-280a620af2-320.webp",
+        "whiteMeanAbsRGB": 0.811,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18366,
+        "darkMeanAbsRGB": 0.787,
+        "height": 480,
+        "sha256": "2b87d14627e4844c2d4927def232f27b30d6c9123987569dda815a0b0ab90e9c",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-t-shirt-black-high-guide.webp-280a620af2-480.webp",
+        "whiteMeanAbsRGB": 0.785,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/basics-wordmark-t-shirt-white.webp": {
+    "height": 1128,
+    "sourceBytes": 246042,
+    "sourceSha256": "88b5ff380edaca7b087ff6231a5230b63876313b40ba408406c5c282ca473cdd",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13204,
+        "darkMeanAbsRGB": 0.8,
+        "height": 320,
+        "sha256": "4a320fe7b8262a4ba2f56a42743545a3b159bef8a4511d3f9ebdec24f514d500",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-t-shirt-white.webp-88b5ff380e-320.webp",
+        "whiteMeanAbsRGB": 0.805,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22516,
+        "darkMeanAbsRGB": 0.753,
+        "height": 480,
+        "sha256": "b21be262d73c96acba797fdf91a900bd0936e1da7eeec9759e9bc05978579c5d",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/basics-wordmark-t-shirt-white.webp-88b5ff380e-480.webp",
+        "whiteMeanAbsRGB": 0.759,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/high-guide-transparent.webp": {
+    "height": 1128,
+    "sourceBytes": 398836,
+    "sourceSha256": "f84d55b22d2cd505cca3d07ed4f4c4a982b5fdbfeb17c7a11b7dd8b252984191",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10102,
+        "darkMeanAbsRGB": 0.91,
+        "height": 320,
+        "sha256": "cfda15a0569f747565dcecb1ee43540081daac2803ebd7e48b20556aecf380bb",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/high-guide-transparent.webp-f84d55b22d-320.webp",
+        "whiteMeanAbsRGB": 0.908,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17524,
+        "darkMeanAbsRGB": 0.862,
+        "height": 480,
+        "sha256": "e21c0f984b0853a357b8805113d73a23aa2ecce4fb562268d46f76cd49653e68",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/high-guide-transparent.webp-f84d55b22d-480.webp",
+        "whiteMeanAbsRGB": 0.862,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/private-drop-photo-crewneck.webp": {
+    "height": 1128,
+    "sourceBytes": 285308,
+    "sourceSha256": "8e53b92902ceec886af95e428b89a54810dd40bff0ac1b4560f932564ca63b9b",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10770,
+        "darkMeanAbsRGB": 1.0,
+        "height": 320,
+        "sha256": "4a44bfd9f86c14156dcd7eec057ff988ba23f5f9ce4c7cb6b385eeeef75f8aad",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-crewneck.webp-8e53b92902-320.webp",
+        "whiteMeanAbsRGB": 1.0,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17888,
+        "darkMeanAbsRGB": 0.87,
+        "height": 480,
+        "sha256": "12d14788c792d97f3359437fbe84f084fd02880b367567a21490d5506925f8b4",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-crewneck.webp-8e53b92902-480.webp",
+        "whiteMeanAbsRGB": 0.87,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/private-drop-photo-hoodie-print-scale-v2.webp": {
+    "height": 1128,
+    "sourceBytes": 274546,
+    "sourceSha256": "b68624e7f1bb3ef8088ba25f31017860088c1b426dfcf0a0782a91e3234d656f",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10906,
+        "darkMeanAbsRGB": 0.986,
+        "height": 320,
+        "sha256": "5299266f2185339ad31dd946dbe81152b0db8b092e281cd582af113e9f343ddb",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-hoodie-print-scale-v2.webp-b68624e7f1-320.webp",
+        "whiteMeanAbsRGB": 0.986,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17702,
+        "darkMeanAbsRGB": 0.832,
+        "height": 480,
+        "sha256": "893101d9d0a04acdd8d9192fa99f8ea0a99cc8823e739c2e26c4a69e5970bdb6",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-hoodie-print-scale-v2.webp-b68624e7f1-480.webp",
+        "whiteMeanAbsRGB": 0.832,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/private-drop-photo-tee-high-guide.webp": {
+    "height": 1128,
+    "sourceBytes": 410134,
+    "sourceSha256": "2c8431ceeb043d4b88e2128465831c1c621551ca4ef51f556c1d451376c551c3",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12828,
+        "darkMeanAbsRGB": 1.1,
+        "height": 320,
+        "sha256": "d95024b3b020c62550af64a4b172ca34d705914390c3cdc1252b45f3c12d695e",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-tee-high-guide.webp-2c8431ceeb-320.webp",
+        "whiteMeanAbsRGB": 1.099,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 22256,
+        "darkMeanAbsRGB": 1.034,
+        "height": 480,
+        "sha256": "7ba39a8a039060c6c4e4244c10d81f978da360cd35ec6eef12ec32fb7d389670",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/private-drop-photo-tee-high-guide.webp-2c8431ceeb-480.webp",
+        "whiteMeanAbsRGB": 1.033,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/tis-the-season-shop-frame.webp": {
+    "height": 1128,
+    "sourceBytes": 472678,
+    "sourceSha256": "ec990dd4bf3ef82e7e188b58d4c2c01622d4f3299feceed76156c7542aeb5b47",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13778,
+        "darkMeanAbsRGB": 1.226,
+        "height": 320,
+        "sha256": "f2a3909952ed70bcd743d964f8d02e4eef4d274a0769f0d6d589dece01b91762",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/tis-the-season-shop-frame.webp-ec990dd4bf-320.webp",
+        "whiteMeanAbsRGB": 1.226,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 25282,
+        "darkMeanAbsRGB": 1.146,
+        "height": 480,
+        "sha256": "624043665598f8d840e179d9e1c1e4fc8d91ec888ca42f3740e5c6066a453e6e",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/tis-the-season-shop-frame.webp-ec990dd4bf-480.webp",
+        "whiteMeanAbsRGB": 1.146,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 466746,
+    "sourceSha256": "362ff557a92b2dd6ff15e0b03b725a6a35566248f0c52f86ec8e070928941e19",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14612,
+        "darkMeanAbsRGB": 1.194,
+        "height": 320,
+        "sha256": "91b4e55d90abfb7a4bf4557b1d3f9d84bc9b28696864cc216049f9c02168739f",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp-362ff557a9-320.webp",
+        "whiteMeanAbsRGB": 1.191,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 25748,
+        "darkMeanAbsRGB": 1.105,
+        "height": 480,
+        "sha256": "f00002bbc96f859f473d26df378deb2f160b5463e7fb26ddb6e3842b66f02f7c",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-dear-santa-letter-tee-black-approved.webp-362ff557a9-480.webp",
+        "whiteMeanAbsRGB": 1.102,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 436772,
+    "sourceSha256": "9fc317bc1b53fad800d7644bf26e363e1a0fa61556ce043346956924a4b1298c",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17102,
+        "darkMeanAbsRGB": 1.191,
+        "height": 320,
+        "sha256": "3f7c57b41b728b87cb8818b9b3eea47622110d7589d22d8d9b9c9c0732d4b61f",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp-9fc317bc1b-320.webp",
+        "whiteMeanAbsRGB": 1.194,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 30012,
+        "darkMeanAbsRGB": 1.055,
+        "height": 480,
+        "sha256": "7eb80eb3d0cf0416d6a4b7813654ed8fe19adb8c3afcc8b0362ced2ff555e0cf",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-dear-santa-letter-tee-white-approved.webp-9fc317bc1b-480.webp",
+        "whiteMeanAbsRGB": 1.057,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 389172,
+    "sourceSha256": "fe103330360afcd690c04caaed07a259282a69fb6bd15e8aa76b11d0ffe5a23f",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 12168,
+        "darkMeanAbsRGB": 0.997,
+        "height": 320,
+        "sha256": "f05d1617c8ddf3754ab2b5e6a3f28896c7bd447b27ba80e84d56e5a58f8c320e",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp-fe10333036-320.webp",
+        "whiteMeanAbsRGB": 0.996,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 21472,
+        "darkMeanAbsRGB": 0.964,
+        "height": 480,
+        "sha256": "5a2c6c35437a34225244ee81db9b32f0ce7f86d27a8723fee8cddc522e831cae",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-on-ice-tee-black-approved.webp-fe10333036-480.webp",
+        "whiteMeanAbsRGB": 0.963,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 349802,
+    "sourceSha256": "dd481ca1235531f801b9b06d52d6a65f4215ec0753a16ce34fc748e25202d6c4",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14544,
+        "darkMeanAbsRGB": 0.961,
+        "height": 320,
+        "sha256": "49661faded0e9e6a08aed511a4240bdbe220f2c5cfc3a3c7a9c331241f909474",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp-dd481ca123-320.webp",
+        "whiteMeanAbsRGB": 0.966,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 25606,
+        "darkMeanAbsRGB": 0.897,
+        "height": 480,
+        "sha256": "b4857fba6e09b2133db674c35f6c3cb2f5ff576be2d0e74da050ef8592e781db",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-on-ice-tee-white-approved.webp-dd481ca123-480.webp",
+        "whiteMeanAbsRGB": 0.902,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 498224,
+    "sourceSha256": "38e2fd46e9c764242d9ea18af078ab8a55c911250c37ac1820d89fb29c7405e5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14998,
+        "darkMeanAbsRGB": 1.378,
+        "height": 320,
+        "sha256": "5a4851ae5d7921d1a9a26063baba5a3174ce543853e72877b759b424d88f7693",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp-38e2fd46e9-320.webp",
+        "whiteMeanAbsRGB": 1.375,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 26894,
+        "darkMeanAbsRGB": 1.229,
+        "height": 480,
+        "sha256": "ef3de90f557ba9dbaab5151f37d09c2e1fbc85b9f708644b1536b518be56310c",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-santa-shush-tee-black-approved.webp-38e2fd46e9-480.webp",
+        "whiteMeanAbsRGB": 1.227,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 467014,
+    "sourceSha256": "4fb80bcc7b98a6368e7697c94a505b571f9b46ff939681b5e5a6c2629a10c948",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17948,
+        "darkMeanAbsRGB": 1.332,
+        "height": 320,
+        "sha256": "72ebcd65c40b4bd726f6ee08aac659b4120438152802665bc7705bf0b40db716",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp-4fb80bcc7b-320.webp",
+        "whiteMeanAbsRGB": 1.335,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 31440,
+        "darkMeanAbsRGB": 1.193,
+        "height": 480,
+        "sha256": "a8b358f9344287e91b20a3b71555099ae3f39f3829e6c5b078a2c4c60a659063",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-santa-shush-tee-white-approved.webp-4fb80bcc7b-480.webp",
+        "whiteMeanAbsRGB": 1.196,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 445186,
+    "sourceSha256": "1f0d9b07d938c7356057d5bf3cd643643d81e6865aca310735ec23b2848500a7",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14418,
+        "darkMeanAbsRGB": 1.13,
+        "height": 320,
+        "sha256": "4a66f2ba32b12335a6424479f62521653bc4df0e53def02af8f1407a15e06e68",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp-1f0d9b07d9-320.webp",
+        "whiteMeanAbsRGB": 1.127,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 26686,
+        "darkMeanAbsRGB": 1.063,
+        "height": 480,
+        "sha256": "b5ef7ba43864b106749c7cb74d9575ac363b7784344c3ffb11db91185ec501b8",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snow-globe-tee-black-approved.webp-1f0d9b07d9-480.webp",
+        "whiteMeanAbsRGB": 1.059,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 406180,
+    "sourceSha256": "586fefff88f32cc173477e287e120b3765bbf41abf1b123ea27cb0921b9bd06c",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16828,
+        "darkMeanAbsRGB": 1.11,
+        "height": 320,
+        "sha256": "fed618fdb2856d2bf93778c68d3844d8a704b0c25737758753785fba10948446",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp-586fefff88-320.webp",
+        "whiteMeanAbsRGB": 1.113,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 30738,
+        "darkMeanAbsRGB": 1.023,
+        "height": 480,
+        "sha256": "54c202bf7bb17a3fc89bf340accef7b488b8fc7b11cd4c92dffa6a1d66025450",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snow-globe-tee-white-approved.webp-586fefff88-480.webp",
+        "whiteMeanAbsRGB": 1.025,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 822184,
+    "sourceSha256": "d555efca6a2ff65d0c0c7105c4bf138226cd7f9e46b9c6eb1b538ee36b5ccec2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13692,
+        "darkMeanAbsRGB": 1.279,
+        "height": 320,
+        "sha256": "8473ad8f960fb0699947a090e48735046c9f3f5310a13855c105a244516e679e",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp-d555efca6a-320.webp",
+        "whiteMeanAbsRGB": 1.277,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 25572,
+        "darkMeanAbsRGB": 1.265,
+        "height": 480,
+        "sha256": "e36c9430bec492d867dcb8d34b9758105e42667844bd3f2656cef8e658789198",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-alt-black-approved.webp-d555efca6a-480.webp",
+        "whiteMeanAbsRGB": 1.264,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 780972,
+    "sourceSha256": "0e8f3bbdf9e34c7c4096668a3f1657645ce8d9672205bead039707a976150035",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14324,
+        "darkMeanAbsRGB": 1.228,
+        "height": 320,
+        "sha256": "7a59b0662c99ad88cc6123550e7d0246c791cff68afd0a985e34f4b7ec684cb0",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp-0e8f3bbdf9-320.webp",
+        "whiteMeanAbsRGB": 1.228,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 26750,
+        "darkMeanAbsRGB": 1.198,
+        "height": 480,
+        "sha256": "58c981524e4dbed0e101e2543c955b674128f2d840e0fe61b0c0b90e55136505",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-alt-white-approved.webp-0e8f3bbdf9-480.webp",
+        "whiteMeanAbsRGB": 1.198,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 821718,
+    "sourceSha256": "92a54b5ad6de3705979eb09e26f1fbd53977b91d92c8ddc42c10c676e9dad182",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 13564,
+        "darkMeanAbsRGB": 1.292,
+        "height": 320,
+        "sha256": "5b0058e52db5f62e6fd9d37242b1b7f779c249908fbb6c20bf9407572d95671d",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp-92a54b5ad6-320.webp",
+        "whiteMeanAbsRGB": 1.291,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 25544,
+        "darkMeanAbsRGB": 1.269,
+        "height": 480,
+        "sha256": "f47b1cd70c7825f8dac7faddda88a0843989edf6157f6c70fe2b307887c8c1fd",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-black-approved.webp-92a54b5ad6-480.webp",
+        "whiteMeanAbsRGB": 1.268,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp": {
+    "height": 1128,
+    "sourceBytes": 780736,
+    "sourceSha256": "a32e852a5ef75e35a47df6ea78510285b63d24494ede2e25d9c37089f4f55894",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14358,
+        "darkMeanAbsRGB": 1.229,
+        "height": 320,
+        "sha256": "974eab9ea7d42cf19e51ae828f91a9d4030d27094a4aa81738f5763d14315304",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp-a32e852a5e-320.webp",
+        "whiteMeanAbsRGB": 1.228,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 26702,
+        "darkMeanAbsRGB": 1.2,
+        "height": 480,
+        "sha256": "5e1103bb34180a20a4b18c695b56d803dcd88a8e46620a40d89c992f43731ecc",
+        "src": "/merch/cultivated/catalog-thumbs/shop-framing/wave-2-cultivated-snowman-tee-white-approved.webp-a32e852a5e-480.webp",
+        "whiteMeanAbsRGB": 1.199,
+        "width": 480
+      }
+    ],
+    "width": 1128
+  },
+  "/merch/cultivated/teasers/dear-santa-letter.webp": {
+    "height": 788,
+    "sourceBytes": 25834,
+    "sourceSha256": "e3645fdd17003249fc1f2f86b4b7958761f7decb63ea51eed73a4d132e50cfe2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10090,
+        "darkMeanAbsRGB": 0.766,
+        "height": 400,
+        "sha256": "08ed9aea90d6be4f36e59d21defc69f4fd7a0412351f110ea12c21c797159166",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/dear-santa-letter.webp-e3645fdd17-320.webp",
+        "whiteMeanAbsRGB": 0.765,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16576,
+        "darkMeanAbsRGB": 0.685,
+        "height": 600,
+        "sha256": "7df0ae65aa72597afbba5a67139b189c090ed423cdd280812e1465e9a1cf1980",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/dear-santa-letter.webp-e3645fdd17-480.webp",
+        "whiteMeanAbsRGB": 0.685,
+        "width": 480
+      }
+    ],
+    "width": 630
+  },
+  "/merch/cultivated/teasers/ice-skater.webp": {
+    "height": 788,
+    "sourceBytes": 25990,
+    "sourceSha256": "b75dff5888777e0b2c301d4626a5ba1f8d33e6ff1c638416766145b963cabc40",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 9978,
+        "darkMeanAbsRGB": 0.758,
+        "height": 400,
+        "sha256": "d4fbfd5bbfae49cd663687c91d939b922ce74aeb1610b3d0935144092567f87f",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/ice-skater.webp-b75dff5888-320.webp",
+        "whiteMeanAbsRGB": 0.757,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16028,
+        "darkMeanAbsRGB": 0.692,
+        "height": 600,
+        "sha256": "5e195ecbec145e24305687138c82d9cae44c9e96d073d2d2de963b0c8292b70e",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/ice-skater.webp-b75dff5888-480.webp",
+        "whiteMeanAbsRGB": 0.691,
+        "width": 480
+      }
+    ],
+    "width": 630
+  },
+  "/merch/cultivated/teasers/santa-shush-card.webp": {
+    "height": 788,
+    "sourceBytes": 26062,
+    "sourceSha256": "e5bf8016b29ea25950cc461a993e850b0e414002a1cc3a51cd56672fe3d7c9dd",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10254,
+        "darkMeanAbsRGB": 0.803,
+        "height": 400,
+        "sha256": "1f0e956ff078417af1337b6b7af9ab2edd039cdbad44a250e379dbb7e7450bd6",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/santa-shush-card.webp-e5bf8016b2-320.webp",
+        "whiteMeanAbsRGB": 0.802,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16350,
+        "darkMeanAbsRGB": 0.728,
+        "height": 600,
+        "sha256": "623b2b9f828da9dd23d0f74409ebd3e4889a4520c37ef75b4108fb882a7b62c6",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/santa-shush-card.webp-e5bf8016b2-480.webp",
+        "whiteMeanAbsRGB": 0.727,
+        "width": 480
+      }
+    ],
+    "width": 630
+  },
+  "/merch/cultivated/teasers/snow-globe.webp": {
+    "height": 788,
+    "sourceBytes": 25480,
+    "sourceSha256": "cd6d15c639eeb68ddc85d21d57dfa673e83c1a03e383a4e99f2d593ed12c53c2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10146,
+        "darkMeanAbsRGB": 0.772,
+        "height": 400,
+        "sha256": "94db4659241e8c3b86820b30a66aa2f6e1abc9a476974c2d8977b9d85d33de15",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/snow-globe.webp-cd6d15c639-320.webp",
+        "whiteMeanAbsRGB": 0.771,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16380,
+        "darkMeanAbsRGB": 0.695,
+        "height": 600,
+        "sha256": "86ac8bc361945f0356d27e560621e165458d2edd98dffb2af029e21f70a43437",
+        "src": "/merch/cultivated/catalog-thumbs/teasers/snow-globe.webp-cd6d15c639-480.webp",
+        "whiteMeanAbsRGB": 0.695,
+        "width": 480
+      }
+    ],
+    "width": 630
+  },
+  "/merch/cultivated/tis-the-season-shop-frame.webp": {
+    "height": 1313,
+    "sourceBytes": 176352,
+    "sourceSha256": "274d6b1597d3e39413de79af0bf676c68545f99afb99f7e86b30459b6c41e4ba",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16820,
+        "darkMeanAbsRGB": 1.41,
+        "height": 351,
+        "sha256": "b78d4f3e74409305c363f5d5cc2a7a794f2cc1a8d79613156620387a8a3e6ae7",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-shop-frame.webp-274d6b1597-320.webp",
+        "whiteMeanAbsRGB": 1.409,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 31190,
+        "darkMeanAbsRGB": 1.329,
+        "height": 526,
+        "sha256": "a1d2bd246a03763473638bb4e90ebeb7e787ea2d951793defc63f4b69d958901",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-shop-frame.webp-274d6b1597-480.webp",
+        "whiteMeanAbsRGB": 1.328,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/tis-the-season-transparent.webp": {
+    "height": 1050,
+    "sourceBytes": 107428,
+    "sourceSha256": "9f899752733a043ada1b40e8279cce60e6b293d39edfa7a040c437014083ad4e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17384,
+        "darkMeanAbsRGB": 1.272,
+        "height": 400,
+        "sha256": "13c8a22fbed5e4933448fff1e0a0d8ecec22f05177c0a4cea5eb4f6de7ec87c9",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-transparent.webp-9f89975273-320.webp",
+        "whiteMeanAbsRGB": 1.272,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 32050,
+        "darkMeanAbsRGB": 1.23,
+        "height": 600,
+        "sha256": "4dd04efd55a05681e5edcd10574a0266562a51299b6e3e6fc991792878bc1781",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-transparent.webp-9f89975273-480.webp",
+        "whiteMeanAbsRGB": 1.229,
+        "width": 480
+      }
+    ],
+    "width": 840
+  },
+  "/merch/cultivated/tis-the-season-white-thumbnail.png": {
+    "height": 900,
+    "sourceBytes": 401484,
+    "sourceSha256": "e915530c1d43d1e65ba3d6d51fd1147b0f45e159e21f4941565a19432bfdefa8",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16636,
+        "darkMeanAbsRGB": 1.356,
+        "height": 400,
+        "sha256": "d8590e43438439b0f9d53bd4ae533327da1ab8587479cbc0776d1eca2911b38e",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-white-thumbnail.png-e915530c1d-320.webp",
+        "whiteMeanAbsRGB": 1.356,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 29390,
+        "darkMeanAbsRGB": 1.22,
+        "height": 600,
+        "sha256": "ed2ac89ca90c3729cfd5a3c11f229ca3ad832d5ef5d6176ab15372b01c5cb73c",
+        "src": "/merch/cultivated/catalog-thumbs/tis-the-season-white-thumbnail.png-e915530c1d-480.webp",
+        "whiteMeanAbsRGB": 1.219,
+        "width": 480
+      }
+    ],
+    "width": 720
+  },
+  "/merch/cultivated/tote-images/jingle-bell-rock.webp": {
+    "height": 1024,
+    "sourceBytes": 17198,
+    "sourceSha256": "a6bf610db8af708eb147c271d1e08b2b6be47b679b79939219c79f0143c4ef9b",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11438,
+        "darkMeanAbsRGB": 0.437,
+        "height": 320,
+        "sha256": "ca031cab54a7bed36e01a4fef38d702b6aa92b7224909bdd418493ff0aaf71ae",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/jingle-bell-rock.webp-a6bf610db8-320.webp",
+        "whiteMeanAbsRGB": 0.436,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17842,
+        "darkMeanAbsRGB": 0.374,
+        "height": 480,
+        "sha256": "3f7d8d777723f0465a91d7ca6062568e584eba4f0adb566f8dc6250f323b16ff",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/jingle-bell-rock.webp-a6bf610db8-480.webp",
+        "whiteMeanAbsRGB": 0.373,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/tote-images/jingle-bells.webp": {
+    "height": 1024,
+    "sourceBytes": 16332,
+    "sourceSha256": "a13ccd5b877d1cc2a9e019ff181c1988b069f13e6f35b2564297e6a98cb433cb",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11184,
+        "darkMeanAbsRGB": 0.415,
+        "height": 320,
+        "sha256": "13bdf3cd1538c20501af79bfee2761ea828cc07142982ca54bd5f558ed874e9f",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/jingle-bells.webp-a13ccd5b87-320.webp",
+        "whiteMeanAbsRGB": 0.414,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17518,
+        "darkMeanAbsRGB": 0.359,
+        "height": 480,
+        "sha256": "db4977e0231afef919390f3ebbe27c91d145698ba83b5b0dbf4c40b486493ca1",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/jingle-bells.webp-a13ccd5b87-480.webp",
+        "whiteMeanAbsRGB": 0.358,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/tote-images/little-drummer-boy.webp": {
+    "height": 1024,
+    "sourceBytes": 15814,
+    "sourceSha256": "01e30c8ee3d85589fda01fd132695f5c6347eef0b2f0f6f46506ab909e42b748",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11092,
+        "darkMeanAbsRGB": 0.407,
+        "height": 320,
+        "sha256": "9fb3cf1a5b1a755bcdf855249e363bca611c99cdd948926bb9833e34fe970818",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/little-drummer-boy.webp-01e30c8ee3-320.webp",
+        "whiteMeanAbsRGB": 0.406,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17218,
+        "darkMeanAbsRGB": 0.339,
+        "height": 480,
+        "sha256": "964f92ee4d72dc2e0e5c9549301fbb6a2309a0f8e0b566b9267ae95b595a07d0",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/little-drummer-boy.webp-01e30c8ee3-480.webp",
+        "whiteMeanAbsRGB": 0.338,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/tote-images/nutcracker.webp": {
+    "height": 1024,
+    "sourceBytes": 15810,
+    "sourceSha256": "1037b5a3824c94b75ef5cfc1cddfef3dd9c4c16367d8eb012dfdbc91be1d5767",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11016,
+        "darkMeanAbsRGB": 0.396,
+        "height": 320,
+        "sha256": "c17afd226e4b9d5511379c9c1d8ca9c0c896ec35dbbd144e66ee66d842ed61e5",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/nutcracker.webp-1037b5a382-320.webp",
+        "whiteMeanAbsRGB": 0.395,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17084,
+        "darkMeanAbsRGB": 0.337,
+        "height": 480,
+        "sha256": "4faaa8d000e7b2a2e86d055c8322cbb160cb3806db79cea55907a0a6c8a1cdc8",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/nutcracker.webp-1037b5a382-480.webp",
+        "whiteMeanAbsRGB": 0.337,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/tote-images/plain.webp": {
+    "height": 1024,
+    "sourceBytes": 14798,
+    "sourceSha256": "bbf3d250a0194309e7b59245a35e71585b89b4b75789b297018e27d0c694f810",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 10676,
+        "darkMeanAbsRGB": 0.383,
+        "height": 320,
+        "sha256": "99cbfa08b36972d998b5e0c4d3bef1f9d7ca693273549620325d33d9ebb20a85",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/plain.webp-bbf3d250a0-320.webp",
+        "whiteMeanAbsRGB": 0.382,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16516,
+        "darkMeanAbsRGB": 0.315,
+        "height": 480,
+        "sha256": "c0497047d4401362e8d9da951c0e329cd63c7716ac25e7c4b6b6fac5242354aa",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/plain.webp-bbf3d250a0-480.webp",
+        "whiteMeanAbsRGB": 0.315,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/tote-images/wreath.webp": {
+    "height": 1024,
+    "sourceBytes": 17912,
+    "sourceSha256": "ed6a57df5842d8df3ea04a5b79a10897f4b35214883f01b7cee357ac1263dbf0",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 11468,
+        "darkMeanAbsRGB": 0.439,
+        "height": 320,
+        "sha256": "9878ada192cf665128bf5041a7977a0a0d84324bc87ce8031bdb6ada7698a5ef",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/wreath.webp-ed6a57df58-320.webp",
+        "whiteMeanAbsRGB": 0.438,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18080,
+        "darkMeanAbsRGB": 0.385,
+        "height": 480,
+        "sha256": "384114d9a722eb12ed499b68c98e435a5a5bc62ec937d61f4592f7c9e1bc5a99",
+        "src": "/merch/cultivated/catalog-thumbs/tote-images/wreath.webp-ed6a57df58-480.webp",
+        "whiteMeanAbsRGB": 0.385,
+        "width": 480
+      }
+    ],
+    "width": 1024
+  },
+  "/merch/cultivated/wave-2/cultivated-dear-santa-letter-tee-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 170818,
+    "sourceSha256": "81a66ff08ec3e282d67a8ab5ea659c12f1989e09371fa61e223edba55bda9971",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17624,
+        "darkMeanAbsRGB": 1.363,
+        "height": 351,
+        "sha256": "8b0b6415270c584ae9df8cb47496bc8e948bdde7ea876ffee7988d18a0f1becc",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-dear-santa-letter-tee-black-approved.webp-81a66ff08e-320.webp",
+        "whiteMeanAbsRGB": 1.36,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 30830,
+        "darkMeanAbsRGB": 1.266,
+        "height": 526,
+        "sha256": "89190205e49cd4822c555f1e78f6e104325dee1800fcafee039318be870dfe5e",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-dear-santa-letter-tee-black-approved.webp-81a66ff08e-480.webp",
+        "whiteMeanAbsRGB": 1.263,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-dear-santa-letter-tee-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 180818,
+    "sourceSha256": "5e81bd8775fd3ca1af617edbda1705dfb74220b2763f8bd428ea5e0353bacbc5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 20730,
+        "darkMeanAbsRGB": 1.334,
+        "height": 351,
+        "sha256": "5e759d6a27062e6fca35072df659bd1b6d946feac8f4cfef3d5b853ee0fd329c",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-dear-santa-letter-tee-white-approved.webp-5e81bd8775-320.webp",
+        "whiteMeanAbsRGB": 1.337,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 36894,
+        "darkMeanAbsRGB": 1.183,
+        "height": 526,
+        "sha256": "43071855c2c53a652b9eb5351be8efae9a1a79ba031d3db20b22c6361ece0881",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-dear-santa-letter-tee-white-approved.webp-5e81bd8775-480.webp",
+        "whiteMeanAbsRGB": 1.185,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-on-ice-tee-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 154950,
+    "sourceSha256": "e7d18b26c6d9d36d28c20012abf56fe71170fc8fab9c921924622b4058b65b16",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 14558,
+        "darkMeanAbsRGB": 1.16,
+        "height": 351,
+        "sha256": "165ced2326cb6e24a9a247ce1080f282addf29006587e9404dbef4fcba05327e",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-on-ice-tee-black-approved.webp-e7d18b26c6-320.webp",
+        "whiteMeanAbsRGB": 1.159,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 26442,
+        "darkMeanAbsRGB": 1.092,
+        "height": 526,
+        "sha256": "b10491c89204865e08234a40223f98a119d5f25a0504313693ac88cb2f7a0759",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-on-ice-tee-black-approved.webp-e7d18b26c6-480.webp",
+        "whiteMeanAbsRGB": 1.091,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-on-ice-tee-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 159124,
+    "sourceSha256": "f6a46a1d42045865ba3c305f03c8d143ba9e441ef7cd541a3ad46b35f0d2622f",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17318,
+        "darkMeanAbsRGB": 1.093,
+        "height": 351,
+        "sha256": "9ce5661745cc6783245553caa7146bb1ab948dab3b9d233eb74677052d964dfe",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-on-ice-tee-white-approved.webp-f6a46a1d42-320.webp",
+        "whiteMeanAbsRGB": 1.1,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 31646,
+        "darkMeanAbsRGB": 1.015,
+        "height": 526,
+        "sha256": "d47c38d17e4766d739803a7e84819d1ce42cf14121d7b9ab38aaa33c21098359",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-on-ice-tee-white-approved.webp-f6a46a1d42-480.webp",
+        "whiteMeanAbsRGB": 1.021,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-santa-shush-tee-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 182792,
+    "sourceSha256": "b6f5000f6e203450122c6b3f3c48009d10a23f2c80af467f9a2c702f4b005aea",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 18316,
+        "darkMeanAbsRGB": 1.532,
+        "height": 351,
+        "sha256": "e3478dda0ebd9ba2189f1c7a3afd89fab07afb9a790914f63e3cd0f97865c052",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-santa-shush-tee-black-approved.webp-b6f5000f6e-320.webp",
+        "whiteMeanAbsRGB": 1.53,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 32600,
+        "darkMeanAbsRGB": 1.41,
+        "height": 526,
+        "sha256": "0b2eef6dea15b5706b13e761a923078571be7db402f8afc73184b2487724e93f",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-santa-shush-tee-black-approved.webp-b6f5000f6e-480.webp",
+        "whiteMeanAbsRGB": 1.408,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-santa-shush-tee-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 191776,
+    "sourceSha256": "c4d8fc36faa12c59d084973f5212065bcfb97dcc372c2e15889264688698a31e",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 21798,
+        "darkMeanAbsRGB": 1.461,
+        "height": 351,
+        "sha256": "64ea85d15ef22557c4a1e920edffc1faea164de7acfc27940b5c5f6266ad2253",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-santa-shush-tee-white-approved.webp-c4d8fc36fa-320.webp",
+        "whiteMeanAbsRGB": 1.465,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 38606,
+        "darkMeanAbsRGB": 1.335,
+        "height": 526,
+        "sha256": "71a665bf4acc8198ea2eb05f536d9323ae7bb4f33c6996fe6239cf81c6b8ef5f",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-santa-shush-tee-white-approved.webp-c4d8fc36fa-480.webp",
+        "whiteMeanAbsRGB": 1.339,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snow-globe-tee-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 190566,
+    "sourceSha256": "a102b4226f9ae656277130c4439d2400a0fdd2140dce0a38dc07ab308d7a8333",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 17714,
+        "darkMeanAbsRGB": 1.301,
+        "height": 351,
+        "sha256": "5f497be2891ea80856079a84e6f9fee77156c327659c831ea5a97ff37421d5d3",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snow-globe-tee-black-approved.webp-a102b4226f-320.webp",
+        "whiteMeanAbsRGB": 1.297,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 32526,
+        "darkMeanAbsRGB": 1.232,
+        "height": 526,
+        "sha256": "bc4ba1801b5a881303a7209893310826092aec538c18fec179a70cd2d4be9b2f",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snow-globe-tee-black-approved.webp-a102b4226f-480.webp",
+        "whiteMeanAbsRGB": 1.228,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snow-globe-tee-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 197080,
+    "sourceSha256": "be231fd33635798445c176fd552f4070bdd6b0c1fe7a0403695ce30a594393d0",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 20334,
+        "darkMeanAbsRGB": 1.269,
+        "height": 351,
+        "sha256": "cddc1ef1b8d2556308753a0d83ce965481c2d98ee388d640b575aea9bd8cfc3a",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snow-globe-tee-white-approved.webp-be231fd336-320.webp",
+        "whiteMeanAbsRGB": 1.274,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 38298,
+        "darkMeanAbsRGB": 1.149,
+        "height": 526,
+        "sha256": "c1472267c874f50f6d18d6738dddcc0b8bc79a512569ca90ee21ba0f8332b2cf",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snow-globe-tee-white-approved.webp-be231fd336-480.webp",
+        "whiteMeanAbsRGB": 1.153,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snowman-tee-alt-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 995048,
+    "sourceSha256": "6c9c6a0ddb37d827974e508dcb1f0eb73a122bae42e8b1b5fd433e3d5ccd6421",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 15388,
+        "darkMeanAbsRGB": 1.366,
+        "height": 351,
+        "sha256": "d13ed831bdc86dd3245f33c6093d0440bb3bd3a82532edf813c21e5977ad6c71",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-alt-black-approved.webp-6c9c6a0ddb-320.webp",
+        "whiteMeanAbsRGB": 1.365,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 28692,
+        "darkMeanAbsRGB": 1.368,
+        "height": 526,
+        "sha256": "55b4da69d34c77b2f83455d5591f57c892a5755f038e7b23776fea08e82055ff",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-alt-black-approved.webp-6c9c6a0ddb-480.webp",
+        "whiteMeanAbsRGB": 1.367,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snowman-tee-alt-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 941738,
+    "sourceSha256": "e3804f3d73c45df86ee8a822122aba23f794e0bda58f67bc32ad08c12d3681f2",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16080,
+        "darkMeanAbsRGB": 1.316,
+        "height": 351,
+        "sha256": "8c564e4c0d5ed14a5cff9fe1ae6d9f7997cf88b436c73b817e5a5efa6cf77503",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-alt-white-approved.webp-e3804f3d73-320.webp",
+        "whiteMeanAbsRGB": 1.316,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 30356,
+        "darkMeanAbsRGB": 1.286,
+        "height": 526,
+        "sha256": "bcc033d54747fd7895ce29a85017fcbd28f279c976c94d12347f42713c202456",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-alt-white-approved.webp-e3804f3d73-480.webp",
+        "whiteMeanAbsRGB": 1.286,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snowman-tee-black-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 994368,
+    "sourceSha256": "a39f80063b9fe5d427fbaa83e93e5acaca9817a42da4ab94c9b05dcb73171dd5",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 15378,
+        "darkMeanAbsRGB": 1.373,
+        "height": 351,
+        "sha256": "7df9dd7773929c6b45bc20ebf73920870ce57f70937b61d5b598cce2bd741720",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-black-approved.webp-a39f80063b-320.webp",
+        "whiteMeanAbsRGB": 1.372,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 28552,
+        "darkMeanAbsRGB": 1.371,
+        "height": 526,
+        "sha256": "03e0c528224a09c80f66880b952c64a7edae1100a8bec8edfcfdecc52a9c2b98",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-black-approved.webp-a39f80063b-480.webp",
+        "whiteMeanAbsRGB": 1.371,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  },
+  "/merch/cultivated/wave-2/cultivated-snowman-tee-white-approved.webp": {
+    "height": 1313,
+    "sourceBytes": 941234,
+    "sourceSha256": "0569670367e03a1186a19586e5ef718b2bde5795a9924c8a66ced722a5a9d8be",
+    "variants": [
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 16028,
+        "darkMeanAbsRGB": 1.323,
+        "height": 351,
+        "sha256": "cb578abc75754f8a50170a41cb48501a899cfeacdaabb6a229689cb6fc131028",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-white-approved.webp-0569670367-320.webp",
+        "whiteMeanAbsRGB": 1.322,
+        "width": 320
+      },
+      {
+        "alphaMaxDiff": 0,
+        "bytes": 30332,
+        "darkMeanAbsRGB": 1.291,
+        "height": 526,
+        "sha256": "5fd8518bbfc472b7fc5c5b512583d43d67c47a002f0859ff3c6892a7304dc6d6",
+        "src": "/merch/cultivated/catalog-thumbs/wave-2/cultivated-snowman-tee-white-approved.webp-0569670367-480.webp",
+        "whiteMeanAbsRGB": 1.291,
+        "width": 480
+      }
+    ],
+    "width": 1198
+  }
+}
