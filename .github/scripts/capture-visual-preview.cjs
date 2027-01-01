@@ -1,0 +1,69 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { mkdirSync, readFileSync, readdirSync, statSync } = require('node:fs');
+const assert = require('node:assert/strict');
+const shop = 'https://cultivatedco.ca/merch/cultivated/';
+const ids = ['cultivated-tis-the-season-tee','high-altitude','cultivated-snowman-tee','cultivated-snowman-tee-alt','cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee'];
+const wordmark = 'cultivated-wordmark-t-shirt';
+const fixture = { pickup:true, shipping:false, pickupSkus:[...ids,wordmark], pickupMaxItems:20 };
+const clearance = { percent:45, startsAt:Date.parse('2027-01-01T16:13:07Z'), skus:ids };
+const sizes = [['desktop',1440,900],['mobile',390,844]];
+const contexts = [['before',8001],['after',8002]];
+const expected = { before:{ high:'$80 CAD', tis:'$69.69 CAD', cart:'$234.69 CAD'}, after:{ high:'$44 CAD', tis:'$38.33 CAD', cart:'$167.33 CAD'} };
+async function capture(page,side,name,viewport){
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:true,animations:'disabled'});
+  const file=`shots/${side}/${name}-${viewport}.png`;
+  assert(statSync(file).size > 1000);
+  const png=readFileSync(file);
+  assert.equal(png.readUInt32BE(16),page.viewportSize().width,`Unexpected screenshot width: ${file}`);
+  assert(png.readUInt32BE(20)>=page.viewportSize().height,`Unexpected screenshot height: ${file}`);
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  for(const [side,port] of contexts)for(const [viewport,width,height] of sizes){
+   mkdirSync(`shots/${side}`,{recursive:true});
+   const local=`http://127.0.0.1:${port}`;
+   const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
+   const changed=process.env.CULTIVATED_CHANGED==='true';
+   // All rendering from exact local Git checkouts; no live shop/analytics/checkout requests.
+   await ctx.route('**/*',async route=>{
+    const req=route.request(), u=new URL(req.url());
+    if(req.method()!=='GET')return route.abort();
+    if(u.origin===local)return route.continue();
+    if(u.origin==='https://bashsystems.net'&&u.pathname==='/api/cultivated-shipping'){
+      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'https://cultivatedco.ca'},body:JSON.stringify({...fixture,...(side==='after'?{christmasSale:clearance}:{})})});
+    }
+    if(u.origin==='https://cultivatedco.ca'){
+      const response=await route.fetch({url:local+u.pathname+u.search,maxRedirects:0});
+      return route.fulfill({response});
+    }
+    return route.abort();
+   });
+   try{
+    const page=await ctx.newPage();
+    const root=await page.goto(local+'/',{waitUntil:'load'});assert(root?.ok());
+    await capture(page,side,'root',viewport);
+    if(changed){
+     await page.clock.setFixedTime(new Date('2027-01-01T16:30:00Z'));
+     const go=async(url)=>{const res=await page.goto(url,{waitUntil:'load'});assert(res?.ok(),url);};
+     await go(shop);await page.locator('.cultivated-collection').waitFor();await capture(page,side,'cultivated-shop',viewport);
+     for(const [sku,label,price] of [[ids[1],'high',expected[side].high],[ids[0],'tis',expected[side].tis],[wordmark,'wordmark','$85 CAD']]){
+      await go(shop+'?product='+sku);const amount=page.locator('[data-fashion-price]');await amount.waitFor();
+      await page.waitForFunction(({price})=>document.querySelector('[data-fashion-price]').textContent.includes(price),{price});
+      if(label!=='wordmark')await capture(page,side,`cultivated-${label}`,viewport);
+      const size=page.locator('.retail-size');await size.selectOption('M');
+      const add=page.locator('[data-fashion-checkout]');await page.waitForFunction(()=>[...document.querySelectorAll('[data-fashion-checkout]')].some(x=>!x.disabled));await add.click();
+     }
+     await go(shop+'?view=cart');await page.locator('.retail-summary-total').waitFor();
+     await page.waitForFunction(({price})=>document.querySelector('.retail-summary-total').textContent.includes(price),{price:expected[side].cart});
+     assert((await page.locator('.retail-summary-total').innerText()).includes(expected[side].cart));
+     await capture(page,side,'cultivated-cart',viewport);
+    }
+   }finally{await ctx.close();}
+  }
+ }finally{await browser.close();}
+ const count=process.env.CULTIVATED_CHANGED==='true'?10:2;
+ for(const [side] of contexts)assert.equal(readdirSync(`shots/${side}`).filter(x=>x.endsWith('.png')).length,count);
+ console.log('All expected desktop/mobile screenshots present; exact local Git checkouts, synthetic readiness, no live checkout or provider traffic.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

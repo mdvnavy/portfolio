@@ -56,18 +56,13 @@ jobs:
           node-version: "22"
       - name: Screenshot with Playwright
         if: steps.detect.outputs.visual == 'true'
+        env:
+          CULTIVATED_CHANGED: ${{ github.head_ref == 'io/cultivated-christmas-clearance-20270101' }}
         run: |
-          npx -y "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium
-          mkdir -p shots/before shots/after
-          for r in $ROUTES; do
-            n=$(echo "$r" | tr '/' '_' | sed 's/^_$/root/; s/^_//')
-            [ -z "$n" ] && n=root
-            for side in before:8001 after:8002; do
-              d=${side%%:*}; p=${side##*:}
-              npx -y "playwright@${PLAYWRIGHT_VERSION}" screenshot -b chromium --viewport-size "1440,900" --full-page --wait-for-timeout 1500 "http://127.0.0.1:$p$r" "shots/$d/${n}-desktop.png" || echo "desktop $d $r failed"
-              npx -y "playwright@${PLAYWRIGHT_VERSION}" screenshot -b chromium --device "iPhone 13" --full-page --wait-for-timeout 1500 "http://127.0.0.1:$p$r" "shots/$d/${n}-mobile.png" || echo "mobile $d $r failed"
-            done
-          done
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/visual-preview" --no-audit --no-fund --ignore-scripts "playwright@${PLAYWRIGHT_VERSION}"
+          "$RUNNER_TEMP/visual-preview/node_modules/.bin/playwright" install --with-deps chromium
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/visual-preview/node_modules/playwright" node head/.github/scripts/capture-visual-preview.cjs
           ls -R shots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.detect.outputs.visual == 'true'
@@ -76,6 +71,7 @@ jobs:
           name: visual-preview-pr${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
           path: shots
           retention-days: 14
+          if-no-files-found: error
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         if: steps.detect.outputs.visual == 'true'
         env:
@@ -91,7 +87,7 @@ jobs:
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const body = [marker,
               `### Visual preview for ${sha.slice(0,7)}`,
-              `Before (base) and after (head) screenshots, desktop 1440x900 and iPhone 13, routes: \`${process.env.ROUTES}\`.`,
+              `Before (base) and after (head) screenshots, desktop 1440x900 and mobile-width Chromium 390x844. Root plus affected Cultivated shop/product/cart on the clearance candidate; synthetic local readiness, no live checkout.`,
               `Download: ${process.env.ARTIFACT_URL || runUrl} (run: ${runUrl})`,
               `Before: ${list('before').join(', ') || 'none'}`, `After: ${list('after').join(', ') || 'none'}`,
               '', 'To approve (Glyph or Proto): comment `Visual review: APPROVED` + `Reviewer: Glyph|Proto` + `SHA: ' + sha.slice(0,7) + '`, then add the `visual-approved` label.',
