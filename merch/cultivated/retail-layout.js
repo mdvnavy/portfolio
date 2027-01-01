@@ -357,7 +357,7 @@
    for(const entry of heldSaved){
     const item=coordinatedItems.get(entry.sku),choice=item.options[entry.opt];
     const line=el('article','','retail-cart-row'),image=el('img'),tools=el('div','','retail-line-actions');
-    image.src=choice.src;image.alt='';image.loading='lazy';image.decoding='async';
+    setCardImage(image,choice.src,'72px');image.alt='';image.loading='lazy';image.decoding='async';
     const info=el('div');info.append(el('span',item.name),el('p',[choice.label,'Size: '+entry.size,'Quantity: '+units(entry)].join(' · '),'retail-line-detail'));
     const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove saved '+item.name+' '+choice.label+' '+entry.size);
     remove.onclick=()=>{heldSaved=heldSaved.filter(x=>x!==entry);show(false);(panel.querySelector('.retail-held-cart .retail-remove')||panel.querySelector('h1'))?.focus();};

@@ -47,7 +47,10 @@ async function withFailure({suffix='',target=upside,persistent=false,delayReadin
  await page.addInitScript(labels=>{sessionStorage.setItem('cultivated-q1-grid-colours-v1',JSON.stringify(labels));sessionStorage.setItem('cultivated-shop-palette-v1','[0,0,0,0]');},labels);
  await page.goto('http://127.0.0.1:'+server.address().port+prefix+suffix,{waitUntil:'domcontentloaded'});
  const selector=target===palette?'#snowman-alternate .product-media img':suffix?'[data-row="q1-cultivated-upside-down"] img':'#q1-cultivated-upside-down .product-media img';
- if(suffix&&!delayReadiness)await page.locator('[data-row="q1-cultivated-mirror-heart"]').waitFor({state:'attached',timeout:10000});
+ // The newly released Sale rail intentionally changes the available Shop stage
+ // once readiness resolves. Measure retry geometry after that independent,
+ // approved layout change; delayed All Products cases still exercise rerender.
+ if(!delayReadiness){await page.locator('.retail-flash-footer').waitFor({state:'visible',timeout:10000});await page.locator(suffix?'[data-row="q1-cultivated-mirror-heart"]':'#q1-cultivated-mirror-heart').waitFor({state:'attached',timeout:10000});}
  const image=page.locator(selector);
  await image.waitFor({state:'attached'});
  const frame=await image.evaluate(el=>el.closest('.product-media,.retail-strip-image').getBoundingClientRect().toJSON());
@@ -67,7 +70,7 @@ async function withFailure({suffix='',target=upside,persistent=false,delayReadin
  }
  await page.waitForTimeout(800);
  const result=await image.evaluate(el=>({src:new URL(el.currentSrc).pathname,complete:el.complete,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,frame:el.closest('.product-media,.retail-strip-image').getBoundingClientRect().toJSON()}));
- assert.ok(known.has(result.src),JSON.stringify(result));assert.ok(Math.abs(result.frame.width-frame.width)<1&&Math.abs(result.frame.height-frame.height)<1,'reserved frame changed');
+ assert.ok(known.has(result.src),JSON.stringify(result));assert.ok(Math.abs(result.frame.width-frame.width)<1&&Math.abs(result.frame.height-frame.height)<1,'reserved frame changed '+JSON.stringify({before:[frame.width,frame.height],after:[result.frame.width,result.frame.height]}));
  assert.equal(attempts.filter(x=>x.retry).length,1,JSON.stringify(attempts));assert.ok(attempts.some(x=>!x.retry));assert.equal(originals.length,0);assert.deepEqual(otherArtwork,[]);assert.deepEqual(posts,[]);assert.deepEqual(errors,[]);
  console.log(JSON.stringify({suffix,target,persistent,attempts,result:{src:result.src,complete:result.complete,naturalWidth:result.naturalWidth,naturalHeight:result.naturalHeight,frame:[result.frame.width,result.frame.height]}}));
  }catch(error){console.log('failure details',JSON.stringify({suffix,target,persistent,attempts,otherArtwork}));throw error;}finally{await browser.close();server.close();}
