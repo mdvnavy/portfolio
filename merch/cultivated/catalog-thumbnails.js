@@ -13,6 +13,69 @@
   if(!image.hasAttribute('height'))image.height=a.h;
   image.decoding='async';return true;
  }
- function source(node,value,displaySizes=sizes){const a=attributes(value);if(!a)return false;node.sizes=displaySizes;node.srcset=a.srcset;node.type='image/webp';return true;}
+ function source(node,value,displaySizes=sizes){const a=attributes(value);if(!a)return false;node.dataset.cardSource=key(value);node.sizes=displaySizes;node.srcset=a.srcset;node.type='image/webp';return true;}
+
+ // Retry only a failed responsive derivative of the exact selected artwork. A
+ // document-level budget survives catalog rerenders; no original or alternate
+ // colour is requested, and a failed retry is never repeated.
+ const reverse=new Map(Object.entries(entries).flatMap(([original,e])=>e.v.map(([path,w])=>[path,{original,w}])));
+ const retryState=new Map(),attempted=new WeakMap(),markers=new WeakMap();
+ const retryParam='card-image-retry';
+ const container=image=>image.closest('.product-media,.retail-tote-art,.retail-strip-image');
+ function selectedNode(image,path){
+  const source=image.parentElement?.matches('picture')?image.parentElement.querySelector('source[data-card-source]'):null;
+  const original=reverse.get(path)?.original;
+  if(source&&source.dataset.cardSource===original)return source;
+  return image.dataset.cardSource===original?image:null;
+ }
+ function indicate(image,failed){
+  const parent=container(image);if(!parent)return;
+  image.dataset.cardImageUnavailable='';
+  let marker=markers.get(image);
+  if(!marker){marker=document.createElement('span');marker.className='retail-card-image-state';marker.setAttribute('role','status');parent.append(marker);markers.set(image,marker);}
+  marker.textContent=failed?(parent.matches('.retail-tote-art')?'Unavailable':'Image unavailable. Refresh to retry.'):'Retrying image…';
+  marker.setAttribute('aria-label',failed?'Product image unavailable. Refresh this page to retry.':'Retrying product image.');
+ }
+ function clear(image){
+  delete image.dataset.cardImageUnavailable;
+  markers.get(image)?.remove();markers.delete(image);
+ }
+ function failure(image){
+  if(!(image instanceof HTMLImageElement)||!image.dataset.cardSource||!container(image))return;
+  const raw=image.currentSrc;if(!raw){indicate(image,true);return;}
+  const url=new URL(raw),path=url.pathname,node=selectedNode(image,path);
+  if(!node||!reverse.has(path)||url.origin!==location.origin)return;
+  const prior=retryState.get(path);
+  if(url.searchParams.has(retryParam)||prior==='failed'){
+   retryState.set(path,'failed');indicate(image,true);return;
+  }
+  // A duplicate event while the same retry is already in flight must not exhaust it.
+  if(attempted.get(image)===path)return;
+  attempted.set(image,path);retryState.set(path,prior||'pending');indicate(image,false);
+  url.searchParams.set(retryParam,'1');
+  const retry=url.pathname+url.search;
+  // Preserve the responsive candidate widths and chosen picture source.
+  // Change only the failed URL; all candidates remain the exact same artwork.
+  const before=node.getAttribute('srcset')||'';
+  const after=before.split(',').map(value=>{const [src,width]=value.trim().split(/\s+/);return key(src)===path?retry+(width?' '+width:''):value.trim();}).join(', ');
+  if(after===before){retryState.set(path,'failed');indicate(image,true);return;}
+  node.srcset=after;
+  // The browser chooses srcset over src. Do not write src after changing srcset:
+  // that can cause an additional original candidate request in some engines.
+ }
+ function loaded(image){
+  if(!(image instanceof HTMLImageElement)||!image.dataset.cardSource||!container(image)||!image.complete||!image.naturalWidth)return;
+  const url=new URL(image.currentSrc);
+  if(!reverse.has(url.pathname)||!selectedNode(image,url.pathname))return;
+  if(url.searchParams.has(retryParam))retryState.set(url.pathname,'ok');
+  clear(image);
+ }
+ document.addEventListener('error',event=>failure(event.target),true);
+ document.addEventListener('load',event=>loaded(event.target),true);
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const image of document.querySelectorAll('img[data-card-source]')){
+   if(image.complete&&image.currentSrc&&!image.naturalWidth)failure(image);
+  }
+ });
  window.cultivatedCardImages=Object.freeze({key,entry,attributes,set,source,sizes});
 })();

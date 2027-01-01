@@ -1024,7 +1024,7 @@
    image.before(picture);picture.append(source,image);
    image.alt=product.name+' in '+choice.label;
    image.addEventListener('error',()=>{
-    if(!source.isConnected)return;
+    if(!source.isConnected||source.dataset.cardSource)return;
     source.remove();image.alt=defaultAlt;
    });
   }

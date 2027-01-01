@@ -44,7 +44,9 @@ for(const width of [390,1440])for(const suffix of ['', '?view=all'])test('catalo
   if(!await image.evaluate(el=>el.getClientRects().length>0&&!!el.closest('article,a,[data-row]')))continue;
   await image.evaluate(el=>el.scrollIntoView({block:'center'}));
   if(!await image.getAttribute('data-card-source'))continue;
-  await image.evaluate(el=>el.decode().catch(()=>{}));
+  await image.evaluate(el=>el.decode());
+  const rendered=await image.evaluate(el=>({complete:el.complete,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,visibility:getComputedStyle(el).visibility,rect:el.getBoundingClientRect().toJSON()}));
+  assert.ok(rendered.complete&&rendered.naturalWidth>0&&rendered.naturalHeight>0&&rendered.visibility==='visible'&&rendered.rect.width>0&&rendered.rect.height>0,JSON.stringify(rendered));
   const src=await image.evaluate(el=>new URL(el.currentSrc||el.src).pathname);
   const v=variants.get(src);assert.ok(v,src);
   assert.equal(v.alphaMaxDiff,0);seen.push(src);
