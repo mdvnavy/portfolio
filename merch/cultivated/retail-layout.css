@@ -903,3 +903,9 @@ img[data-card-image-unavailable]{visibility:hidden!important}
 /* The PDP has one cart control, in the upper-left of its purchase details. */
 .cultivated-collection[data-retail-footer-layout][data-retail-route="product"] .retail-product-cart-control{display:flex;justify-content:flex-start;align-items:center;margin:0 0 2px}
 .cultivated-collection[data-retail-footer-layout][data-retail-route="product"] .retail-product-cart-control>.retail-cart-icon{position:static;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:4px 8px;border:0;background:transparent;color:var(--retail-ink,#18241b);font:13px var(--retail-mono)}
+
+/* Mobile PDP purchase controls only: preserve the two-column layout and readable targets. */
+@media(max-width:740px){
+ [data-retail-route="product"] .retail-product-info .retail-price-size>:is(.retail-price,select){min-height:32px}
+ [data-retail-route="product"] .retail-product-info .retail-payment .retail-buy-actions>:is(.retail-order,.retail-keep,.retail-remove-selected){min-height:32px;padding:0 5px;background-clip:border-box}
+}
