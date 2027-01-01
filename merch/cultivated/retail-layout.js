@@ -89,9 +89,10 @@
  const christmasStart=Date.parse('2027-01-01T16:13:07Z');
  const christmasSkus=new Set(["cultivated-tis-the-season-tee","high-altitude","cultivated-snowman-tee","cultivated-snowman-tee-alt","cultivated-on-ice-tee","cultivated-snow-globe-tee","cultivated-santa-shush-tee","cultivated-dear-santa-letter-tee"]);
  const christmasActive=()=>Date.now()>=christmasStart;
- const christmasReady=cfg=>{const s=cfg?.christmasSale;return s?.percent===45&&s.startsAt===christmasStart&&Array.isArray(s.skus)&&s.skus.length===christmasSkus.size&&new Set(s.skus).size===christmasSkus.size&&s.skus.every(sku=>christmasSkus.has(sku));};
- const checkoutPricingReady=(cfg,rows)=>!christmasActive()||!rows.some(row=>christmasSkus.has(row.sku))||christmasReady(cfg);
- const saleCents=(sku,cents)=>christmasActive()?(christmasSkus.has(sku)?Math.round(cents*55/100):cents):flashActive()?Math.round(cents*3/4):cents;
+ const christmasReady=cfg=>{const s=cfg?.christmasSale;return christmasActive()&&s?.percent===45&&s.startsAt===christmasStart&&(s.endsAt===undefined||Number.isSafeInteger(s.endsAt)&&s.endsAt>christmasStart&&Date.now()<s.endsAt)&&Array.isArray(s.skus)&&s.skus.length===christmasSkus.size&&new Set(s.skus).size===christmasSkus.size&&s.skus.every(sku=>christmasSkus.has(sku));};
+ let saleConfig=null,saleEligibleSkus=new Set(),promoResolved=false,promoExpiry,refreshRoutePromotion=()=>{};
+ const checkoutPricingReady=(cfg,rows)=>!christmasActive()||!rows.some(row=>christmasSkus.has(row.sku))||christmasReady(cfg)&&christmasReady(saleConfig);
+ const saleCents=(sku,cents)=>christmasActive()?(christmasReady(saleConfig)&&christmasSkus.has(sku)?Math.round(cents*55/100):cents):flashActive()?Math.round(cents*3/4):cents;
  const optionList=(d,p)=>regularOptions(d,p).map(o=>({...o,src:new URL(o.src,new URL('/merch/cultivated/',location.origin)).href,regularCents:o.cents,cents:saleCents(d.sku,o.cents)}));
  const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;};
  function keepTeeTogether(node){
@@ -189,15 +190,6 @@
  const priceLabelNodes=(regular,sale,prefix='')=>regular!==sale
    ?[el('del',prefix+priceLabel(regular)),document.createTextNode(' '),el('strong',priceLabel(sale))]
    :[document.createTextNode(prefix+priceLabel(regular))];
- if(christmasActive()||flashActive()){
-  const strip=el('p',christmasActive()?'CHRISTMAS APPAREL · 45% OFF':'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET');
-  strip.className='retail-flash-footer';page.append(strip);
-  const reserveBanner=()=>page.style.setProperty('--retail-sale-height',Math.ceil(strip.getBoundingClientRect().height)+'px');
-  reserveBanner();
-  if('ResizeObserver' in window)new ResizeObserver(reserveBanner).observe(strip);
-  else window.addEventListener('resize',reserveBanner,{passive:true});
-  if(!christmasActive())setTimeout(()=>location.reload(),flashEnd-Date.now()+150);
- }
  // Source charts: /media/sellsheet/canada-sportswear/{style}-Size-Chart.pdf on blanks.ca.
  // Tote: Ecorite 2024 Showcase, style B9510. Product copy uses the approved catalog, not supplier copy.
  const productDescription=(item,colour)=>{
@@ -214,10 +206,12 @@
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
   caption.querySelectorAll('.retail-help').forEach(node=>node.remove());
-  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));meta.replaceChildren(saleCaption);
+  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));
+  const onSale=saleEligibleSkus.has(item.sku);card.toggleAttribute('data-sale-product',onSale);
+  meta.replaceChildren(saleCaption,...(onSale?[el('span','SALE · 45% OFF','retail-sale-tag')]:[]));
  }
 
- function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.searchParams.delete('variant');url.searchParams.delete('size');url.hash='';
+ function route({sku,all,cartView}={}){const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.delete('view');url.searchParams.delete('shipping');url.searchParams.delete('checkout');url.searchParams.delete('variant');url.searchParams.delete('size');url.searchParams.delete('category');url.hash='';
   const path=pilot?.path(sku); if(pilotPage()||path||combined?.isPath(location.pathname))url.pathname=path||pilot.base;
   if(sku&&!path)url.searchParams.set('product',sku);if(all||cartView)url.searchParams.set('view',cartView?'cart':'all');return url.pathname+url.search;}
  function link(text,options={}){const a=el('a',text);a.href=route(options);a.dataset.retailLink='';return options.sku?keepTeeTogether(a):a;}
@@ -260,8 +254,10 @@
     const cfg=await reply.json();
     if(typeof cfg?.pickup!=='boolean'||typeof cfg?.shipping!=='boolean')throw Error('Unexpected ordering status');
     current.expires=Date.now()+15000;
-    return combined?combined.withoutHeld(cfg):cfg;
-   }).catch(()=>{if(readiness===current)readiness=undefined;return undefined;});
+    const approved=combined?combined.withoutHeld(cfg):cfg;
+    if(readiness===current)applySaleReadiness(approved);
+    return approved;
+   }).catch(()=>{if(readiness===current){readiness=undefined;applySaleReadiness(undefined);}return undefined;});
   return current.promise;
  }
  const closeCartToColumns=()=>{
@@ -286,7 +282,7 @@
      page.style.setProperty('--retail-category-top',(mini.hidden?top:Math.round(cartBottom+10))+'px');
     }else{
      const half=mini.getBoundingClientRect().height/2;
-     const cap=innerHeight-half-(parseFloat(page.style.getPropertyValue('--retail-sale-height'))||0)-8;
+     const cap=innerHeight-half-8;
      const midpoint=col.top+col.height/2;
      page.style.setProperty('--retail-shop-cart-center',Math.round(Math.max(half+8,Math.min(cap,midpoint)))+'px');
      page.style.removeProperty('--retail-catalog-cart-top');
@@ -321,8 +317,9 @@
   // Prices are still calculated and validated by the shop and checkout.
   try{
    const raw=localStorage.getItem(storage);
-   const validUntil=flashActive()?flashEnd:Date.now()+24*3600000;
-   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas45-v1'}));
+   const containsHoliday=visible.some(x=>christmasSkus.has(x.sku));
+   const validUntil=flashActive()?flashEnd:containsHoliday?Math.min(Date.now()+30000,saleConfig?.christmasSale?.endsAt??Infinity):Date.now()+24*3600000;
+   if(count&&raw)localStorage.setItem('cultivated-cart-summary-v1',JSON.stringify({raw,subtotal,validUntil,pricingVersion:'christmas45-v2'}));
    else localStorage.removeItem('cultivated-cart-summary-v1');
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
@@ -372,7 +369,7 @@
    const linePrice=el('strong','','retail-line-price');
    const refreshLine=()=>{
     const count=units(entry);
-    value.textContent=String(count);linePrice.textContent=priceLabel(x.cents*count);
+    value.textContent=String(count);linePrice.textContent=priceLabel(saleCents(d.sku,x.regularCents)*count);
     minus.disabled=checkoutBusy||count<=1;plus.disabled=checkoutBusy||count>=lineLimit||countUnits(cart)>=pickupLimit;
     remove.disabled=checkoutBusy;
    };
@@ -392,6 +389,7 @@
    const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;
    checkoutBlock.append(el('p','Confirm the updated colour above to continue.','retail-help'),blocked);
   }else syncCheckout=mountCartCheckout(checkoutBlock,items,subtotal,regularSubtotal,()=>active,setCheckoutBusy);
+  refreshRoutePromotion=()=>{updateQuantities();syncCheckout();};
   if(location.hash==='#cultivated-checkout')requestAnimationFrame(()=>{
    if(checkoutBlock.isConnected){checkoutBlock.scrollIntoView({block:'start'});checkoutBlock.focus({preventScroll:true});}
   });
@@ -560,8 +558,8 @@
     const loaded=await res.json();
     if(!active())return;
     if(loaded.pickup!==true&&loaded.shipping!==true)throw Error('Checkout disabled');
-    config=loaded;if(expanded()){if(markets().includes('US'))option(country,'US','United States');if(markets().includes('GB')&&gbMinimum())option(country,'GB','United Kingdom');updateRegions();addressBox.firstChild.textContent='Shipping address';fields.postalCode.parentNode.firstChild.textContent='Postal code or ZIP';}refreshOptions();
-   }catch{if(active())msg.textContent='Checkout is temporarily unavailable. Your cart is still here.';}
+    applySaleReadiness(loaded);config=loaded;if(expanded()){if(markets().includes('US'))option(country,'US','United States');if(markets().includes('GB')&&gbMinimum())option(country,'GB','United Kingdom');updateRegions();addressBox.firstChild.textContent='Shipping address';fields.postalCode.parentNode.firstChild.textContent='Postal code or ZIP';}refreshOptions();
+   }catch{if(active()){applySaleReadiness(undefined);msg.textContent='Checkout is temporarily unavailable. Your cart is still here.';}}
    finally{if(active())refresh();}
   })();
   form.onsubmit=async e=>{
@@ -582,7 +580,7 @@
      headers[checkoutAttemptHeader]=attempt;
     }
     if(!active())return;
-    if(christmasActive()&&data.items.some(row=>christmasSkus.has(row.sku))){const priceCheck=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});if(!priceCheck.ok||!checkoutPricingReady(await priceCheck.json(),data.items)){msg.textContent='Christmas pricing is updating. Refresh and try again.';return;}}
+    if(christmasActive()&&data.items.some(row=>christmasSkus.has(row.sku))){const priceCheck=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});const fresh=priceCheck.ok?await priceCheck.json():undefined;applySaleReadiness(fresh);if(!checkoutPricingReady(fresh,data.items)){msg.textContent='Christmas pricing is updating. Refresh and try again.';return;}}
     const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
     const payload=await response.json();
     if(!active())return;
@@ -721,9 +719,19 @@
    const titleSizer=new ResizeObserver(fitTitle);titleSizer.observe(titleBlock);
    cleanup=()=>titleSizer.disconnect();
   }
+  function refreshPrice(){const x=opts[selected],cents=saleCents(item.sku,x.regularCents);if(x.regularCents!==cents)price.replaceChildren(...priceLabelNodes(x.regularCents,cents));else price.textContent=item.q1?'CAD '+formatCents(cents):formatCents(cents)+' CAD';}
+  function showAvailability(cfg){
+   available=!!(cfg&&checkoutPricingReady(cfg,[{sku:item.sku}])&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
+   updateAction();message.hidden=available;
+   if(!available){
+    message.textContent=cfg&&!checkoutPricingReady(cfg,[{sku:item.sku}])?'Christmas pricing is updating. Refresh and try again.':cfg?'Not available to order.':'Couldn’t check order availability. ';
+    if(!cfg){const retry=el('button','Try again','retail-retry');retry.type='button';retry.onclick=()=>select(selected);message.append(retry);}
+   }
+  }
+  refreshRoutePromotion=cfg=>{if(christmasSkus.has(item.sku)){refreshPrice();showAvailability(cfg);}};
   async function select(i){
    selected=i;const x=opts[i],token=++serial;
-   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.blank||x.label;if(x.regularCents!==x.cents)price.replaceChildren(...priceLabelNodes(x.regularCents,x.cents));else price.textContent=item.q1?'CAD '+formatCents(x.cents):formatCents(x.cents)+' CAD';
+   hero.src=x.src;hero.style.setProperty('--retail-art-center-y',Number.isFinite(x.centerY)?x.centerY+'%':'0%');hero.alt=p.name+' · '+x.label;choice.textContent=x.blank||x.label;refreshPrice();
    if(description)describe(productDescription(item,item.q1?x:x.label));
    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    message.hidden=false;message.textContent='Checking order availability…';available=false;updateAction();
@@ -734,12 +742,7 @@
    }
    const cfg=await orderAvailability();
    if(token!==serial)return;
-   available=!!(cfg&&checkoutPricingReady(cfg,[{sku:item.sku}])&&(cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(item.sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(item.sku)||carrierItemEligible(cfg,item.sku)));
-   updateAction();message.hidden=available;
-   if(!available){
-    message.textContent=cfg&&!checkoutPricingReady(cfg,[{sku:item.sku}])?'Christmas pricing is updating. Refresh and try again.':cfg?'Not available to order.':'Couldn’t check order availability. ';
-    if(!cfg){const retry=el('button','Try again','retail-retry');retry.type='button';retry.onclick=()=>select(i);message.append(retry);}
-   }
+   refreshPrice();showAvailability(cfg);
   }
   cleanup=()=>{serial++;if(productPhoto?.dialog.open)productPhoto.dialog.close();};
   // Owned catalogue deep links are initial choices only. Never add to cart,
@@ -775,7 +778,7 @@
   if(open&&!open.contains(event.target))open.querySelector('.retail-category-toggle').click();
  });
  const indexCategories=[
-  ['all','All Products'],['new','New'],['tees','T-shirts'],['hoodies','Hoodies'],
+  ['all','All Products'],['new','New'],['sale','Sale'],['tees','T-shirts'],['hoodies','Hoodies'],
   ['sweats','Sweatshirts'],['bags','Bags'],['accessories','Accessories']
  ];
  const indexProductType=name=>
@@ -784,6 +787,11 @@
   /t[- ]?shirt|tee/i.test(name)?'tees':
   /tote|bag/i.test(name)?'bags':'accessories';
  const indexIsNew=item=>item.q1===true||item.community===true;
+ function categoryLabel(label){
+  const left=el('span','[','retail-category-bracket'),right=el('span',']','retail-category-bracket');
+  left.setAttribute('aria-hidden','true');right.setAttribute('aria-hidden','true');
+  return [left,document.createTextNode(label),right];
+ }
  function visualIndex(){
   const h=el('h1','Shop','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
@@ -814,11 +822,11 @@
    const card=grid.querySelector('#'+item.card);
    if(!card)continue;
    card.dataset.category=indexProductType(products[item.sku].name);
-   card.toggleAttribute('data-new-product',indexIsNew(item));cards.push(card);
+   card.toggleAttribute('data-new-product',indexIsNew(item));card.toggleAttribute('data-sale-product',saleEligibleSkus.has(item.sku));cards.push(card);
   }
   for(const card of grid.querySelectorAll('.cultivated-teaser')){
    card.dataset.category=indexProductType(card.querySelector('h3').textContent);
-   card.removeAttribute('data-new-product');cards.push(card);
+   card.removeAttribute('data-new-product');card.removeAttribute('data-sale-product');cards.push(card);
   }
   const more=grid.querySelector('.cultivated-teasers');
   const features=grid.querySelector('.cultivated-featured-grid');
@@ -851,17 +859,23 @@
   });
   categories.append(toggle,options);
   const summary=el('p','','sr-only');summary.setAttribute('role','status');
-  const available=indexCategories.filter(([id])=>id==='all'||cards.some(item=>id==='new'?item.hasAttribute('data-new-product'):item.dataset.category===id));
-  if(!available.some(([id])=>id===selectedIndexCategory))selectedIndexCategory='all';
+  const matches=(item,id)=>id==='all'||(id==='new'?item.hasAttribute('data-new-product'):id==='sale'?item.hasAttribute('data-sale-product'):item.dataset.category===id);
+  const available=indexCategories.filter(([id])=>id==='all'||cards.some(item=>matches(item,id)));
+  const requested=new URL(location.href).searchParams.getAll('category');
+  const saleRequested=requested.length===1&&requested[0]==='sale';
+  if(saleRequested&&available.some(([id])=>id==='sale'))selectedIndexCategory='sale';
+  else if(selectedIndexCategory==='sale'||!available.some(([id])=>id===selectedIndexCategory))selectedIndexCategory='all';
+  if(saleRequested&&promoResolved&&!available.some(([id])=>id==='sale')){const u=new URL(location.href);u.searchParams.delete('category');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}
   const apply=()=>{
    let count=0;
    for(const item of cards){
-    const visible=selectedIndexCategory==='all'||(selectedIndexCategory==='new'?item.hasAttribute('data-new-product'):item.dataset.category===selectedIndexCategory);
+    const visible=matches(item,selectedIndexCategory);
     item.hidden=!visible;if(visible)count++;
    }
    for(const b of options.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.categoryFilter===selectedIndexCategory));
    const label=available.find(([id])=>id===selectedIndexCategory)?.[1]||'All Products';
-   toggle.textContent=label;
+   const heading=grid.querySelector('#drop');if(heading){heading.dataset.defaultTitle??=heading.textContent;heading.textContent=selectedIndexCategory==='sale'?'Christmas Sale':heading.dataset.defaultTitle;}
+   const selectedLabel=el('span');selectedLabel.append(...categoryLabel(label));toggle.replaceChildren(selectedLabel);toggle.dataset.selectedCategory=selectedIndexCategory;
    toggle.setAttribute('aria-label','Product categories: '+label);
    summary.textContent=count+(count===1?' product':' products');
    if(features)features.hidden=!Array.from(features.children).some(card=>!card.hidden);
@@ -869,9 +883,9 @@
    closeCartToColumns();
   };
   for(const [id,label] of available){
-   const b=el('button',label);b.type='button';b.dataset.categoryFilter=id;
+   const b=el('button');b.type='button';b.dataset.categoryFilter=id;b.setAttribute('aria-label',label);b.append(...categoryLabel(label));
    b.addEventListener('click',()=>{
-    selectedIndexCategory=id;apply();if(viewport)viewport.scrollTop=0;
+    selectedIndexCategory=id;const u=new URL(location.href);if(id==='sale')u.searchParams.set('category','sale');else u.searchParams.delete('category');history.replaceState(history.state,'',u.pathname+u.search+u.hash);apply();if(viewport)viewport.scrollTop=0;
     if(categories.hasAttribute('data-open')){setOpen(false);toggle.focus();}
    });
    options.append(b);
@@ -893,6 +907,22 @@
   formatCaption(card,item);
  }
  const foot=page.querySelector('.retail-foot-nav');foot.hidden=false;
+ const saleStrip=el('p','','retail-flash-footer');saleStrip.hidden=true;foot.parentElement.append(saleStrip);
+ function applySaleReadiness(cfg){
+  const first=!promoResolved,prior=Boolean(saleConfig),priorSkus=[...saleEligibleSkus].join('|');promoResolved=true;
+  saleConfig=christmasReady(cfg)?cfg:null;
+  saleEligibleSkus=new Set(saleConfig?[...christmasSkus].filter(sku=>cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(sku)||carrierItemEligible(cfg,sku)):[]);
+  clearTimeout(promoExpiry);const endsAt=saleConfig?.christmasSale?.endsAt;
+  if(Number.isSafeInteger(endsAt))promoExpiry=setTimeout(()=>applySaleReadiness(undefined),Math.max(0,Math.min(2147483647,endsAt-Date.now()+10)));
+  const on=Boolean(saleConfig)&&saleEligibleSkus.size>0;
+  saleStrip.hidden=!on&&!flashActive();saleStrip.textContent=on?'CHRISTMAS APPAREL · 45% OFF':flashActive()?'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET':'';
+  if(first||prior!==Boolean(saleConfig)||priorSkus!==[...saleEligibleSkus].join('|')){
+   for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));}
+   if(page.dataset.retailRoute==='shop')attachProductCategories();
+   refreshRoutePromotion(cfg);
+  }
+  syncCart();
+ }
  for(const [sel,options] of [['[data-foot-shop]',{all:true}],['[data-foot-all]',{}]]){
   const a=foot.querySelector(sel);a.href=route(options);a.dataset.retailLink='';
  }
@@ -962,7 +992,7 @@
   }
  }
  function show(focus){
-  cleanup();cleanup=()=>{};const q=new URL(location.href).searchParams;
+  cleanup();cleanup=()=>{};refreshRoutePromotion=()=>{};const q=new URL(location.href).searchParams;
   const returned=q.get('checkout')||q.get('shipping');
   orderStatus.hidden=returned!=='complete'&&returned!=='cancelled';
   orderStatus.textContent=returned==='complete'?'Back from Stripe. Check your payment confirmation before placing another order.':returned==='cancelled'?'Checkout was canceled. Your cart is still here.':'';
@@ -1120,6 +1150,11 @@
  loadDec08();
  // Resolve deep links with the complete catalog before mounting the route.
  show(false);
+ if(validHost()){
+  orderAvailability();
+  setInterval(()=>{if(!document.hidden)orderAvailability();},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)orderAvailability();});
+ }
  if(combined&&validHost())orderAvailability().then(cfg=>{
   combinedReadiness=cfg?'resolved':'unreachable';
   if(combinedMounted)return;

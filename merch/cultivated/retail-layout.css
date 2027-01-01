@@ -711,7 +711,13 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  appearance:none;border:0;background:transparent;color:inherit;font:inherit;min-height:44px;
  padding:0 8px;cursor:pointer;white-space:nowrap
 }
-.retail-category-nav button[aria-pressed=true]{background:var(--retail-wash,#f1f1ed);font-weight:700}
+/* Match the footer's current-page brackets without moving adjacent labels. */
+.retail-category-nav button[aria-pressed=true]{background:transparent}
+.retail-category-nav .retail-category-bracket{visibility:hidden}
+.retail-category-nav button[aria-pressed=true] .retail-category-bracket,
+.retail-category-nav .retail-category-toggle .retail-category-bracket{visibility:visible}
+.retail-category-nav button[data-category-filter="sale"],
+.retail-category-nav .retail-category-toggle[data-selected-category="sale"]{color:#1f643d;font-weight:700}
 .retail-category-nav button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 [data-standard-grid] [data-category][hidden],[data-standard-grid] :is(.cultivated-featured-grid,.cultivated-teasers)[hidden]{display:none!important}
 @media(min-width:741px){
@@ -792,28 +798,14 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  }
 }
 
-/* Keep the live sale beneath the cart rather than covering any storefront controls. */
-.cultivated-collection:has(>.retail-flash-footer){
- --sale-rail-space:var(--retail-sale-height,36px);padding-bottom:var(--sale-rail-space)
+/* Sale is part of the existing footer flow, never a viewport overlay. */
+.cultivated-collection .shop-foot>.retail-flash-footer{
+ position:static;inline-size:100%;margin:4px 0 0;padding:6px 8px;text-align:center;
+ font-size:clamp(10px,3.2vw,12.8px);min-height:0;background:#1f643d;color:#fff
 }
-.cultivated-collection>.retail-flash-footer{
- position:fixed;inset:auto 0 0;z-index:9;min-height:32px;
- padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
- font-size:clamp(10px,3.2vw,12.8px);align-content:center
-}
-@media(min-width:741px){
- .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
-  max-height:calc(100dvh - var(--retail-category-top,142px) - var(--sale-rail-space) - 10px)
- }
-}
-@media(max-width:740px){
- .cultivated-collection[data-retail-route]:not([data-retail-route="cart"]):has(>.retail-flash-footer){
-  block-size:calc(100dvh - 64px - var(--sale-rail-space));padding-bottom:0
- }
- .cultivated-collection[data-retail-route]:has(>.retail-flash-footer) .retail-nav .retail-cart-icon,
- .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
-  bottom:calc(var(--sale-rail-space) + 8px)
- }
+.cultivated-collection .shop-foot>.retail-flash-footer[hidden]{display:none!important}
+.cultivated-collection .retail-sale-tag{
+ display:block;color:var(--retail-ink,#19251d);font:700 10px/1.2 var(--retail-mono,monospace);margin-top:2px;white-space:nowrap
 }
 
 /* Shop: center the brand stack and two-column art grid as one composition. */
@@ -842,6 +834,11 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 @media(max-width:740px){
  .cultivated-collection:is([data-retail-route="all"],[data-retail-route="shop"]) main{min-height:100%}
  .cultivated-collection[data-retail-route="all"] .retail-strip{max-height:clamp(150px,46dvh,390px)}
+ /* Keep all three catalog rows and a normal-flow sale footer above the fixed
+    mobile controls even on the 390 x 844 viewport. The footer is not sticky. */
+ .cultivated-collection[data-retail-route="shop"]:has(.shop-foot>.retail-flash-footer:not([hidden])) .retail-catalog-viewport{
+  --catalog-row:clamp(105px,calc((100dvh - 365px - env(safe-area-inset-bottom,0px))/3),180px)
+ }
 }
 @media(min-width:741px) and (max-width:1020px){
  .cultivated-collection[data-retail-route="all"][data-retail-cart-filled] main{

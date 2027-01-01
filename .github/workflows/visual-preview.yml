@@ -57,7 +57,8 @@ jobs:
       - name: Screenshot with Playwright
         if: steps.detect.outputs.visual == 'true'
         env:
-          CULTIVATED_CHANGED: ${{ github.head_ref == 'io/cultivated-christmas-clearance-20270101' }}
+          CULTIVATED_CHANGED: ${{ github.head_ref == 'io/cultivated-christmas-clearance-20270101' || github.head_ref == 'io/cultivated-sale-category-footer-20270101' }}
+          CULTIVATED_FOLLOWUP: ${{ github.head_ref == 'io/cultivated-sale-category-footer-20270101' }}
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/visual-preview" --no-audit --no-fund --ignore-scripts "playwright@${PLAYWRIGHT_VERSION}"
@@ -87,7 +88,7 @@ jobs:
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const body = [marker,
               `### Visual preview for ${sha.slice(0,7)}`,
-              `Before (base) and after (head) screenshots, desktop 1440x900 and mobile-width Chromium 390x844. Root plus affected Cultivated shop/product/cart on the clearance candidate; synthetic local readiness, no live checkout.`,
+              `Before (base) and after (head) screenshots, desktop 1440x900 and mobile-width Chromium 390x844. Root plus affected Cultivated shop/product/cart and category states on the sale candidates; synthetic local readiness, no live checkout.`,
               `Download: ${process.env.ARTIFACT_URL || runUrl} (run: ${runUrl})`,
               `Before: ${list('before').join(', ') || 'none'}`, `After: ${list('after').join(', ') || 'none'}`,
               '', 'To approve (Glyph or Proto): comment `Visual review: APPROVED` + `Reviewer: Glyph|Proto` + `SHA: ' + sha.slice(0,7) + '`, then add the `visual-approved` label.',
