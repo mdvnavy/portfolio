@@ -57,7 +57,8 @@ jobs:
       - name: Screenshot with Playwright
         if: steps.detect.outputs.visual == 'true'
         env:
-          CULTIVATED_CHANGED: ${{ github.head_ref == 'io/cultivated-christmas-clearance-20270101' || github.head_ref == 'io/cultivated-sale-category-footer-20270101' }}
+          CULTIVATED_CHANGED: ${{ github.head_ref == 'io/cultivated-christmas-clearance-20270101' || github.head_ref == 'io/cultivated-sale-category-footer-20270101' || github.head_ref == 'io/cultivated-fullbleed-footer-20270101' }}
+          CULTIVATED_FULLBLEED: ${{ github.head_ref == 'io/cultivated-fullbleed-footer-20270101' }}
           CULTIVATED_FOLLOWUP: ${{ github.head_ref == 'io/cultivated-sale-category-footer-20270101' }}
         run: |
           set -euo pipefail

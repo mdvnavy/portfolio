@@ -4,11 +4,12 @@ const assert = require('node:assert/strict');
 const shop = 'https://cultivatedco.ca/merch/cultivated/';
 const ids = ['cultivated-tis-the-season-tee','high-altitude','cultivated-snowman-tee','cultivated-snowman-tee-alt','cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee'];
 const wordmark = 'cultivated-wordmark-t-shirt';
-const fixture = { pickup:true, shipping:false, pickupSkus:[...ids,wordmark], pickupMaxItems:20 };
+const fixture = { pickup:true, shipping:false, pickupSkus:[...ids,wordmark,...(process.env.CULTIVATED_FULLBLEED==='true'?['cultivated-q1-cultivated-mirror-heart','community-white-tee','community-black-hoodie']:[])], pickupMaxItems:20, ...(process.env.CULTIVATED_FULLBLEED==='true'?{coordinatedCheckoutReady:true}:{}) };
 const clearance = { percent:45, startsAt:Date.parse('2027-01-01T16:13:07Z'), skus:ids };
 const sizes = [['desktop',1440,900],['mobile',390,844]];
 const contexts = [['before',8001],['after',8002]];
-const followup=process.env.CULTIVATED_FOLLOWUP==='true';
+const footerFollowup=process.env.CULTIVATED_FULLBLEED==='true';
+const followup=process.env.CULTIVATED_FOLLOWUP==='true'||footerFollowup;
 const salePrices={high:'$44 CAD',tis:'$38.33 CAD',cart:'$167.33 CAD'};
 const expected={before:followup?salePrices:{high:'$80 CAD',tis:'$69.69 CAD',cart:'$234.69 CAD'},after:salePrices};
 async function capture(page,side,name,viewport){
@@ -45,11 +46,18 @@ async function capture(page,side,name,viewport){
       console.log('Verified visible decoded catalog images',side,name,viewport,JSON.stringify(status));
     }
     if(side==='after'&&viewport==='mobile'&&['cultivated-shop','cultivated-categories','cultivated-categories-more','cultivated-category-menu'].includes(name)){
-      const bounds=await page.evaluate(()=>{const sale=document.querySelector('.shop-foot>.retail-flash-footer');const toggle=document.querySelector('.retail-category-toggle');return {bottom:sale.getBoundingClientRect().bottom,bodyBottom:document.body.getBoundingClientRect().bottom,controlsTop:toggle.getBoundingClientRect().top};});
-      assert(bounds.bottom<=Math.min(bounds.bodyBottom,bounds.controlsTop)+1,`Mobile footer clipped or covered: ${JSON.stringify(bounds)}`);
+      const bounds=await page.evaluate(()=>{const sale=document.querySelector('.shop-foot>.retail-flash-footer');const dock=document.querySelector('.retail-mobile-footer-dock');const toggle=document.querySelector('.retail-category-toggle');const cart=document.querySelector('[data-retail-cart]');const box=sale.getBoundingClientRect();return {left:box.left,right:box.right,bottom:box.bottom,top:box.top,bodyBottom:document.body.getBoundingClientRect().bottom,width:innerWidth,dockBottom:dock.getBoundingClientRect().bottom,toggleBottom:toggle.getBoundingClientRect().bottom,cartBottom:cart.getBoundingClientRect().bottom};});
+      assert(Math.abs(bounds.left)<=1&&Math.abs(bounds.right-bounds.width)<=1&&Math.abs(bounds.bottom-bounds.bodyBottom)<=1&&Math.max(bounds.dockBottom,bounds.toggleBottom,bounds.cartBottom)<=bounds.top+1,`Mobile footer not full width at document end below controls: ${JSON.stringify(bounds)}`);
     }
   }
-  await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:true,animations:'disabled'});
+  if(footerFollowup&&side==='after'&&['cultivated-high','cultivated-tis','cultivated-community-cart-top','cultivated-community-footer-end'].includes(name)){
+    const b=await page.evaluate(()=>{const nav=document.querySelector('.retail-nav').getBoundingClientRect(),stack=document.querySelector('.cult-brand-stack').getBoundingClientRect(),hero=document.querySelector('.retail-hero').getBoundingClientRect();return {navBottom:nav.bottom,stackBottom:stack.bottom,heroTop:hero.top};});
+    assert(b.navBottom>=b.stackBottom-1&&b.heroTop>=b.stackBottom,`PDP brand stack overlaps the hero: ${JSON.stringify(b)}`);
+  }
+  // Internal body scrollers need a real viewport screenshot. Chromium fullPage
+  // expands the hidden body scroll extent and adds a misleading blank tail.
+  const innerScroll=footerFollowup&&viewport==='mobile'&&await page.evaluate(()=>getComputedStyle(document.documentElement).overflowY==='hidden'&&getComputedStyle(document.body).overflowY==='auto');
+  await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:!innerScroll,animations:'disabled'});
   const file=`shots/${side}/${name}-${viewport}.png`;
   assert(statSync(file).size > 1000);
   const png=readFileSync(file);
@@ -80,15 +88,29 @@ async function capture(page,side,name,viewport){
    });
    try{
     const page=await ctx.newPage();
-    const root=await page.goto(local+'/',{waitUntil:'load'});assert(root?.ok());
+    if(footerFollowup)await page.clock.setFixedTime(new Date('2027-01-01T16:30:00Z'));
+    const root=await page.goto(footerFollowup?'https://cultivatedco.ca/':local+'/',{waitUntil:'load'});assert(root?.ok());
+    if(footerFollowup&&side==='after')await page.locator('.cultivated-static-sale-footer').waitFor();
     await capture(page,side,'root',viewport);
+    if(footerFollowup){
+     for(const [path,name] of [['/terms/','terms'],['/privacy/','privacy'],['/accessibility/','accessibility'],['/merch/cultivated/faq/','faq'],['/merch/cultivated/faq/fr/','faq-fr']]){
+      const response=await page.goto('https://cultivatedco.ca'+path,{waitUntil:'load'});assert(response?.ok(),path);
+      if(side==='after'){
+       const rail=page.locator('.cultivated-static-sale-footer');await rail.waitFor();assert.equal(await rail.innerText(),name==='faq-fr'?'VÊTEMENTS DE NOËL · 45 % DE RABAIS':'CHRISTMAS APPAREL · 45% OFF');
+       await page.evaluate(()=>{if(innerWidth<=740&&document.body.dataset.retailRoute==='faq')document.body.scrollTop=document.body.scrollHeight;else window.scrollTo(0,document.documentElement.scrollHeight);});
+       const bounds=await rail.evaluate(x=>{const a=x.getBoundingClientRect(),dock=document.querySelector('.cultivated-static-sale-dock:not([hidden])')?.getBoundingClientRect();return {left:a.left,right:a.right,bottom:a.bottom,top:a.top,width:innerWidth,height:innerHeight,dock:dock?.bottom??null};});
+       assert(Math.abs(bounds.left)<=1&&Math.abs(bounds.right-bounds.width)<=1&&Math.abs(bounds.bottom-bounds.height)<=1.1&&(bounds.dock===null||bounds.dock<=bounds.top+1),`Static footer not full-bleed document end ${path}: ${JSON.stringify(bounds)}`);
+      }
+      await capture(page,side,`cultivated-static-${name}`,viewport);
+     }
+    }
     if(changed){
      await page.clock.setFixedTime(new Date('2027-01-01T16:30:00Z'));
      const go=async(url)=>{const res=await page.goto(url,{waitUntil:'load'});assert(res?.ok(),url);};
      await go(shop);await page.locator('.cultivated-collection').waitFor();await capture(page,side,'cultivated-shop',viewport);
      if(followup){
       const categories=page.locator('#cultivated-category-options');await categories.waitFor({state:'attached'});
-      if(side==='after'){
+      if(side==='after'||footerFollowup){
        await go(shop+'?category=sale');await page.locator('[data-category-filter="sale"][aria-pressed="true"]').waitFor({state:'attached'});
        assert.equal(await page.locator('[data-standard-grid] article[data-sale-product]:not([hidden])').count(),8);
        assert.equal(await page.locator('.retail-sale-tag').count(),8);
@@ -105,7 +127,17 @@ async function capture(page,side,name,viewport){
      for(const [sku,label,price] of [[ids[1],'high',expected[side].high],[ids[0],'tis',expected[side].tis],[wordmark,'wordmark','$85 CAD']]){
       await go(shop+'?product='+sku);const amount=page.locator('[data-fashion-price]');await amount.waitFor();
       await page.waitForFunction(({price})=>document.querySelector('[data-fashion-price]').textContent.includes(price),{price});
-      if(label!=='wordmark')await capture(page,side,`cultivated-${label}`,viewport);
+      if(label!=='wordmark'){
+       await capture(page,side,`cultivated-${label}`,viewport);
+       if(footerFollowup&&viewport==='mobile'){
+        await page.evaluate(()=>{document.body.scrollTop=document.body.scrollHeight;});
+        if(side==='after'){
+         const w=await page.locator('.retail-flash-footer').evaluate(x=>{const a=x.getBoundingClientRect();return {left:a.left,right:a.right,bottom:a.bottom,width:innerWidth,height:innerHeight,docHeight:document.documentElement.scrollHeight};});
+         assert(Math.abs(w.left)<=1&&Math.abs(w.right-w.width)<=1&&Math.abs(w.bottom-w.height)<=1.1&&w.docHeight===w.height,`PDP footer not true viewport bottom: ${JSON.stringify(w)}`);
+        }
+        await capture(page,side,`cultivated-${label}-footer-end`,viewport);
+       }
+      }
       const size=page.locator('.retail-size');await size.selectOption('M');
       const add=page.locator('[data-fashion-checkout]');await page.waitForFunction(()=>[...document.querySelectorAll('[data-fashion-checkout]')].some(x=>!x.disabled));await add.click();
      }
@@ -113,6 +145,22 @@ async function capture(page,side,name,viewport){
      await page.waitForFunction(({price})=>document.querySelector('.retail-summary-total').textContent.includes(price),{price:expected[side].cart});
      assert((await page.locator('.retail-summary-total').innerText()).includes(expected[side].cart));
      await capture(page,side,'cultivated-cart',viewport);
+     if(footerFollowup){
+      await go(shop+'products/community-black-hoodie/');await page.locator('.retail-product-info h1').waitFor();
+      if(side==='after'){
+       const cart=page.locator('.retail-product-info .retail-product-cart-control>[data-retail-cart]');assert.equal(await cart.count(),1);assert.equal(await page.locator('[data-retail-cart]').count(),1);assert(await page.locator('.retail-mobile-footer-dock').isHidden());
+       const bounds=await cart.evaluate(x=>{const a=x.getBoundingClientRect(),b=x.closest('.retail-product-info').getBoundingClientRect();return {left:a.left-b.left,top:a.top-b.top,w:a.width,h:a.height};});
+       assert(Math.abs(bounds.left)<=1&&bounds.top>=0&&bounds.top<=10&&bounds.w>=44&&bounds.h>=44,`PDP cart not upper-left of product details: ${JSON.stringify(bounds)}`);
+       await cart.evaluate(x=>x.scrollIntoView({block:'center'}));
+      }else await page.locator('.retail-product-info').evaluate(x=>x.scrollIntoView({block:'center'}));
+      await capture(page,side,'cultivated-community-cart-top',viewport);
+      await page.evaluate(()=>{if(innerWidth<=740)document.body.scrollTop=document.body.scrollHeight;else window.scrollTo(0,document.documentElement.scrollHeight);});
+      if(side==='after'){
+       const bounds=await page.locator('.shop-foot>.retail-flash-footer').evaluate(x=>{const a=x.getBoundingClientRect();return {position:getComputedStyle(x).position,left:a.left,right:a.right,bottom:a.bottom,width:innerWidth,height:innerHeight,docWidth:document.documentElement.scrollWidth};});
+       assert(bounds.position==='static'&&Math.abs(bounds.left)<=1&&Math.abs(bounds.right-bounds.width)<=1&&Math.abs(bounds.bottom-bounds.height)<=1&&bounds.docWidth===bounds.width,`PDP footer not at true full-width bottom: ${JSON.stringify(bounds)}`);
+      }
+      await capture(page,side,'cultivated-community-footer-end',viewport);
+     }
     }
    }finally{
     // End the document before removing the network guard. Lazy images may still be
@@ -123,7 +171,7 @@ async function capture(page,side,name,viewport){
    }
   }
  }finally{await browser.close();}
- const count=followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
+ const count=footerFollowup?31:followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
  for(const [side] of contexts)assert.equal(readdirSync(`shots/${side}`).filter(x=>x.endsWith('.png')).length,count);
  console.log('All expected desktop/mobile screenshots present; exact local Git checkouts, synthetic readiness, no live checkout or provider traffic.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
