@@ -711,7 +711,13 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  appearance:none;border:0;background:transparent;color:inherit;font:inherit;min-height:44px;
  padding:0 8px;cursor:pointer;white-space:nowrap
 }
-.retail-category-nav button[aria-pressed=true]{background:var(--retail-wash,#f1f1ed);font-weight:700}
+/* Match the footer's current-page brackets without moving adjacent labels. */
+.retail-category-nav button[aria-pressed=true]{background:transparent}
+.retail-category-nav .retail-category-bracket{visibility:hidden}
+.retail-category-nav button[aria-pressed=true] .retail-category-bracket,
+.retail-category-nav .retail-category-toggle .retail-category-bracket{visibility:visible}
+.retail-category-nav button[data-category-filter="sale"],
+.retail-category-nav .retail-category-toggle[data-selected-category="sale"]{color:#1f643d;font-weight:700}
 .retail-category-nav button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 [data-standard-grid] [data-category][hidden],[data-standard-grid] :is(.cultivated-featured-grid,.cultivated-teasers)[hidden]{display:none!important}
 @media(min-width:741px){
@@ -795,7 +801,7 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 /* Sale is part of the existing footer flow, never a viewport overlay. */
 .cultivated-collection .shop-foot>.retail-flash-footer{
  position:static;inline-size:100%;margin:4px 0 0;padding:6px 8px;text-align:center;
- font-size:clamp(10px,3.2vw,12.8px);min-height:0
+ font-size:clamp(10px,3.2vw,12.8px);min-height:0;background:#1f643d;color:#fff
 }
 .cultivated-collection .shop-foot>.retail-flash-footer[hidden]{display:none!important}
 .cultivated-collection .retail-sale-tag{

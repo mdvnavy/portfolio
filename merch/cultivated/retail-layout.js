@@ -787,6 +787,11 @@
   /t[- ]?shirt|tee/i.test(name)?'tees':
   /tote|bag/i.test(name)?'bags':'accessories';
  const indexIsNew=item=>item.q1===true||item.community===true;
+ function categoryLabel(label){
+  const left=el('span','[','retail-category-bracket'),right=el('span',']','retail-category-bracket');
+  left.setAttribute('aria-hidden','true');right.setAttribute('aria-hidden','true');
+  return [left,document.createTextNode(label),right];
+ }
  function visualIndex(){
   const h=el('h1','Shop','sr-only');h.tabIndex=-1;
   const strip=el('div','','retail-strip');strip.tabIndex=0;strip.setAttribute('role','region');strip.setAttribute('aria-label','Product designs');
@@ -870,7 +875,7 @@
    for(const b of options.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.categoryFilter===selectedIndexCategory));
    const label=available.find(([id])=>id===selectedIndexCategory)?.[1]||'All Products';
    const heading=grid.querySelector('#drop');if(heading){heading.dataset.defaultTitle??=heading.textContent;heading.textContent=selectedIndexCategory==='sale'?'Christmas Sale':heading.dataset.defaultTitle;}
-   toggle.textContent=label;
+   const selectedLabel=el('span');selectedLabel.append(...categoryLabel(label));toggle.replaceChildren(selectedLabel);toggle.dataset.selectedCategory=selectedIndexCategory;
    toggle.setAttribute('aria-label','Product categories: '+label);
    summary.textContent=count+(count===1?' product':' products');
    if(features)features.hidden=!Array.from(features.children).some(card=>!card.hidden);
@@ -878,7 +883,7 @@
    closeCartToColumns();
   };
   for(const [id,label] of available){
-   const b=el('button',label);b.type='button';b.dataset.categoryFilter=id;
+   const b=el('button');b.type='button';b.dataset.categoryFilter=id;b.setAttribute('aria-label',label);b.append(...categoryLabel(label));
    b.addEventListener('click',()=>{
     selectedIndexCategory=id;const u=new URL(location.href);if(id==='sale')u.searchParams.set('category','sale');else u.searchParams.delete('category');history.replaceState(history.state,'',u.pathname+u.search+u.hash);apply();if(viewport)viewport.scrollTop=0;
     if(categories.hasAttribute('data-open')){setOpen(false);toggle.focus();}
