@@ -1,0 +1,12 @@
+/* Brand-only static pages: same normal-flow green sale strip, never fixed. */
+.cultivated-static-sale-footer[hidden],.cultivated-static-sale-dock[hidden]{display:none!important}
+body[data-cultivated-static-promo][data-cultivated-sale-active]{display:flex;flex-direction:column;min-height:100dvh}
+body[data-cultivated-static-promo][data-cultivated-sale-active]>.shell{flex:1 0 auto;min-height:0}
+body[data-cultivated-static-promo]>.cultivated-static-sale-footer{box-sizing:border-box;flex:none;width:100%;margin:0;padding:0;text-align:center;background:#1f643d;color:#fff}
+body[data-cultivated-static-promo]>.cultivated-static-sale-footer>.retail-flash-footer{box-sizing:border-box;width:100%;margin:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));font:600 clamp(10px,3.2vw,12.8px)/1.4 CultivatedCommit,Commit,monospace;text-align:center;background:#1f643d;color:#fff;position:static}
+@font-face{font-family:CultivatedCommit;src:url('/merch/cultivated/fonts/CommitMonoV143-VF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@media(max-width:740px){
+ body[data-cultivated-static-promo][data-retail-route="faq"][data-cultivated-sale-active]{position:relative;block-size:100dvh;min-block-size:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block-end:64px}
+ body[data-cultivated-static-promo]>.cultivated-static-sale-dock:not([hidden]){position:sticky;bottom:0;z-index:8;flex:none;display:flex;justify-content:flex-end;align-items:center;min-height:64px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:#fff}
+ body[data-cultivated-static-promo]>.cultivated-static-sale-dock>.retail-cart-icon{position:static;min-width:44px;min-height:44px;justify-content:center;margin:0;padding:4px 8px;border:0;background:#fff;color:#19251d;font:13px CultivatedCommit,monospace}
+}

@@ -9,6 +9,7 @@
  let combinedMounted=false, combinedReadiness="pending";
  const pilotPage=()=>pilot?.skuAt(location.pathname);
  const cartTrigger=nav.querySelector('[data-retail-cart]');
+ const cartHome=document.createComment('cart control home');cartTrigger.before(cartHome);
  const shopStage=document.createElement('div');shopStage.className='retail-shop-stage';
  const navHome=document.createComment('store navigation home');
  const catalogHomes=new Map([[grid,document.createComment('All Products content home')],[index,document.createComment('Shop grid home')]]);
@@ -87,10 +88,11 @@
     :[{label:'Washed Charcoal',cents:d.cents,src:'../'+p.images[0]+'.'+p.imageFormat}];
  const flashStart=Date.parse('2026-12-29T05:12:00Z'),flashEnd=flashStart+45*3600000;
  const flashActive=()=>Date.now()>=flashStart&&Date.now()<flashEnd;
- const christmasStart=Date.parse('2027-01-01T16:13:07Z');
+ const promotion=window.cultivatedSalePromotion;
+ const christmasStart=promotion?.startsAt??Date.parse('2027-01-01T16:13:07Z');
  const christmasSkus=new Set(["cultivated-tis-the-season-tee","high-altitude","cultivated-snowman-tee","cultivated-snowman-tee-alt","cultivated-on-ice-tee","cultivated-snow-globe-tee","cultivated-santa-shush-tee","cultivated-dear-santa-letter-tee"]);
  const christmasActive=()=>Date.now()>=christmasStart;
- const christmasReady=cfg=>{const s=cfg?.christmasSale;return christmasActive()&&s?.percent===45&&s.startsAt===christmasStart&&(s.endsAt===undefined||Number.isSafeInteger(s.endsAt)&&s.endsAt>christmasStart&&Date.now()<s.endsAt)&&Array.isArray(s.skus)&&s.skus.length===christmasSkus.size&&new Set(s.skus).size===christmasSkus.size&&s.skus.every(sku=>christmasSkus.has(sku));};
+ const christmasReady=cfg=>promotion?.ready(cfg)===true;
  let saleConfig=null,saleEligibleSkus=new Set(),promoResolved=false,promoExpiry,refreshRoutePromotion=()=>{};
  const checkoutPricingReady=(cfg,rows)=>!christmasActive()||!rows.some(row=>christmasSkus.has(row.sku))||christmasReady(cfg)&&christmasReady(saleConfig);
  const saleCents=(sku,cents)=>christmasActive()?(christmasReady(saleConfig)&&christmasSkus.has(sku)?Math.round(cents*55/100):cents):flashActive()?Math.round(cents*3/4):cents;
@@ -276,7 +278,7 @@
    const cartWidth=cartTrigger.getBoundingClientRect().width;
    if(cartWidth>0)page.style.setProperty('--retail-mobile-cart-width',Math.ceil(cartWidth)+'px');
   }
-  const cats=grid.querySelector('.retail-category-nav');
+  const cats=page.querySelector('.retail-category-nav');
   if(innerWidth>740&&(routeName==='all'&&!mini.hidden||routeName==='shop'&&cats)){
    const columns=routeName==='all'?index.querySelector('.retail-strip'):grid.querySelector('.cultivated-featured-grid');
    if(columns){
@@ -808,7 +810,7 @@
  }
  let selectedIndexCategory='all';
  document.addEventListener('pointerdown',event=>{
-  const open=grid.querySelector('.retail-category-nav[data-open]');
+  const open=page.querySelector('.retail-category-nav[data-open]');
   if(open&&!open.contains(event.target))open.querySelector('.retail-category-toggle').click();
  });
  const indexCategories=[
@@ -928,10 +930,11 @@
    });
    options.append(b);
   }
-  grid.querySelector('.retail-category-nav')?.remove();
+  page.querySelector('.retail-category-nav')?.remove();
   grid.querySelector('.retail-category-summary')?.remove();
   summary.classList.add('retail-category-summary');
   grid.prepend(categories,summary);
+  mountFooterDock();
   apply();
   if(activeButton)categories.querySelector('[data-category-filter="'+activeButton+'"]')?.focus({preventScroll:true});
  }
@@ -945,15 +948,39 @@
   formatCaption(card,item);
  }
  const foot=page.querySelector('.retail-foot-nav');foot.hidden=false;
- const saleStrip=el('p','','retail-flash-footer');saleStrip.hidden=true;foot.parentElement.append(saleStrip);
+ const footer=foot.parentElement;page.append(footer);page.setAttribute('data-retail-footer-layout','');
+ footer.setAttribute('role','contentinfo');footer.setAttribute('aria-label','Store footer');
+ const mobileDock=el('div','','retail-mobile-footer-dock');mobileDock.hidden=true;footer.append(mobileDock);
+ const saleStrip=el('p','','retail-flash-footer');saleStrip.hidden=true;footer.append(saleStrip);
+ function mountFooterDock(){
+  const isMobile=mobileCart.matches,routeName=page.dataset.retailRoute,cats=page.querySelector('.retail-category-nav');
+  mobileDock.hidden=!isMobile||routeName==='cart'||routeName==='product';
+  if(routeName==='product'){
+   const info=panel.querySelector('.retail-product-info');
+   if(info){
+    let row=info.querySelector('.retail-product-cart-control');
+    if(!row){row=el('div','','retail-product-cart-control');info.prepend(row);}
+    if(cartTrigger.parentElement!==row)row.append(cartTrigger);
+   }else if(cartTrigger.parentElement!==nav)cartHome.after(cartTrigger);
+   if(cats&&cats.parentElement===mobileDock)grid.prepend(cats);
+  }else if(isMobile&&routeName!=='cart'){
+   if(cartTrigger.parentElement!==mobileDock)mobileDock.append(cartTrigger);
+   if(routeName==='shop'&&cats&&cats.parentElement!==mobileDock)mobileDock.prepend(cats);
+   else if(routeName!=='shop'&&cats&&cats.parentElement===mobileDock)grid.prepend(cats);
+  }else{
+   if(cartTrigger.parentElement!==nav)cartHome.after(cartTrigger);
+   if(cats&&cats.parentElement===mobileDock)grid.prepend(cats);
+  }
+ }
+ mobileCart.addEventListener('change',()=>{mountFooterDock();closeCartToColumns();});
  function applySaleReadiness(cfg){
   const first=!promoResolved,prior=Boolean(saleConfig),priorSkus=[...saleEligibleSkus].join('|');promoResolved=true;
   saleConfig=christmasReady(cfg)?cfg:null;
-  saleEligibleSkus=new Set(saleConfig?[...christmasSkus].filter(sku=>cfg.pickup===true&&Array.isArray(cfg.pickupSkus)&&cfg.pickupSkus.includes(sku)||cfg.shipping===true&&Array.isArray(cfg.skus)&&cfg.skus.includes(sku)||carrierItemEligible(cfg,sku)):[]);
+  saleEligibleSkus=new Set(saleConfig?promotion.eligible(cfg,carrierItemEligible):[]);
   clearTimeout(promoExpiry);const endsAt=saleConfig?.christmasSale?.endsAt;
   if(Number.isSafeInteger(endsAt))promoExpiry=setTimeout(()=>applySaleReadiness(undefined),Math.max(0,Math.min(2147483647,endsAt-Date.now()+10)));
   const on=Boolean(saleConfig)&&saleEligibleSkus.size>0;
-  saleStrip.hidden=!on&&!flashActive();saleStrip.textContent=on?'CHRISTMAS APPAREL · 45% OFF':flashActive()?'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET':'';
+  saleStrip.hidden=!on&&!flashActive();saleStrip.textContent=on?promotion.label(false):flashActive()?'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET':'';
   if(first||prior!==Boolean(saleConfig)||priorSkus!==[...saleEligibleSkus].join('|')){
    for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));}
    if(page.dataset.retailRoute==='shop')attachProductCategories();
@@ -1050,6 +1077,7 @@
   }
   page.dataset.retailRoute=item?'product':isHeld?'held':all?'all':cartView?'cart':'shop';
   mountShopStage(all?index:page.dataset.retailRoute==='shop'?grid:null);
+  mountFooterDock();
   if(page.dataset.retailRoute==='shop'){
    if(!shopPaletteSet){
     shopPaletteSet=true;
@@ -1065,7 +1093,7 @@
   }
   for(const a of foot.querySelectorAll('[data-foot-shop],[data-foot-all]'))a.removeAttribute('aria-current');
   if(!item&&!cartView&&!isHeld)foot.querySelector(all?'[data-foot-shop]':'[data-foot-all]')?.setAttribute('aria-current','page');
-  const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');syncCart();
+  const h=item?detail(item):isHeld?panel.querySelector('h1'):all?visualIndex():cartView?savedCart():grid.querySelector('h1');mountFooterDock();syncCart();
   document.title=item?products[item.sku].name+' | Cultivated Shop':all?'Shop | CULTIVATED':cartView?'Your Cart | Cultivated Shop':'All Products | CULTIVATED';
   if(focus){scrollShopTo(0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
  }

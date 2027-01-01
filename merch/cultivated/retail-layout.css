@@ -875,3 +875,24 @@ img[data-card-image-unavailable]{visibility:hidden!important}
 .retail-card-image-state{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2px;overflow:hidden;font:12px/1.15 var(--retail-mono);color:var(--retail-muted);pointer-events:none}
 .retail-strip-image .retail-card-image-state{font-size:11px}
 .retail-tote-art .retail-card-image-state{font-size:9px}
+
+/* Full-bleed footer: a single document-flow rail, after controls and links.
+   The footer uses a flattened visual box so its sticky dock stays within the
+   page scroll area; its explicit contentinfo landmark remains in markup. */
+.cultivated-collection[data-retail-footer-layout]{display:flex;flex-direction:column;min-height:100dvh}
+.cultivated-collection[data-retail-footer-layout] main{flex:1 0 auto;min-height:0;margin-block:0}
+.cultivated-collection[data-retail-footer-layout]>.shop-foot{display:contents}
+.cultivated-collection[data-retail-footer-layout]>.shop-foot>.retail-foot-nav{flex:none;align-self:center;max-width:100%;padding:0 12px 8px}
+.cultivated-collection[data-retail-footer-layout]>.shop-foot>.retail-flash-footer{flex:none;align-self:stretch;width:100%;margin:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));}
+.retail-mobile-footer-dock[hidden]{display:none!important}
+@media(max-width:740px){
+ .cultivated-collection[data-retail-footer-layout]:not([data-retail-route="cart"]){position:relative;block-size:100dvh;min-block-size:0;scroll-padding-block-end:64px;overflow:auto;overscroll-behavior:contain}
+ .cultivated-collection[data-retail-footer-layout]>.shop-foot>.retail-mobile-footer-dock:not([hidden]){position:sticky;bottom:0;z-index:8;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:64px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--retail-paper,#fff)}
+ .cultivated-collection[data-retail-footer-layout]>.shop-foot:has(>.retail-flash-footer[hidden])>.retail-mobile-footer-dock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ .cultivated-collection[data-retail-footer-layout] .retail-mobile-footer-dock>.retail-cart-icon{position:static;min-inline-size:44px;min-block-size:44px;justify-content:center;margin:0;padding:4px 8px;background:var(--retail-paper,#fff);color:var(--retail-ink,#18241b);border:0;font:13px var(--retail-mono)}
+ .cultivated-collection[data-retail-footer-layout][data-retail-route="shop"] .retail-mobile-footer-dock>.retail-category-nav{position:relative;inset:auto;width:min(172px,calc(100% - 52px));margin:0}
+}
+
+/* The PDP has one cart control, in the upper-left of its purchase details. */
+.cultivated-collection[data-retail-footer-layout][data-retail-route="product"] .retail-product-cart-control{display:flex;justify-content:flex-start;align-items:center;margin:0 0 2px}
+.cultivated-collection[data-retail-footer-layout][data-retail-route="product"] .retail-product-cart-control>.retail-cart-icon{position:static;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:4px 8px;border:0;background:transparent;color:var(--retail-ink,#18241b);font:13px var(--retail-mono)}
