@@ -7,7 +7,9 @@
  document.body.append(rail);
  const money=new Intl.NumberFormat(fr?'fr-CA':'en-CA',{style:'currency',currency:'CAD'});
  const cartURL='/merch/cultivated/?view=cart';
+ let summaryExpiry;
  function refresh(){
+  clearTimeout(summaryExpiry);
   let raw,lines,record;
   try{raw=localStorage.getItem(storage);lines=JSON.parse(raw);record=JSON.parse(localStorage.getItem(summaryKey));}catch{}
   const count=Array.isArray(lines)?lines.slice(0,24).reduce((n,l)=>n+(typeof l?.sku==='string'&&Number.isInteger(l.opt)?Number.isSafeInteger(l.quantity)&&l.quantity>0?Math.min(l.quantity,10):1:0),0):0;
@@ -18,9 +20,9 @@
   const line=el('div',fr?count+' article'+(count===1?'':'s')+' dans le panier':count+' item'+(count===1?'':'s')+' in cart','cult-side-count');
   const link=el('a',fr?'Voir/modifier le panier':'View/edit cart','cult-side-edit');link.href=cartURL;
   const checkout=el('a',fr?'Passer à la caisse':'Checkout now');checkout.href=cartURL+'#cultivated-checkout';
-  const fresh=record?.pricingVersion==='christmas45-v1'&&record?.raw===raw&&Number.isSafeInteger(record.subtotal)&&record.subtotal>=0&&
+  const fresh=record?.pricingVersion==='christmas45-v2'&&record?.raw===raw&&Number.isSafeInteger(record.subtotal)&&record.subtotal>=0&&
    Number.isFinite(record.validUntil)&&Date.now()<record.validUntil;
-  const amount=el('div');if(fresh)amount.append(fr?'Sous-total ':'subtotal ',el('em',money.format(record.subtotal/100)));
+  const amount=el('div');if(fresh){amount.append(fr?'Sous-total ':'subtotal ',el('em',money.format(record.subtotal/100)));summaryExpiry=setTimeout(refresh,Math.max(1,Math.min(2147483647,record.validUntil-Date.now()+10)));}
   rail.replaceChildren(line,...(fresh?[amount]:[]),link,checkout);
  }
  refresh();

@@ -792,28 +792,14 @@ body.cultivated-collection{--paper:#fff;background:#fff}
  }
 }
 
-/* Keep the live sale beneath the cart rather than covering any storefront controls. */
-.cultivated-collection:has(>.retail-flash-footer){
- --sale-rail-space:var(--retail-sale-height,36px);padding-bottom:var(--sale-rail-space)
+/* Sale is part of the existing footer flow, never a viewport overlay. */
+.cultivated-collection .shop-foot>.retail-flash-footer{
+ position:static;inline-size:100%;margin:4px 0 0;padding:6px 8px;text-align:center;
+ font-size:clamp(10px,3.2vw,12.8px);min-height:0
 }
-.cultivated-collection>.retail-flash-footer{
- position:fixed;inset:auto 0 0;z-index:9;min-height:32px;
- padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
- font-size:clamp(10px,3.2vw,12.8px);align-content:center
-}
-@media(min-width:741px){
- .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
-  max-height:calc(100dvh - var(--retail-category-top,142px) - var(--sale-rail-space) - 10px)
- }
-}
-@media(max-width:740px){
- .cultivated-collection[data-retail-route]:not([data-retail-route="cart"]):has(>.retail-flash-footer){
-  block-size:calc(100dvh - 64px - var(--sale-rail-space));padding-bottom:0
- }
- .cultivated-collection[data-retail-route]:has(>.retail-flash-footer) .retail-nav .retail-cart-icon,
- .cultivated-collection[data-retail-route="shop"]:has(>.retail-flash-footer) .retail-category-nav{
-  bottom:calc(var(--sale-rail-space) + 8px)
- }
+.cultivated-collection .shop-foot>.retail-flash-footer[hidden]{display:none!important}
+.cultivated-collection .retail-sale-tag{
+ display:block;color:var(--retail-ink,#19251d);font:700 10px/1.2 var(--retail-mono,monospace);margin-top:2px;white-space:nowrap
 }
 
 /* Shop: center the brand stack and two-column art grid as one composition. */

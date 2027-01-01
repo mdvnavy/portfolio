@@ -8,7 +8,9 @@ const fixture = { pickup:true, shipping:false, pickupSkus:[...ids,wordmark], pic
 const clearance = { percent:45, startsAt:Date.parse('2027-01-01T16:13:07Z'), skus:ids };
 const sizes = [['desktop',1440,900],['mobile',390,844]];
 const contexts = [['before',8001],['after',8002]];
-const expected = { before:{ high:'$80 CAD', tis:'$69.69 CAD', cart:'$234.69 CAD'}, after:{ high:'$44 CAD', tis:'$38.33 CAD', cart:'$167.33 CAD'} };
+const followup=process.env.CULTIVATED_FOLLOWUP==='true';
+const salePrices={high:'$44 CAD',tis:'$38.33 CAD',cart:'$167.33 CAD'};
+const expected={before:followup?salePrices:{high:'$80 CAD',tis:'$69.69 CAD',cart:'$234.69 CAD'},after:salePrices};
 async function capture(page,side,name,viewport){
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:true,animations:'disabled'});
@@ -32,7 +34,7 @@ async function capture(page,side,name,viewport){
     if(req.method()!=='GET')return route.abort();
     if(u.origin===local)return route.continue();
     if(u.origin==='https://bashsystems.net'&&u.pathname==='/api/cultivated-shipping'){
-      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'https://cultivatedco.ca'},body:JSON.stringify({...fixture,...(side==='after'?{christmasSale:clearance}:{})})});
+      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'https://cultivatedco.ca'},body:JSON.stringify({...fixture,...(side==='after'||followup?{christmasSale:clearance}:{})})});
     }
     if(u.origin==='https://cultivatedco.ca'){
       const response=await route.fetch({url:local+u.pathname+u.search,maxRedirects:0});
@@ -48,6 +50,22 @@ async function capture(page,side,name,viewport){
      await page.clock.setFixedTime(new Date('2027-01-01T16:30:00Z'));
      const go=async(url)=>{const res=await page.goto(url,{waitUntil:'load'});assert(res?.ok(),url);};
      await go(shop);await page.locator('.cultivated-collection').waitFor();await capture(page,side,'cultivated-shop',viewport);
+     if(followup){
+      const categories=page.locator('#cultivated-category-options');await categories.waitFor({state:'attached'});
+      if(side==='after'){
+       await go(shop+'?category=sale');await page.locator('[data-category-filter="sale"][aria-pressed="true"]').waitFor({state:'attached'});
+       assert.equal(await page.locator('[data-standard-grid] article[data-sale-product]:not([hidden])').count(),8);
+       assert.equal(await page.locator('.retail-sale-tag').count(),8);
+       assert.equal(await page.locator('#drop').innerText(),'Christmas Sale');
+       assert.equal(await page.locator('.shop-foot>.retail-flash-footer').evaluate(x=>getComputedStyle(x).position),'static');
+      }else assert.equal(await categories.locator('[data-category-filter="sale"]').count(),0);
+      await capture(page,side,'cultivated-categories',viewport);
+      if(viewport==='mobile'){
+       await page.locator('.retail-category-toggle').click();await capture(page,side,'cultivated-category-menu',viewport);await page.keyboard.press('Escape');
+      }
+      const catalog=page.locator('.retail-catalog-viewport');await catalog.evaluate(x=>x.scrollTo({top:x.scrollHeight,behavior:'instant'}));
+      await page.waitForTimeout(250);await capture(page,side,'cultivated-categories-more',viewport);
+     }
      for(const [sku,label,price] of [[ids[1],'high',expected[side].high],[ids[0],'tis',expected[side].tis],[wordmark,'wordmark','$85 CAD']]){
       await go(shop+'?product='+sku);const amount=page.locator('[data-fashion-price]');await amount.waitFor();
       await page.waitForFunction(({price})=>document.querySelector('[data-fashion-price]').textContent.includes(price),{price});
@@ -63,7 +81,7 @@ async function capture(page,side,name,viewport){
    }finally{await ctx.close();}
   }
  }finally{await browser.close();}
- const count=process.env.CULTIVATED_CHANGED==='true'?10:2;
+ const count=followup?15:process.env.CULTIVATED_CHANGED==='true'?10:2;
  for(const [side] of contexts)assert.equal(readdirSync(`shots/${side}`).filter(x=>x.endsWith('.png')).length,count);
  console.log('All expected desktop/mobile screenshots present; exact local Git checkouts, synthetic readiness, no live checkout or provider traffic.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
