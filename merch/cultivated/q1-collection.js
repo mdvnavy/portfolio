@@ -28,7 +28,7 @@ for(const [i,d] of items.entries()){
  const title=document.createElement('h2'), price=document.createElement('div'), img=document.createElement('img');
  function link(label,cls){const a=document.createElement('a');a.textContent=label;a.className=cls;a.href=root+'products/'+d.slug+'/';a.dataset.retailLink='';return a;}
  const cover=link('','retail-media-link');cover.setAttribute('aria-label','View '+d.name);
- img.src=opt.src;img.alt=d.name+' — '+opt.label;img.loading='lazy';img.width=1128;img.height=1128;
+ img.loading='lazy';img.width=1128;img.height=1128;if(!window.cultivatedCardImages?.set(img,opt.src))img.src=opt.src;img.alt=d.name+' — '+opt.label;
  title.append(link(d.name,'retail-product-link'));price.className='product-meta';price.textContent='CAD $75';
  caption.append(title,price);media.append(cover,img);article.append(media,caption);newest.append(article);
 }
