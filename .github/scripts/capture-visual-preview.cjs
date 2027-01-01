@@ -13,6 +13,25 @@ const salePrices={high:'$44 CAD',tis:'$38.33 CAD',cart:'$167.33 CAD'};
 const expected={before:followup?salePrices:{high:'$80 CAD',tis:'$69.69 CAD',cart:'$234.69 CAD'},after:salePrices};
 async function capture(page,side,name,viewport){
   await page.evaluate(()=>document.fonts.ready);
+  if(followup&&name.startsWith('cultivated-')){
+    // The nested catalog lazy-loads images independently of document.load.
+    // Every actually visible card must be decoded before a review capture.
+    const visibleCatalogMedia=()=>{
+      const catalog=document.querySelector('.retail-catalog-viewport');
+      if(!catalog||catalog.closest('[hidden]'))return [];
+      const b=catalog.getBoundingClientRect();
+      return [...catalog.querySelectorAll('article:not([hidden]) .product-media')].filter(m=>{
+        if(m.closest('[hidden]'))return false;const a=m.getBoundingClientRect();
+        return a.width>0&&a.height>0&&a.bottom>b.top+4&&a.top<b.bottom-4&&a.right>b.left+4&&a.left<b.right-4;
+      });
+    };
+    await page.waitForFunction(`() => (${visibleCatalogMedia.toString()})().every(m=>{const image=m.querySelector('img');return image&&image.complete&&image.naturalWidth>0&&Boolean(image.currentSrc);})`,null,{timeout:20000});
+    await page.evaluate(`() => Promise.all((${visibleCatalogMedia.toString()})().map(m=>m.querySelector('img').decode()))`);
+    if(side==='after'&&viewport==='mobile'&&['cultivated-shop','cultivated-categories','cultivated-categories-more','cultivated-category-menu'].includes(name)){
+      const bounds=await page.evaluate(()=>{const sale=document.querySelector('.shop-foot>.retail-flash-footer');const toggle=document.querySelector('.retail-category-toggle');return {bottom:sale.getBoundingClientRect().bottom,bodyBottom:document.body.getBoundingClientRect().bottom,controlsTop:toggle.getBoundingClientRect().top};});
+      assert(bounds.bottom<=Math.min(bounds.bodyBottom,bounds.controlsTop)+1,`Mobile footer clipped or covered: ${JSON.stringify(bounds)}`);
+    }
+  }
   await page.screenshot({path:`shots/${side}/${name}-${viewport}.png`,fullPage:true,animations:'disabled'});
   const file=`shots/${side}/${name}-${viewport}.png`;
   assert(statSync(file).size > 1000);

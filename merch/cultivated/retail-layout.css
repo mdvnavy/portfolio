@@ -834,6 +834,11 @@ body.cultivated-collection{--paper:#fff;background:#fff}
 @media(max-width:740px){
  .cultivated-collection:is([data-retail-route="all"],[data-retail-route="shop"]) main{min-height:100%}
  .cultivated-collection[data-retail-route="all"] .retail-strip{max-height:clamp(150px,46dvh,390px)}
+ /* Keep all three catalog rows and a normal-flow sale footer above the fixed
+    mobile controls even on the 390 x 844 viewport. The footer is not sticky. */
+ .cultivated-collection[data-retail-route="shop"]:has(.shop-foot>.retail-flash-footer:not([hidden])) .retail-catalog-viewport{
+  --catalog-row:clamp(105px,calc((100dvh - 365px - env(safe-area-inset-bottom,0px))/3),180px)
+ }
 }
 @media(min-width:741px) and (max-width:1020px){
  .cultivated-collection[data-retail-route="all"][data-retail-cart-filled] main{
