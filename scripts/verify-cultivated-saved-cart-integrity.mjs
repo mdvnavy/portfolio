@@ -117,3 +117,18 @@ for(const width of [390,1440])test('retired Holiday totes block saved cart until
  assert.equal(await page.locator('.retail-price').innerText(),'$35 CAD');
  assert.equal(posts.length,0);
 },{width,cart:[{sku:'cultivated-tote',opt:0},...retiredLabels.map((_,i)=>({sku:'cultivated-tote',opt:i+1})),mixed[1]]}));
+for(const width of [390,1440])test('single Plain tote has exact price and uses normal full strip window '+width,()=>fixture(async({page,posts,release})=>{
+ release();
+ const tile=page.locator('#cultivated-tote');
+ await tile.waitFor();assert.equal(await tile.locator('.product-meta').innerText(),'$35 CAD');
+ await page.goto(shop+'?view=all');
+ const strip=page.locator('[data-row="cultivated-tote"]');
+ await strip.waitFor();
+ assert.equal(await strip.locator('.retail-index-price').textContent(),'$35 CAD');
+ assert.equal(await strip.locator('.retail-tote-strip').count(),0);
+ const window=strip.locator('.retail-strip-image');await window.scrollIntoViewIfNeeded();
+ const geometry=await window.evaluate(e=>{const image=e.querySelector('img'),outer=e.getBoundingClientRect(),inner=image.getBoundingClientRect();return{width:outer.width,height:outer.height,innerWidth:inner.width,source:image.getAttribute('data-card-source')||image.getAttribute('src')};});
+ assert.ok(geometry.width>100&&geometry.height>30&&geometry.innerWidth>=110);
+ assert.match(geometry.source,/plain\.webp/);
+ assert.equal(posts.length,0);
+},{width,cart:[],url:shop,defer:false}));

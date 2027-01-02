@@ -209,7 +209,7 @@
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
   caption.querySelectorAll('.retail-help').forEach(node=>node.remove());
-  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));
+  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));
   const onSale=saleEligibleSkus.has(item.sku);card.toggleAttribute('data-sale-product',onSale);
   meta.replaceChildren(saleCaption,...(onSale?[el('span','SALE · 45% OFF','retail-sale-tag')]:[]));
  }
@@ -851,7 +851,7 @@
    const article=el('article');article.dataset.row=original.id;
    const name=future?original.querySelector('h3').textContent:products[item.sku].name;
    const display=el('div','','retail-strip-image');
-   if(!future&&item.sku==='cultivated-tote'){
+   if(!future&&item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1){
     for(const o of optionList(item,products[item.sku])){
      const col=el('span','','retail-tote-art'), img=el('img');img.loading='lazy';setCardImage(img,o.src,'96px');img.alt=o.label;
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
@@ -860,10 +860,15 @@
    }else{const template=original.querySelector('.product-media img'),image=el('img');
     for(const attr of template.attributes)if(!['src','srcset','sizes','data-card-source','data-garment-framed','data-shop-scale-original'].includes(attr.name))image.setAttribute(attr.name,attr.value);
     image.loading='lazy';const source=item.community?item.options[item.default].src:(template.dataset.shopScaleOriginal||template.dataset.cardSource||template.getAttribute('src'));
-    if(!future&&[...snowman,...dec06,...dec08].includes(item))showSnowmanArtWhenReady(image,item);else if(source)setCardImage(image,source);
+    if(!future&&item.sku==='cultivated-tote'){
+     // A single Plain tote uses the complete existing print window, not one
+     // cell in the retired six-design grid. Keep its established print anchor.
+     article.style.setProperty('--print-y','70.2%');
+     setCardImage(image,optionList(item,products[item.sku])[0].src);
+    }else if(!future&&[...snowman,...dec06,...dec08].includes(item))showSnowmanArtWhenReady(image,item);else if(source)setCardImage(image,source);
     image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
-   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
+   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));article.append(a,pp);}
    strip.append(article);
   }
   index.replaceChildren(h,strip);return h;
@@ -994,7 +999,7 @@
   const on=Boolean(saleConfig)&&saleEligibleSkus.size>0;
   saleStrip.hidden=!on&&!flashActive();saleStrip.textContent=on?promotion.label(false):flashActive()?'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET':'';
   if(first||prior!==Boolean(saleConfig)||priorSkus!==[...saleEligibleSkus].join('|')){
-   for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));}
+   for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));}
    if(page.dataset.retailRoute==='shop')attachProductCategories();
    refreshRoutePromotion(cfg);
   }
