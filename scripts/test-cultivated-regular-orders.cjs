@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium,webkit}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..'), origin='https://cultivatedco.ca', base=origin+'/merch/cultivated/';
 const endpoint='https://bashsystems.net/api/cultivated-shipping';
-const skus=['cultivated-wordmark-t-shirt','cultivated-wordmark-sweater','cultivated-wordmark-hooded-sweater','cultivated-3c-logo-t-shirt','cultivated-3c-logo-hooded-sweater','cultivated-tis-the-season-tee','high-altitude','cultivated-tote','cultivated-snowman-tee','cultivated-snowman-tee-alt','cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee','cultivated-uzi-jt-t-shirt','cultivated-uzi-jt-crewneck','cultivated-uzi-jt-hoodie'];
+const skus=['cultivated-wordmark-t-shirt','cultivated-wordmark-sweater','cultivated-wordmark-hooded-sweater','cultivated-3c-logo-t-shirt','cultivated-3c-logo-hooded-sweater','cultivated-tis-the-season-tee','high-altitude','cultivated-tote','cultivated-snowman-tee-alt','cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee','cultivated-uzi-jt-t-shirt','cultivated-uzi-jt-crewneck','cultivated-uzi-jt-hoodie'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 async function test(browser,width){
  const errors=[],attempts=[],old=[];
@@ -76,7 +76,7 @@ async function test(browser,width){
  await p.getByText('Not available to order.',{exact:true}).waitFor();
  assert.equal(await add().isDisabled(),true);
  assert.deepEqual(old,[]);assert.deepEqual(errors,[]);
- console.log(width+' px: all 17 products, retry, disabled SKU, no preorder calls, mock regular cart passed');
+ console.log(width+' px: all 16 products, retry, disabled SKU, no preorder calls, mock regular cart passed');
  }finally{await context.close();}
 }
 (async()=>{for(const [engine,widths] of [[chromium,[320,390,1440]],[webkit,[390,1440]]]){

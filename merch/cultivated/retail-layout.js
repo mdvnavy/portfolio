@@ -40,8 +40,8 @@
  ];
  launch.unshift(...(window.cultivatedQ1||[]));
  const bySku=new Map(launch.map(x=>[x.sku,x]));
+ const retiredSnowman={sku:'cultivated-snowman-tee',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',cents:8000};
  const snowman=[
-  {sku:'cultivated-snowman-tee',card:'snowman-alternate',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt',graphic:'11.2 × 8.7',catalogWave:true},
   {sku:'cultivated-snowman-tee-alt',card:'snowman-original',name:'CULTIVATED® Do You Wanna Build A Snowman? T-Shirt Alt',graphic:'11.2 × 8.7',catalogWave:true}
  ].map(x=>({...x,cents:8000,choice:'Made to order.'}));
  const snowmanOptions=d=>['Black','White'].map(label=>({label,cents:d.cents,src:'wave-2/'+d.sku+'-'+label.toLowerCase()+'-approved.webp?v='+'snowman-locked-ab-1'}));
@@ -252,7 +252,10 @@
  // saved carts; never convert an old graphic tote into the Plain tote.
  const retiredToteChoice=x=>x?.sku==='cultivated-tote'&&Number.isInteger(x.opt)&&x.opt>0&&x.size==null?products['cultivated-tote'].retiredToteVariants?.[x.opt-1]:null;
  const savedRetiredTotes=raw=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>!!(retiredToteChoice(x)&&(x.quantity===undefined||Number.isInteger(x.quantity)&&x.quantity>0)&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size==null)===i)):[];
- let cart=[], heldSaved=[];try{const saved=JSON.parse(localStorage.getItem(storage));cart=entries(saved);heldSaved=[...savedCoordinated(saved),...savedRetiredTotes(saved)];}catch{}
+ const retiredSnowmanChoice=x=>x?.sku===retiredSnowman.sku&&Number.isInteger(x.opt)&&sizes.includes(x.size)?snowmanOptions(retiredSnowman)[x.opt]:undefined;
+ const savedRetiredSnowman=raw=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>!!(retiredSnowmanChoice(x)&&(x.quantity===undefined||Number.isInteger(x.quantity)&&x.quantity>0)&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i)):[];
+ const isRetiredSaved=x=>!!(retiredToteChoice(x)||retiredSnowmanChoice(x));
+ let cart=[], heldSaved=[];try{const saved=JSON.parse(localStorage.getItem(storage));cart=entries(saved);heldSaved=[...savedCoordinated(saved),...savedRetiredTotes(saved),...savedRetiredSnowman(saved)];}catch{}
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const orderEndpoint='https://bashsystems.net/api/cultivated-shipping';
@@ -339,7 +342,7 @@
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  if(heldSaved.length)miniSubtotal.textContent=heldSaved.some(entry=>!!retiredToteChoice(entry))?'Review unavailable saved items':'Saved items awaiting availability';
+  if(heldSaved.length)miniSubtotal.textContent=heldSaved.some(isRetiredSaved)?'Review unavailable saved items':'Saved items awaiting availability';
   else miniSubtotal.append('subtotal ',el('em',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View/edit cart',{cartView:true});view.className='retail-mini-edit';
@@ -355,16 +358,18 @@
   // Never mount a payable partial snapshot. The customer can explicitly remove a
   // held line, or retry availability, without disturbing another checkout form.
   if(heldSaved.length){
-   const hasPending=heldSaved.some(entry=>!retiredToteChoice(entry));
-   const hasRetired=heldSaved.some(entry=>!!retiredToteChoice(entry));
+   const hasPending=heldSaved.some(entry=>!isRetiredSaved(entry));
+   const hasRetired=heldSaved.some(isRetiredSaved);
+   const hasRetiredSnowman=heldSaved.some(retiredSnowmanChoice);
+   const hasRetiredTote=heldSaved.some(retiredToteChoice);
    const pending=hasPending&&combinedReadiness==='pending'&&validHost();
    const notice=el('section','','retail-held-cart retail-checkout-wrap');
    notice.setAttribute('aria-label',hasRetired?'Unavailable saved items':'Saved items awaiting availability');notice.id='cultivated-checkout';
-   const status=el('p',hasRetired?'Holiday tote designs have been retired. Remove them to continue.':pending?'Checking availability for your saved items. Please wait.':'Some saved items are not available to order right now.');
+   const status=el('p',hasRetiredSnowman?(hasRetiredTote?'Some saved products are no longer available. Remove them to continue.':'This saved product is no longer available. Remove it to continue.'):hasRetired?'Holiday tote designs have been retired. Remove them to continue.':pending?'Checking availability for your saved items. Please wait.':'Some saved items are not available to order right now.');
    status.setAttribute('role','status');notice.append(status);
    for(const entry of heldSaved){
-    const retired=retiredToteChoice(entry);
-    const item=retired?products['cultivated-tote']:coordinatedItems.get(entry.sku),choice=retired||item.options[entry.opt];
+    const retired=retiredToteChoice(entry),retiredSnow=retiredSnowmanChoice(entry);
+    const item=retired?products['cultivated-tote']:retiredSnow?retiredSnowman:coordinatedItems.get(entry.sku),choice=retired||retiredSnow||item.options[entry.opt];
     const line=el('article','','retail-cart-row'),image=el('img'),tools=el('div','','retail-line-actions');
     const src=retired?'tote-images/'+retired.checkoutDesign+'.webp?v=3':choice.src;
     setCardImage(image,src,'72px');image.alt='';image.loading='lazy';image.decoding='async';
@@ -993,7 +998,7 @@
  function applySaleReadiness(cfg){
   const first=!promoResolved,prior=Boolean(saleConfig),priorSkus=[...saleEligibleSkus].join('|');promoResolved=true;
   saleConfig=christmasReady(cfg)?cfg:null;
-  saleEligibleSkus=new Set(saleConfig?promotion.eligible(cfg,carrierItemEligible):[]);
+  saleEligibleSkus=new Set(saleConfig?promotion.eligible(cfg,carrierItemEligible).filter(sku=>sku!==retiredSnowman.sku):[]);
   clearTimeout(promoExpiry);const endsAt=saleConfig?.christmasSale?.endsAt;
   if(Number.isSafeInteger(endsAt))promoExpiry=setTimeout(()=>applySaleReadiness(undefined),Math.max(0,Math.min(2147483647,endsAt-Date.now()+10)));
   const on=Boolean(saleConfig)&&saleEligibleSkus.size>0;
@@ -1078,17 +1083,18 @@
   const returned=q.get('checkout')||q.get('shipping');
   orderStatus.hidden=returned!=='complete'&&returned!=='cancelled';
   orderStatus.textContent=returned==='complete'?'Back from Stripe. Check your payment confirmation before placing another order.':returned==='cancelled'?'Checkout was canceled. Your cart is still here.':'';
-  const isHeld=!combinedMounted&&(combined?.isPath(location.pathname)||combined?.isSku(q.get('product')));
+  const isRetired=q.get('product')===retiredSnowman.sku;
+  const isHeld=isRetired||!combinedMounted&&(combined?.isPath(location.pathname)||combined?.isSku(q.get('product')));
   const item=bySku.get(pilotPage()||q.get('product')),all=!item&&!isHeld&&q.get('view')==='all',cartView=!item&&!isHeld&&q.get('view')==='cart';
   grid.hidden=!!item||all||cartView||isHeld;panel.hidden=!item&&!cartView&&!isHeld;index.hidden=!all;nav.hidden=false;
   if(isHeld){
-   const pending=combinedReadiness==='pending';
-   const h=el('h1',pending?'Loading product…':combinedReadiness==='unreachable'?'Could not load this product':'This product is not available');
+   const pending=!isRetired&&combinedReadiness==='pending';
+   const h=el('h1',pending?'Loading product…':!isRetired&&combinedReadiness==='unreachable'?'Could not load this product':'This product is not available');
    if(pending)h.setAttribute('role','status');
    const back=el('a','Keep shopping');back.href=pilot.base;
    panel.replaceChildren(h);
    if(!pending){
-    if(combinedReadiness==='unreachable'){const retry=el('button','Try again');retry.type='button';retry.addEventListener('click',()=>location.reload());panel.append(retry);}
+    if(!isRetired&&combinedReadiness==='unreachable'){const retry=el('button','Try again');retry.type='button';retry.addEventListener('click',()=>location.reload());panel.append(retry);}
     panel.append(back);
    }
   }
@@ -1225,7 +1231,7 @@
    if(combinedCard)formatCaption(combinedCard,item);
   }
   cart=entries([...cart,...heldSaved]);
-  heldSaved=heldSaved.filter(entry=>!!retiredToteChoice(entry));
+  heldSaved=heldSaved.filter(isRetiredSaved);
   const q=new URL(location.href).searchParams;
   // Only carts without unresolved valid group lines can already have a checkout
   // form. Preserve such a form and its values; held carts are rendered afresh.

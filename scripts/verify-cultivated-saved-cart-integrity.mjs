@@ -6,8 +6,8 @@ import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'), site='https://cultivatedco.ca', shop=site+'/merch/cultivated/', endpoint='https://bashsystems.net/api/cultivated-shipping';
-const snow='cultivated-snowman-tee',mirror='cultivated-q1-cultivated-mirror-heart',wordmark='cultivated-q1-cultivated-wordmark', christmas=['cultivated-tis-the-season-tee','high-altitude',snow,'cultivated-snowman-tee-alt','cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee'];
-const skuList=[...christmas,mirror,wordmark,'community-white-tee','community-black-hoodie','cultivated-tote'];
+const snow='cultivated-snowman-tee-alt',mirror='cultivated-q1-cultivated-mirror-heart',wordmark='cultivated-q1-cultivated-wordmark', christmas=['cultivated-tis-the-season-tee','high-altitude','cultivated-snowman-tee',snow,'cultivated-on-ice-tee','cultivated-snow-globe-tee','cultivated-santa-shush-tee','cultivated-dear-santa-letter-tee'];
+const skuList=[...christmas.filter(s=>s!=='cultivated-snowman-tee'),mirror,wordmark,'community-white-tee','community-black-hoodie','cultivated-tote'];
 const config={shipping:true,pickup:true,skus:skuList,pickupSkus:skuList,maxItems:20,pickupMaxItems:20,coordinatedCheckoutReady:true,christmasSale:{percent:45,startsAt:Date.parse('2027-01-01T16:13:07Z'),skus:christmas}};
 const mixed=[{sku:snow,opt:0,size:'M'},{sku:mirror,opt:0,size:'M'}];
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
@@ -132,3 +132,38 @@ for(const width of [390,1440])test('single Plain tote has exact price and uses n
  assert.match(geometry.source,/plain\.webp/);
  assert.equal(posts.length,0);
 },{width,cart:[],url:shop,defer:false}));
+
+for(const width of [390,1440])test('retired main Snowman deep-link, both stale saved variants and explicit removal preserve unrelated lines '+width,()=>fixture(async({page,posts,release})=>{
+ const message='This saved product is no longer available. Remove it to continue.';
+ await page.getByText(message,{exact:true}).waitFor();
+ assert.equal(await checkout(page).isDisabled(),true);assert.equal(await page.locator('.retail-held-cart .retail-remove').count(),2);
+ assert.equal((await stored(page)).length,4);release();
+ await page.reload();await page.getByText(message,{exact:true}).waitFor();
+ assert.equal((await stored(page)).length,4);assert.equal(await checkout(page).isDisabled(),true);
+ await page.locator('.retail-held-cart .retail-remove').first().click();assert.equal(await checkout(page).isDisabled(),true);
+ await page.locator('.retail-held-cart .retail-remove').first().click();await ready(page);
+ assert.deepEqual((await stored(page)).map(x=>x.sku).sort(),[snow,wordmark].sort());assert.equal(posts.length,0);
+ await page.goto(shop+'?product=cultivated-snowman-tee&variant=Black&size=M');
+ await page.getByRole('heading',{name:'This product is not available'}).waitFor();
+ assert.equal(await page.locator('[data-fashion-checkout]').count(),0);
+ await page.goto(shop+'?category=sale');
+ assert.equal(await page.locator('#snowman-alternate').count(),0);
+ assert.equal(await page.locator('[href$="product=cultivated-snowman-tee"]').count(),0);
+ assert.ok(await page.locator('[href$="product='+snow+'"]').count());
+ assert.equal(posts.length,0);
+},{width,cart:[{sku:'cultivated-snowman-tee',opt:0,size:'S',quantity:1},{sku:'cultivated-snowman-tee',opt:1,size:'M',quantity:2},mixed[0],{sku:wordmark,opt:0,size:'M'}]}));
+
+for(const width of [390,1440])test('prior tote plus new Snowman retirement coexist across reload, original Plain and alternate remain '+width,()=>fixture(async({page,posts,release})=>{
+ const message='Some saved products are no longer available. Remove them to continue.';
+ await page.getByText(message,{exact:true}).waitFor();
+ assert.equal(await checkout(page).isDisabled(),true);assert.equal(await page.locator('.retail-held-cart .retail-remove').count(),7);
+ assert.equal((await stored(page)).length,9);release();
+ await page.reload();await page.getByText(message,{exact:true}).waitFor();
+ assert.equal(await page.locator('.retail-held-cart .retail-remove').count(),7);
+ for(const label of retiredLabels)await page.getByRole('button',{name:'Remove saved CULTIVATED® Canvas Tote '+label,exact:true}).click();
+ assert.equal(await checkout(page).isDisabled(),true);assert.equal(await page.locator('.retail-held-cart .retail-remove').count(),2);
+ await page.locator('.retail-held-cart .retail-remove').first().click();assert.equal(await checkout(page).isDisabled(),true);
+ await page.locator('.retail-held-cart .retail-remove').first().click();await ready(page);
+ assert.deepEqual((await stored(page)).map(x=>x.sku).sort(),[snow,'cultivated-tote'].sort());
+ assert.match(await page.locator('.retail-summary-total').innerText(),/\$79 CAD/);assert.equal(posts.length,0);
+},{width,cart:[{sku:'cultivated-tote',opt:0},...retiredLabels.map((_,i)=>({sku:'cultivated-tote',opt:i+1})),{sku:'cultivated-snowman-tee',opt:0,size:'S',quantity:1},{sku:'cultivated-snowman-tee',opt:1,size:'M',quantity:2},mixed[0]]}));
