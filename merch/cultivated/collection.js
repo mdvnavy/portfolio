@@ -60,7 +60,9 @@ window.merchCollection = {
           "extension": "webp",
           "orderable": true,
           "cents": 3500
-        },
+        }
+      ],
+      "retiredToteVariants": [
         {
           "label": "Jingle Bells",
           "image": "cultivated/tote-images/jingle-bells",

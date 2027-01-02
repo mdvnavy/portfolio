@@ -209,7 +209,7 @@
   const caption=card.querySelector('.caption'), meta=caption?.querySelector('.product-meta');
   if(!meta)return;
   caption.querySelectorAll('.retail-help').forEach(node=>node.remove());
-  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));
+  const saleCaption=el('span');saleCaption.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));
   const onSale=saleEligibleSkus.has(item.sku);card.toggleAttribute('data-sale-product',onSale);
   meta.replaceChildren(saleCaption,...(onSale?[el('span','SALE · 45% OFF','retail-sale-tag')]:[]));
  }
@@ -248,7 +248,11 @@
     &&(x.quantity===undefined||Number.isInteger(x.quantity)&&x.quantity>0)
     &&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size===x.size)===i);
  }):[];
- let cart=[], heldSaved=[];try{const saved=JSON.parse(localStorage.getItem(storage));cart=entries(saved);heldSaved=savedCoordinated(saved);}catch{}
+ // Retired options retain their former numeric identity only for existing
+ // saved carts; never convert an old graphic tote into the Plain tote.
+ const retiredToteChoice=x=>x?.sku==='cultivated-tote'&&Number.isInteger(x.opt)&&x.opt>0&&x.size==null?products['cultivated-tote'].retiredToteVariants?.[x.opt-1]:null;
+ const savedRetiredTotes=raw=>Array.isArray(raw)?raw.slice(0,24).filter((x,i,a)=>!!(retiredToteChoice(x)&&(x.quantity===undefined||Number.isInteger(x.quantity)&&x.quantity>0)&&a.findIndex(y=>y?.sku===x.sku&&y?.opt===x.opt&&y?.size==null)===i)):[];
+ let cart=[], heldSaved=[];try{const saved=JSON.parse(localStorage.getItem(storage));cart=entries(saved);heldSaved=[...savedCoordinated(saved),...savedRetiredTotes(saved)];}catch{}
  const visibleCart=()=>cart.filter(x=>bySku.has(x.sku));
  const validHost=()=>location.protocol==='https:'&&['cultivatedco.ca','www.cultivatedco.ca'].includes(location.hostname);
  const orderEndpoint='https://bashsystems.net/api/cultivated-shipping';
@@ -335,7 +339,7 @@
   }catch{}
   if(mini.hidden){closeCartToColumns();return;}
   const miniSubtotal=el('div','','retail-mini-subtotal');
-  if(heldSaved.length)miniSubtotal.textContent='Saved items awaiting availability';
+  if(heldSaved.length)miniSubtotal.textContent=heldSaved.some(entry=>!!retiredToteChoice(entry))?'Review unavailable saved items':'Saved items awaiting availability';
   else miniSubtotal.append('subtotal ',el('em',formatCents(subtotal),'retail-mini-amount'));
   mini.replaceChildren(el('div',count+(count===1?' item':' items')+' in cart','retail-mini-count'),miniSubtotal);
   const view=link('View/edit cart',{cartView:true});view.className='retail-mini-edit';
@@ -351,22 +355,26 @@
   // Never mount a payable partial snapshot. The customer can explicitly remove a
   // held line, or retry availability, without disturbing another checkout form.
   if(heldSaved.length){
-   const pending=combinedReadiness==='pending'&&validHost();
+   const hasPending=heldSaved.some(entry=>!retiredToteChoice(entry));
+   const hasRetired=heldSaved.some(entry=>!!retiredToteChoice(entry));
+   const pending=hasPending&&combinedReadiness==='pending'&&validHost();
    const notice=el('section','','retail-held-cart retail-checkout-wrap');
-   notice.setAttribute('aria-label','Saved items awaiting availability');notice.id='cultivated-checkout';
-   const status=el('p',pending?'Checking availability for your saved items. Please wait.':'Some saved items are not available to order right now.');
+   notice.setAttribute('aria-label',hasRetired?'Unavailable saved items':'Saved items awaiting availability');notice.id='cultivated-checkout';
+   const status=el('p',hasRetired?'Holiday tote designs have been retired. Remove them to continue.':pending?'Checking availability for your saved items. Please wait.':'Some saved items are not available to order right now.');
    status.setAttribute('role','status');notice.append(status);
    for(const entry of heldSaved){
-    const item=coordinatedItems.get(entry.sku),choice=item.options[entry.opt];
+    const retired=retiredToteChoice(entry);
+    const item=retired?products['cultivated-tote']:coordinatedItems.get(entry.sku),choice=retired||item.options[entry.opt];
     const line=el('article','','retail-cart-row'),image=el('img'),tools=el('div','','retail-line-actions');
-    setCardImage(image,choice.src,'72px');image.alt='';image.loading='lazy';image.decoding='async';
-    const info=el('div');info.append(el('span',item.name),el('p',[choice.label,'Size: '+entry.size,'Quantity: '+units(entry)].join(' · '),'retail-line-detail'));
-    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove saved '+item.name+' '+choice.label+' '+entry.size);
+    const src=retired?'tote-images/'+retired.checkoutDesign+'.webp?v=3':choice.src;
+    setCardImage(image,src,'72px');image.alt='';image.loading='lazy';image.decoding='async';
+    const info=el('div');info.append(el('span',item.name),el('p',[choice.label,retired?'Retired':'Size: '+entry.size,'Quantity: '+units(entry)].join(' · '),'retail-line-detail'));
+    const remove=el('button','Remove','retail-remove');remove.type='button';remove.setAttribute('aria-label','Remove saved '+item.name+' '+choice.label+(retired?'':' '+entry.size));
     remove.onclick=()=>{heldSaved=heldSaved.filter(x=>x!==entry);show(false);(panel.querySelector('.retail-held-cart .retail-remove')||panel.querySelector('h1'))?.focus();};
     tools.append(remove);line.append(image,info,tools);notice.append(line);
    }
-   if(!pending){const retry=el('button','Check availability again','retail-order');retry.type='button';retry.onclick=()=>location.reload();notice.append(retry);}
-   notice.append(el('p','Your other saved items are kept. Checkout is unavailable until these items are verified or you remove them.','retail-help'));
+   if(hasPending&&!pending){const retry=el('button','Check availability again','retail-order');retry.type='button';retry.onclick=()=>location.reload();notice.append(retry);}
+   notice.append(el('p',hasRetired?'Your other saved items are kept. Checkout is unavailable until retired items are removed and any other saved items are verified or removed.':'Your other saved items are kept. Checkout is unavailable until these items are verified or you remove them.','retail-help'));
    const blocked=el('button','Checkout','retail-order');blocked.type='button';blocked.disabled=true;notice.append(blocked);
    body.append(notice,link('keep shopping'));panel.replaceChildren(body);h.tabIndex=-1;return h;
   }
@@ -783,6 +791,10 @@
   // bypass order availability, accept preview-only ink, or reuse across products.
   const request=new URL(location.href).searchParams;
   const variantTokens=request.getAll('variant'), sizeTokens=request.getAll('size');
+  if(item.sku==='cultivated-tote'&&variantTokens.length===1&&p.retiredToteVariants?.some(v=>v.label===variantTokens[0])){
+   const retired=el('p','That Holiday tote design has been retired. Only the Plain tote is offered.','retail-help');
+   retired.setAttribute('role','status');payment.prepend(retired);
+  }
   const skuTokens=request.getAll('product');
   const consistentSku=skuTokens.length===0||(skuTokens.length===1&&skuTokens[0]===item.sku);
   let initial=item.default??0;
@@ -839,7 +851,7 @@
    const article=el('article');article.dataset.row=original.id;
    const name=future?original.querySelector('h3').textContent:products[item.sku].name;
    const display=el('div','','retail-strip-image');
-   if(!future&&item.sku==='cultivated-tote'){
+   if(!future&&item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1){
     for(const o of optionList(item,products[item.sku])){
      const col=el('span','','retail-tote-art'), img=el('img');img.loading='lazy';setCardImage(img,o.src,'96px');img.alt=o.label;
      img.style.setProperty('--print-y','70.2%');col.append(img);display.append(col);
@@ -848,10 +860,15 @@
    }else{const template=original.querySelector('.product-media img'),image=el('img');
     for(const attr of template.attributes)if(!['src','srcset','sizes','data-card-source','data-garment-framed','data-shop-scale-original'].includes(attr.name))image.setAttribute(attr.name,attr.value);
     image.loading='lazy';const source=item.community?item.options[item.default].src:(template.dataset.shopScaleOriginal||template.dataset.cardSource||template.getAttribute('src'));
-    if(!future&&[...snowman,...dec06,...dec08].includes(item))showSnowmanArtWhenReady(image,item);else if(source)setCardImage(image,source);
+    if(!future&&item.sku==='cultivated-tote'){
+     // A single Plain tote uses the complete existing print window, not one
+     // cell in the retired six-design grid. Keep its established print anchor.
+     article.style.setProperty('--print-y','70.2%');
+     setCardImage(image,optionList(item,products[item.sku])[0].src);
+    }else if(!future&&[...snowman,...dec06,...dec08].includes(item))showSnowmanArtWhenReady(image,item);else if(source)setCardImage(image,source);
     image.alt='';display.append(image);}
    if(future){article.setAttribute('aria-label',name+' · Coming soon');article.append(display);}
-   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));article.append(a,pp);}
+   else{const a=link('',{sku:item.sku});a.setAttribute('aria-label',name);a.append(display,keepTeeTogether(el('h2',name)));const pp=el('p','','retail-index-price');pp.append(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));article.append(a,pp);}
    strip.append(article);
   }
   index.replaceChildren(h,strip);return h;
@@ -982,7 +999,7 @@
   const on=Boolean(saleConfig)&&saleEligibleSkus.size>0;
   saleStrip.hidden=!on&&!flashActive();saleStrip.textContent=on?promotion.label(false):flashActive()?'FLASH SALE: 25% OFF · ENDS DEC 30, 9:12 P.M. ET':'';
   if(first||prior!==Boolean(saleConfig)||priorSkus!==[...saleEligibleSkus].join('|')){
-   for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'?'From ':''));}
+   for(const item of launch){const card=grid.querySelector('#'+item.card);if(card)formatCaption(card,item);const pp=index.querySelector('[data-row="'+item.card+'"] .retail-index-price');if(pp)pp.replaceChildren(...priceLabelNodes(item.cents,saleCents(item.sku,item.cents),item.sku==='cultivated-tote'&&products[item.sku].designVariants.length>1?'From ':''));}
    if(page.dataset.retailRoute==='shop')attachProductCategories();
    refreshRoutePromotion(cfg);
   }
@@ -1208,7 +1225,7 @@
    if(combinedCard)formatCaption(combinedCard,item);
   }
   cart=entries([...cart,...heldSaved]);
-  heldSaved=[];
+  heldSaved=heldSaved.filter(entry=>!!retiredToteChoice(entry));
   const q=new URL(location.href).searchParams;
   // Only carts without unresolved valid group lines can already have a checkout
   // form. Preserve such a form and its values; held carts are rendered afresh.
