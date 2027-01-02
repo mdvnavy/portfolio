@@ -25,6 +25,7 @@ async function test(browser,width){
   if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
   return r.fulfill({path:f,contentType:mime[path.extname(f)]||'application/octet-stream'});
  });
+ await context.addInitScript(()=>{Date.now=()=>Date.parse('2026-12-28T00:00:00Z');});
  const p=await context.newPage();p.setDefaultTimeout(6500);p.on('pageerror',e=>errors.push(e.message));
  const add=()=>p.getByRole('button',{name:'add to cart',exact:true});
  const waitAdd=()=>p.waitForFunction(()=>document.querySelector('[data-fashion-checkout]')?.disabled===false);
@@ -53,9 +54,8 @@ async function test(browser,width){
  }
  await p.goto(base+'products/canvas-tote/');await waitAdd();
  await add().press('Enter');
- await p.getByRole('button',{name:'Jingle Bells',exact:true}).click();await waitAdd();
- assert.equal(await p.locator('.retail-price').innerText(),'$45 CAD');
- await add().click();
+ assert.equal(await p.getByRole('button',{name:'Jingle Bells',exact:true}).count(),0);
+ assert.equal(await p.locator('.retail-price').innerText(),'$35 CAD');
  for(const sku of skus.filter(s=>s!=='cultivated-tote')){
   await p.goto(product(sku));await waitAdd();
   assert.doesNotMatch(await p.locator('body').innerText(),/\bpre[- ]?order/i);
@@ -63,14 +63,13 @@ async function test(browser,width){
  }
  await p.goto(product('high-altitude'));await waitAdd();
  await p.getByRole('combobox',{name:'Size',exact:true}).selectOption('M');await add().click();
- await p.getByRole('link',{name:'Cart, 3 items'}).click();
- assert.equal(await p.locator('.retail-summary-total strong').innerText(),'$160 CAD');
+ await p.getByRole('link',{name:'Cart, 2 items'}).click();
+ assert.equal(await p.locator('.retail-summary-total strong').innerText(),'$115 CAD');
  await p.waitForFunction(()=>!document.querySelector('[name=fulfillment]').disabled);
  await p.getByRole('button',{name:'Checkout',exact:true}).click();
  await p.getByText('Fixture: no payment created.').waitFor();
  assert.deepEqual(attempts,[{items:[
   {sku:'cultivated-tote',option:'Plain',size:null,quantity:1},
-  {sku:'cultivated-tote',option:'Jingle Bells',size:null,quantity:1},
   {sku:'high-altitude',option:'Washed Charcoal',size:'M',quantity:1}],fulfillment:'pickup'}]);
  allowed=skus.filter(s=>s!=='cultivated-uzi-jt-t-shirt');
  await p.goto(product('cultivated-uzi-jt-t-shirt'));

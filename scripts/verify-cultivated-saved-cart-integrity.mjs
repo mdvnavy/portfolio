@@ -94,3 +94,26 @@ test('active ordinary shipping address survives separately delayed group readine
  assert.equal(await page.evaluate(el=>el===document.querySelector('.retail-checkout'),marker),true);
  assert.equal(await page.inputValue('input[name=line1]'),'1 Fixture Street');assert.equal(await page.inputValue('input[name=recipient]'),'Fixture Buyer');assert.equal(posts.length,0);
 },{cart:[mixed[0]],holdAfterFirst:true}));
+
+const retiredLabels=['Jingle Bells','Jingle Bell Rock','Wreath','Nutcracker','Little Drummer Boy'];
+for(const width of [390,1440])test('retired Holiday totes block saved cart until explicitly removed; Plain and coordinated line preserved '+width,()=>fixture(async({page,posts,release})=>{
+ const notice=page.getByText('Holiday tote designs have been retired. Remove them to continue.',{exact:true});
+ await notice.waitFor();assert.equal(await checkout(page).isDisabled(),true);assert.equal(await page.locator('.retail-checkout').count(),0);
+ await checkout(page).evaluate(el=>el.click());assert.equal(posts.length,0);
+ assert.equal((await stored(page)).length,7);
+ release();await page.waitForFunction(()=>document.querySelectorAll('.retail-held-cart .retail-remove').length===5);
+ assert.equal(await checkout(page).isDisabled(),true);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('cultivated-cart-summary-v1')),null);
+ await page.reload();await notice.waitFor();assert.equal((await stored(page)).length,7);
+ assert.equal(await checkout(page).isDisabled(),true);
+ for(const label of retiredLabels)await page.getByRole('button',{name:'Remove saved CULTIVATED® Canvas Tote '+label,exact:true}).click();
+ await ready(page);
+ assert.match(await page.locator('.retail-summary-total').innerText(),/\$110 CAD/);
+ assert.deepEqual((await stored(page)).map(x=>x.sku).sort(),['cultivated-tote',mirror].sort());
+ assert.equal(posts.length,0);
+ await page.goto(shop+'products/canvas-tote/?variant=Jingle%20Bells');
+ await page.getByText('That Holiday tote design has been retired. Only the Plain tote is offered.',{exact:true}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Jingle Bells',exact:true}).count(),0);
+ assert.equal(await page.locator('.retail-price').innerText(),'$35 CAD');
+ assert.equal(posts.length,0);
+},{width,cart:[{sku:'cultivated-tote',opt:0},...retiredLabels.map((_,i)=>({sku:'cultivated-tote',opt:i+1})),mixed[1]]}));
